@@ -1,0 +1,1213 @@
+# ============================================================
+#  AstraxSkillWeapon - skills.yml
+#
+#  Moi chi so so hoc X co the co them "X-per-level": gia tri cong them cho moi cap tren cap 1.
+#    gia tri o cap N = X + (N - 1) * X-per-level
+#  Thoi gian tinh bang GIAY. Khoang cach tinh bang BLOCK.
+#  Sat thuong va hoi chieu se duoc nhan them he so do hiem (rarities trong config.yml).
+#
+#  Khoa chung:
+#    enabled, display-name, description, rarity, max-level, icon,
+#    allowed-weapons (SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER, ALL),
+#    default-trigger (RIGHT_CLICK, SHIFT_RIGHT_CLICK, SWAP_HAND, DROP_KEY, SHIFT_LEFT_CLICK),
+#    cooldown, damage, range, radius, duration, knockback, permission (tuy chon),
+#    visual.glow-color (hex), visual.blocks (danh sach Material), visual.item (Material),
+#    visual.scale (he so kich thuoc mo hinh), sound.cast / sound.impact (ten Sound), cac khoa rieng cua tung ky nang.
+# ============================================================
+
+sky_slash:
+  finisher: BLADE_RING   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#6FB7FFSky Slash"
+  description:
+    - "&f⚔ &lThiên Kiếm Trảm"
+    - "&7Triệu hồi &b&lThiên Kiếm &7khổng lồ từ tầng mây,"
+    - "&7giáng nhát chém xé toạc bầu trời."
+    - "&7Sóng kiếm lưỡi liềm xuyên thủng mọi kẻ thù."
+  tagline: "&7&o“Một nhát kiếm, trời đất chia đôi.”"
+  rarity: RARE
+  max-level: 5
+  icon: DIAMOND_SWORD
+  allowed-weapons: [SWORD, AXE, MACE, OTHER]
+  default-trigger: RIGHT_CLICK
+  cooldown: 9.0
+  cooldown-per-level: -0.8
+  damage: 10.0
+  damage-per-level: 3.0
+  range: 14.0
+  range-per-level: 2.0
+  radius: 3.0
+  radius-per-level: 0.3
+  duration: 1.0
+  knockback: 0.9
+  windup: 0.35          # thoi gian kiem nang luong hien ra truoc khi chem (giay)
+  wave-speed: 1.1       # block moi tick
+  wave-pierce: true     # song kiem xuyen qua muc tieu
+  visual:
+    glow-color: "#5CAEFF"
+    accent-color: "#FFFFFF"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, BLUE_CONCRETE, DIAMOND_BLOCK]
+    item: DIAMOND_SWORD
+    scale: 1.0
+  sound:
+    cast: ENTITY_PLAYER_ATTACK_SWEEP
+    impact: ENTITY_PLAYER_ATTACK_CRIT
+
+earth_breaker:
+  finisher: SPIRES   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#B8C7D9Earth Breaker"
+  description:
+    - "&f⚔ &lĐịa Long Phá"
+    - "&7Đánh thức &b&lLòng Đất&7: từng cột đá trồi lên"
+    - "&7như vuốt rồng, hất tung kẻ địch lên không."
+  tagline: "&7&o“Đại địa run rẩy dưới chân ngươi.”"
+  rarity: UNCOMMON
+  max-level: 5
+  icon: DEEPSLATE
+  allowed-weapons: [SWORD, AXE, MACE, OTHER]
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 11.0
+  cooldown-per-level: -1.0
+  damage: 9.0
+  damage-per-level: 2.5
+  range: 12.0
+  range-per-level: 1.5
+  radius: 2.0
+  radius-per-level: 0.2
+  duration: 2.2
+  knockback: 0.7
+  pillar-count: 5       # so cot o cap 1
+  pillar-count-per-level: 1
+  pillar-height: 3.2    # chieu cao cot (block)
+  pillar-height-per-level: 0.3
+  launch: 0.95          # luc hat len cao
+  visual:
+    glow-color: "#9DB4CC"
+    accent-color: "#FFD27A"
+    blocks: [DEEPSLATE, TUFF, CALCITE, POLISHED_DEEPSLATE]
+    scale: 1.0
+  sound:
+    cast: ENTITY_IRON_GOLEM_DAMAGE
+    impact: BLOCK_DEEPSLATE_BREAK
+
+frost_prison:
+  finisher: SPIRES   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#A8E8FFFrost Prison"
+  description:
+    - "&f⚔ &lBăng Ngục"
+    - "&7Tinh thể &b&lBăng Vĩnh Cửu &7mọc lên bao vây mục tiêu,"
+    - "&7giam trong lồng giá lạnh rồi nổ tung thành vạn mảnh."
+  tagline: "&7&o“Cái lạnh không tha cho ai.”"
+  rarity: EPIC
+  max-level: 5
+  icon: BLUE_ICE
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: SWAP_HAND
+  cooldown: 16.0
+  cooldown-per-level: -1.5
+  damage: 7.5
+  damage-per-level: 2.0
+  range: 20.0
+  range-per-level: 2.0
+  radius: 3.5           # ban kinh long giam / vung tim muc tieu
+  radius-per-level: 0.3
+  duration: 3.5
+  duration-per-level: 0.7
+  knockback: 0.0
+  crystal-count: 10     # so tinh the trong vong
+  crystal-count-per-level: 1
+  crystal-height: 2.6
+  slow-level: 4         # cap hieu ung Slowness (1 = Slowness I)
+  slow-level-per-level: 0
+  shatter-damage-multiplier: 1.5  # sat thuong khi long giam vo
+  hit-self-if-no-target: false    # neu khong co muc tieu: dat vong tai diem nham
+  visual:
+    glow-color: "#9FE6FF"
+    accent-color: "#FFFFFF"
+    blocks: [PACKED_ICE, BLUE_ICE, ICE, LIGHT_BLUE_STAINED_GLASS]
+    scale: 1.0
+  sound:
+    cast: BLOCK_GLASS_PLACE
+    impact: BLOCK_GLASS_BREAK
+
+dragon_wrath:
+  finisher: DRAGON   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#4D7CFFDragon Wrath"
+  description:
+    - "&f⚔ &lLong Nộ"
+    - "&7Phóng &b&lLong Hồn &7bằng năng lượng, uốn lượn xé gió,"
+    - "&7nghiền nát tất cả trên đường lao tới."
+  tagline: "&7&o“Rồng gầm — thiên hạ run sợ.”"
+  rarity: LEGENDARY
+  max-level: 5
+  icon: DRAGON_HEAD
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: DROP_KEY
+  cooldown: 18.0
+  cooldown-per-level: -1.5
+  damage: 15.0
+  damage-per-level: 4.0
+  range: 22.0
+  range-per-level: 3.0
+  radius: 2.5
+  radius-per-level: 0.25
+  duration: 3.0
+  knockback: 1.3
+  speed: 0.85           # block moi tick
+  body-segments: 7      # so khuc than rong theo sau dau
+  body-segments-per-level: 1
+  wave-amplitude: 0.55  # bien do uon luon cua than rong
+  pierce: true
+  visual:
+    glow-color: "#4D8DFF"
+    accent-color: "#FFD54D"
+    blocks: [LIGHT_BLUE_CONCRETE, BLUE_CONCRETE, WHITE_CONCRETE, CYAN_STAINED_GLASS]
+    scale: 1.0
+  sound:
+    cast: ENTITY_ENDER_DRAGON_GROWL
+    impact: ENTITY_GENERIC_EXPLODE
+
+meteor_fall:
+  finisher: METEOR   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#7FA8FFMeteor Fall"
+  description:
+    - "&f⚔ &lThiên Thạch Giáng"
+    - "&7Kéo &b&lThiên Thạch &7từ vũ trụ lao xuống điểm nhắm,"
+    - "&7để lại sóng xung kích hủy diệt cả chiến trường."
+  tagline: "&7&o“Sao rơi, vạn vật tàn.”"
+  rarity: LEGENDARY
+  max-level: 5
+  icon: MAGMA_BLOCK
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: SHIFT_LEFT_CLICK
+  cooldown: 22.0
+  cooldown-per-level: -2.0
+  damage: 20.0
+  damage-per-level: 5.0
+  range: 28.0
+  range-per-level: 2.0
+  radius: 5.0
+  radius-per-level: 0.5
+  duration: 2.5
+  knockback: 1.6
+  fall-height: 22.0     # do cao thien thach xuat hien
+  fall-time: 1.6        # thoi gian roi (giay)
+  meteor-count: 1       # so thien thach o cap 1
+  meteor-count-per-level: 0.5
+  visual:
+    glow-color: "#6C9BFF"
+    accent-color: "#FFE08A"
+    blocks: [BLUE_ICE, TUFF, DEEPSLATE, LIGHT_BLUE_CONCRETE, SEA_LANTERN]
+    scale: 1.0
+  sound:
+    cast: ENTITY_BLAZE_SHOOT
+    impact: ENTITY_GENERIC_EXPLODE
+
+void_orb:
+  finisher: VORTEX   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#8E7BFFVoid Orb"
+  description:
+    - "&f⚔ &lHư Không Cầu"
+    - "&7Tạo &b&lHố Đen &7thu nhỏ hút mọi sinh linh vào tâm,"
+    - "&7nghiền nát bằng lực hấp dẫn rồi sụp đổ dữ dội."
+  tagline: "&7&o“Không có lối thoát khỏi hư vô.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: CRYING_OBSIDIAN
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 24.0
+  cooldown-per-level: -2.0
+  damage: 6.0           # sat thuong moi nhip
+  damage-per-level: 2.0
+  range: 16.0
+  range-per-level: 1.5
+  radius: 6.5           # ban kinh hut
+  radius-per-level: 0.6
+  duration: 5.0
+  duration-per-level: 0.5
+  knockback: 0.0
+  pull-strength: 0.28   # luc hut moi tick
+  pull-strength-per-level: 0.03
+  pulse-interval: 0.5   # giay giua cac nhip sat thuong
+  orb-speed: 0.7        # toc do quang cau bay ra truoc khi dung lai
+  visual:
+    glow-color: "#6A5CFF"
+    accent-color: "#FF6BD6"
+    blocks: [BLACK_CONCRETE, OBSIDIAN, CRYING_OBSIDIAN, PURPLE_STAINED_GLASS]
+    scale: 1.0
+  sound:
+    cast: ENTITY_ENDERMAN_TELEPORT
+    impact: ENTITY_WITHER_HURT
+
+blade_storm:
+  finisher: VORTEX   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#8FD0FFBlade Storm"
+  description:
+    - "&f⚔ &lKiếm Bão"
+    - "&7Vòng &b&lKiếm Bão &7xoay quanh thân như cưa trời,"
+    - "&7xé nát kẻ địch rồi bung nổ thành mưa kiếm."
+  tagline: "&7&o“Bão kiếm nổi lên — ai dám lại gần?”"
+  rarity: EPIC
+  max-level: 5
+  icon: NETHERITE_SWORD
+  allowed-weapons: [SWORD, AXE, MACE, OTHER]
+  default-trigger: RIGHT_CLICK
+  cooldown: 20.0
+  cooldown-per-level: -1.5
+  damage: 7.5            # moi nhip ~ 40%, nhip cuoi 120%
+  damage-per-level: 2.0
+  radius: 5.0
+  radius-per-level: 0.4
+  duration: 4.0
+  duration-per-level: 0.4
+  knockback: 1.1
+  sword-count: 8
+  sword-count-per-level: 0.5
+  visual:
+    glow-color: "#8FD0FF"
+    accent-color: "#9BFFEA"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, BLUE_CONCRETE, DIAMOND_BLOCK]
+    scale: 1.0
+  sound:
+    cast: ITEM_TRIDENT_RIPTIDE_3
+    impact: ENTITY_PLAYER_ATTACK_SWEEP
+
+phoenix_descent:
+  finisher: ASCENSION   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#A8E8FFPhoenix Descent"
+  description:
+    - "&f⚔ &lPhượng Hoàng Giáng Thế"
+    - "&b&lPhượng Hoàng Băng &7sải cánh rợp trời, lao vút"
+    - "&7qua chiến trường, cuốn phăng mọi thứ cản đường."
+  tagline: "&7&o“Từ băng giá, tái sinh huy hoàng.”"
+  rarity: LEGENDARY
+  max-level: 5
+  icon: FEATHER
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 20.0
+  cooldown-per-level: -1.5
+  damage: 17.5
+  damage-per-level: 4.0
+  range: 26.0
+  range-per-level: 3.0
+  radius: 3.0
+  radius-per-level: 0.3
+  duration: 4.5
+  knockback: 1.4
+  speed: 0.8
+  visual:
+    glow-color: "#7FD6FF"
+    accent-color: "#FFF0A0"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, BLUE_CONCRETE, DIAMOND_BLOCK]
+    scale: 1.0
+  sound:
+    cast: ENTITY_PHANTOM_FLAP
+    impact: ENTITY_GENERIC_EXPLODE
+
+celestial_rain:
+  finisher: ASCENSION   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#B5D8FFCelestial Rain"
+  description:
+    - "&f⚔ &lThiên Giáo Vũ"
+    - "&7Mưa &b&lGiáo Thiên Thể &7trút xuống vùng đất, rồi"
+    - "&7một thanh &fĐại Kiếm &7giáng xuống kết liễu tất cả."
+  tagline: "&7&o“Trời xanh phán xét.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: END_ROD
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: SHIFT_LEFT_CLICK
+  cooldown: 26.0
+  cooldown-per-level: -2.0
+  damage: 17.5           # moi giao 35%, thanh kiem cuoi 120%
+  damage-per-level: 4.5
+  range: 28.0
+  range-per-level: 2.0
+  radius: 6.5
+  radius-per-level: 0.6
+  duration: 3.0
+  knockback: 1.5
+  spear-count: 12
+  spear-count-per-level: 2
+  visual:
+    glow-color: "#9CCBFF"
+    accent-color: "#FFE9A8"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, BLUE_CONCRETE, DIAMOND_BLOCK]
+    scale: 1.0
+  sound:
+    cast: BLOCK_BEACON_ACTIVATE
+    impact: ENTITY_GENERIC_EXPLODE
+
+thunder_judgment:
+  finisher: METEOR   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#C9E4FFThunder Judgment"
+  description:
+    - "&f⚔ &lLôi Phán"
+    - "&7Phong ấn &b&lLôi Đình &7khóa chặt mục tiêu, tia sét khối"
+    - "&7giáng xuống cùng bốn tia phụ. Không gây cháy."
+  tagline: "&7&o“Thiên lôi không bao giờ trượt.”"
+  rarity: EPIC
+  max-level: 5
+  icon: LIGHTNING_ROD
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: SWAP_HAND
+  cooldown: 18.0
+  cooldown-per-level: -1.5
+  damage: 19.0
+  damage-per-level: 4.0
+  range: 30.0
+  range-per-level: 2.0
+  radius: 3.5
+  radius-per-level: 0.4
+  duration: 0.7          # thoi gian phong an truoc khi set danh (giay)
+  knockback: 1.0
+  visual:
+    glow-color: "#BFE3FF"
+    accent-color: "#FFFFFF"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, BLUE_CONCRETE, DIAMOND_BLOCK]
+    scale: 1.0
+  sound:
+    cast: BLOCK_BEACON_POWER_SELECT
+    impact: ENTITY_LIGHTNING_BOLT_IMPACT
+
+titan_fist:
+  finisher: METEOR   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#8FE3FFTitan Fist"
+  description:
+    - "&f⚔ &lCự Nhân Quyền"
+    - "&7Nắm đấm &b&lBăng Cự Nhân &7giáng từ trời, đập nát mặt đất,"
+    - "&7trào gai băng lan tỏa và làm chậm kẻ địch."
+  tagline: "&7&o“Một cú đấm, một vùng đất chết.”"
+  rarity: LEGENDARY
+  max-level: 5
+  icon: PACKED_ICE
+  allowed-weapons: [SWORD, AXE, MACE, OTHER]
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 22.0
+  cooldown-per-level: -1.8
+  damage: 22.5
+  damage-per-level: 5.0
+  range: 28.0
+  range-per-level: 2.0
+  radius: 5.5
+  radius-per-level: 0.5
+  knockback: 1.4
+  visual:
+    glow-color: "#8FE3FF"
+    accent-color: "#FFB347"
+    blocks: [PACKED_ICE, BLUE_ICE, LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE]
+    scale: 1.0
+  sound:
+    cast: BLOCK_GLASS_BREAK
+    impact: ENTITY_GENERIC_EXPLODE
+
+nova_beam:
+  finisher: BLADE_RING   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#FFFFFFNova Beam"
+  description:
+    - "&f⚔ &lTinh Vân Quang"
+    - "&7Tích tụ &b&lTinh Cầu Ba Vòng &7rồi bắn chùm sáng khổng lồ,"
+    - "&7bám theo từng cái nhìn của bạn."
+  tagline: "&7&o“Ánh sáng cuối cùng mà chúng nhìn thấy.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: BEACON
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: DROP_KEY
+  cooldown: 28.0
+  cooldown-per-level: -2.5
+  damage: 27.5           # tong ~130% neu trung het cac nhip
+  damage-per-level: 6.0
+  range: 34.0
+  range-per-level: 3.0
+  radius: 3.0            # quyet dinh be rong tia
+  radius-per-level: 0.3
+  duration: 1.4          # thoi gian ban (giay), chua tinh 1.1 giay tich tu
+  duration-per-level: 0.15
+  knockback: 0.8
+  visual:
+    glow-color: "#CFEAFF"
+    accent-color: "#FF9BF2"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, BLUE_CONCRETE, DIAMOND_BLOCK]
+    scale: 1.0
+  sound:
+    cast: ENTITY_ELDER_GUARDIAN_CURSE
+    impact: BLOCK_AMETHYST_BLOCK_BREAK
+
+cyclone:
+  finisher: VORTEX   # kieu ket lieu rieng (BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX)
+  enabled: true
+  display-name: "&#A8F0FFCyclone"
+  description:
+    - "&f⚔ &lPhong Bạo"
+    - "&7Lốc xoáy &b&lĐa Tầng &7nhiều vòng quay ngược chiều,"
+    - "&7cuốn kẻ địch lên không và nghiền nát."
+  tagline: "&7&o“Gió dữ cuốn sạch tất cả.”"
+  rarity: RARE
+  max-level: 5
+  icon: WIND_CHARGE
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: RIGHT_CLICK
+  cooldown: 16.0
+  cooldown-per-level: -1.2
+  damage: 10.0            # moi nhip (0.3 giay) = 30%
+  damage-per-level: 2.5
+  range: 18.0
+  range-per-level: 2.0
+  radius: 3.5
+  radius-per-level: 0.3
+  duration: 4.0
+  duration-per-level: 0.4
+  knockback: 0.0
+  speed: 0.45
+  visual:
+    glow-color: "#A8F0FF"
+    accent-color: "#E6FFFF"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_STAINED_GLASS, WHITE_CONCRETE, BLUE_CONCRETE]
+    scale: 1.0
+  sound:
+    cast: ENTITY_BREEZE_WIND_BURST
+    impact: ENTITY_BREEZE_IDLE_AIR
+
+thunder_chain:
+  finisher: METEOR
+  enabled: true
+  display-name: "&#FFE56BThunder Chain"
+  description:
+    - "&f⚔ &lLôi Liên Xích"
+    - "&7Tia sét &e&lNhảy Chuỗi &7giữa các kẻ địch,"
+    - "&7mỗi nhịp là một đường sấm xé toạc bầu trời."
+  tagline: "&7&o“Sấm không chọn một người.”"
+  rarity: EPIC
+  max-level: 5
+  icon: LIGHTNING_ROD
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 14.0
+  cooldown-per-level: -1.0
+  damage: 18.0
+  damage-per-level: 3.0
+  range: 24.0
+  range-per-level: 2.0
+  radius: 6.0
+  radius-per-level: 0.4
+  duration: 1.0
+  duration-per-level: 0.0
+  knockback: 1.2
+  chains: 4
+  chains-per-level: 1
+  falloff: 0.9
+  visual:
+    glow-color: "#FFE56B"
+    accent-color: "#8FD8FF"
+    blocks: [YELLOW_STAINED_GLASS, WHITE_CONCRETE, LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE]
+    scale: 1.0
+  sound:
+    cast: ENTITY_LIGHTNING_BOLT_THUNDER
+    impact: ENTITY_LIGHTNING_BOLT_IMPACT
+
+tidal_wave:
+  finisher: SPIRES
+  enabled: true
+  display-name: "&#3DB8FFTidal Wave"
+  description:
+    - "&f⚔ &lHải Triều Cuồn Cuộn"
+    - "&7Bức tường sóng &9&lKhổng Lồ &7đổ ập về phía trước,"
+    - "&7cuốn phăng mọi thứ trên đường đi."
+  tagline: "&7&o“Biển cả không biết thương xót.”"
+  rarity: EPIC
+  max-level: 5
+  icon: HEART_OF_THE_SEA
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: RIGHT_CLICK
+  cooldown: 17.0
+  cooldown-per-level: -1.0
+  damage: 22.0
+  damage-per-level: 3.0
+  range: 20.0
+  range-per-level: 2.0
+  radius: 5.0
+  radius-per-level: 0.4
+  duration: 1.0
+  duration-per-level: 0.0
+  knockback: 1.2
+  speed: 0.8
+  visual:
+    glow-color: "#3DB8FF"
+    accent-color: "#FFFFFF"
+    blocks: [BLUE_STAINED_GLASS, LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, WHITE_STAINED_GLASS]
+    scale: 1.0
+  sound:
+    cast: ENTITY_GENERIC_SPLASH
+    impact: ENTITY_DOLPHIN_SPLASH
+
+prism_lance:
+  finisher: SPIRES
+  enabled: true
+  display-name: "&#D79BFFPrism Lance"
+  description:
+    - "&f⚔ &lTinh Thạch Thương"
+    - "&7Ngọn thương pha lê &d&lXuyên Thấu &7lao đi như sao băng,"
+    - "&7vỡ thành cơn mưa gai tinh thể."
+  tagline: "&7&o“Một mũi thương, vạn mảnh sao.”"
+  rarity: LEGENDARY
+  max-level: 5
+  icon: AMETHYST_SHARD
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: SWAP_HAND
+  cooldown: 15.0
+  cooldown-per-level: -1.0
+  damage: 28.0
+  damage-per-level: 3.0
+  range: 30.0
+  range-per-level: 2.0
+  radius: 5.0
+  radius-per-level: 0.4
+  duration: 1.0
+  duration-per-level: 0.0
+  knockback: 1.2
+  speed: 1.6
+  visual:
+    glow-color: "#D79BFF"
+    accent-color: "#7AF0FF"
+    blocks: [AMETHYST_BLOCK, PURPLE_STAINED_GLASS, WHITE_CONCRETE, DIAMOND_BLOCK]
+    scale: 1.0
+  sound:
+    cast: BLOCK_AMETHYST_BLOCK_RESONATE
+    impact: BLOCK_AMETHYST_CLUSTER_BREAK
+
+phantom_dash:
+  finisher: BLADE_RING
+  enabled: true
+  display-name: "&#8AA8FFPhantom Dash"
+  description:
+    - "&f⚔ &lẢnh Bộ Trảm"
+    - "&7Lao đi như bóng ma, để lại &9&lẢnh Ảo &7phía sau,"
+    - "&7kết thúc bằng nhát chém hình chữ X."
+  tagline: "&7&o“Bạn chỉ thấy bóng của ta.”"
+  rarity: RARE
+  max-level: 5
+  icon: PHANTOM_MEMBRANE
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: SHIFT_LEFT_CLICK
+  cooldown: 10.0
+  cooldown-per-level: -1.0
+  damage: 22.0
+  damage-per-level: 3.0
+  range: 12.0
+  range-per-level: 2.0
+  radius: 3.5
+  radius-per-level: 0.4
+  duration: 0.3
+  duration-per-level: 0.0
+  knockback: 1.2
+  visual:
+    glow-color: "#8AA8FF"
+    accent-color: "#E0A8FF"
+    blocks: [BLUE_STAINED_GLASS, WHITE_STAINED_GLASS, WHITE_CONCRETE, DIAMOND_BLOCK]
+    scale: 1.0
+  sound:
+    cast: ENTITY_PHANTOM_SWOOP
+    impact: ENTITY_PLAYER_ATTACK_SWEEP
+
+holy_aegis:
+  finisher: ASCENSION
+  enabled: true
+  display-name: "&#FFF2B0Holy Aegis"
+  description:
+    - "&f⚔ &lThánh Thuẫn Hộ Thể"
+    - "&7Vòng thuẫn &e&lThánh Quang &7xoay quanh thân,"
+    - "&7hấp thụ sát thương và hất văng kẻ địch."
+  tagline: "&7&o“Ánh sáng là tấm khiên bất diệt.”"
+  rarity: LEGENDARY
+  max-level: 5
+  icon: SHIELD
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: DROP_KEY
+  cooldown: 24.0
+  cooldown-per-level: -1.0
+  damage: 16.0
+  damage-per-level: 3.0
+  range: 8.0
+  range-per-level: 2.0
+  radius: 4.5
+  radius-per-level: 0.4
+  duration: 6.0
+  duration-per-level: 0.0
+  knockback: 1.2
+  absorption: 1
+  absorption-per-level: 0.5
+  visual:
+    glow-color: "#FFF2B0"
+    accent-color: "#FFFFFF"
+    blocks: [YELLOW_STAINED_GLASS, WHITE_STAINED_GLASS, GOLD_BLOCK, WHITE_CONCRETE]
+    scale: 1.0
+  sound:
+    cast: ITEM_TOTEM_USE
+    impact: BLOCK_BEACON_ACTIVATE
+
+abyss_maw:
+  boss-only: true
+  finisher: VORTEX
+  enabled: true
+  display-name: "&#9B3DFFAbyss Maw"
+  description:
+    - "&5⚔ &lVực Thẳm Nuốt Chửng"
+    - "&7Kỹ năng của &d&lBoss&7: hố đen ba vòng quay"
+    - "&7hút mọi thứ rồi nổ tung."
+  tagline: "&7&o“Hư vô đang đói.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: ENDER_EYE
+  default-trigger: RIGHT_CLICK
+  cooldown: 30.0
+  damage: 70.0
+  damage-per-level: 8.0
+  range: 26.0
+  range-per-level: 2.0
+  radius: 6.0
+  radius-per-level: 0.6
+  duration: 3.0
+  duration-per-level: 0.0
+  knockback: 1.5
+  visual:
+    glow-color: "#9B3DFF"
+    accent-color: "#FF6BD6"
+    blocks: [BLACK_CONCRETE, PURPLE_STAINED_GLASS, OBSIDIAN, MAGENTA_STAINED_GLASS]
+    scale: 1.2
+  sound:
+    cast: ENTITY_ENDERMAN_SCREAM
+    impact: ENTITY_WARDEN_SONIC_BOOM
+
+doom_meteor_storm:
+  boss-only: true
+  finisher: METEOR
+  enabled: true
+  display-name: "&#FF5A2BDoom Meteor Storm"
+  description:
+    - "&c⚔ &lThiên Thạch Liên Hoàn"
+    - "&7Kỹ năng của &d&lBoss&7: vòng cảnh báo đỏ rồi"
+    - "&7hàng loạt thiên thạch giáng xuống."
+  tagline: "&7&o“Bầu trời đang sụp đổ.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: FIRE_CHARGE
+  default-trigger: RIGHT_CLICK
+  cooldown: 30.0
+  damage: 55.0
+  damage-per-level: 8.0
+  range: 30.0
+  range-per-level: 2.0
+  radius: 3.5
+  radius-per-level: 0.6
+  duration: 1.0
+  duration-per-level: 0.0
+  knockback: 1.5
+  strikes: 8
+  strikes-per-level: 1
+  visual:
+    glow-color: "#FF5A2B"
+    accent-color: "#FFD54D"
+    blocks: [RED_CONCRETE, ORANGE_STAINED_GLASS, MAGMA_BLOCK, YELLOW_CONCRETE]
+    scale: 1.2
+  sound:
+    cast: ENTITY_BLAZE_SHOOT
+    impact: ENTITY_GENERIC_EXPLODE
+
+dread_roar:
+  boss-only: true
+  finisher: SPIRES
+  enabled: true
+  display-name: "&#FF3D6BDread Roar"
+  description:
+    - "&4⚔ &lTiếng Gầm Kinh Hoàng"
+    - "&7Kỹ năng của &d&lBoss&7: ba đợt sóng xung kích,"
+    - "&7gai tinh thể trồi lên, làm chậm kẻ thù."
+  tagline: "&7&o“Run rẩy đi.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: GOAT_HORN
+  default-trigger: RIGHT_CLICK
+  cooldown: 30.0
+  damage: 45.0
+  damage-per-level: 8.0
+  range: 0.0
+  range-per-level: 2.0
+  radius: 12.0
+  radius-per-level: 0.6
+  duration: 6.0
+  duration-per-level: 0.0
+  knockback: 1.5
+  visual:
+    glow-color: "#FF3D6B"
+    accent-color: "#FFFFFF"
+    blocks: [RED_CONCRETE, BLACK_CONCRETE, CRIMSON_NYLIUM, WHITE_CONCRETE]
+    scale: 1.2
+  sound:
+    cast: ENTITY_RAVAGER_ROAR
+    impact: ENTITY_WARDEN_SONIC_BOOM
+
+cuu_long_than_phat:
+  finisher: DRAGON
+  enabled: true
+  display-name: "&#FFD54DCỬU LONG THẦN PHẠT"
+  description:
+    - "&6🐉 &lCửu Long Thần Phạt"
+    - "&7Chín linh hồn rồng &emỗi con một màu năng lượng &7xoay thành vòng tròn giữa trời,"
+    - "&7đại trận rồng nhiều tầng mở dưới chân, chín rồng hợp nhất thành &6&lLong Thần vàng đen&7,"
+    - "&7kết thúc bằng biểu tượng &e&lchín đầu rồng &7phát sáng."
+  tagline: "&7&o“Chín rồng cùng gầm, thiên địa quy phục.”"
+  rarity: DIVINE
+  max-level: 5
+  icon: DRAGON_HEAD
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 80.0
+  cooldown-per-level: -5.0
+  damage: 110.0
+  damage-per-level: 14.0
+  range: 36.0
+  range-per-level: 2.0
+  radius: 10.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#FFD54D"
+    accent-color: "#1A1A1A"
+    blocks: [GOLD_BLOCK, BLACK_CONCRETE, YELLOW_CONCRETE, OBSIDIAN]
+    scale: 1.0
+  sound:
+    cast: ENTITY_ENDER_DRAGON_GROWL
+    impact: ENTITY_ENDER_DRAGON_DEATH
+
+van_kiem_thien_khai:
+  finisher: ASCENSION
+  enabled: true
+  display-name: "&#8FD8FFVẠN KIẾM THIÊN KHẢI"
+  description:
+    - "&b⚔ &lVạn Kiếm Thiên Khải"
+    - "&7Hàng trăm thanh kiếm cổ đại hiện trên không, xoay quanh một &b&lThần Kiếm &7trung tâm,"
+    - "&7bóng &f&lKiếm Thần &7hiện sau lưng, từng kiếm phát sáng theo nhịp chuông,"
+    - "&7kết thúc bằng một &3&ltrận đồ kiếm &7khổng lồ."
+  tagline: "&7&o“Vạn kiếm quy tông, thiên khải mở ra.”"
+  rarity: DIVINE
+  max-level: 5
+  icon: NETHERITE_SWORD
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 80.0
+  cooldown-per-level: -5.0
+  damage: 105.0
+  damage-per-level: 13.0
+  range: 36.0
+  range-per-level: 2.0
+  radius: 10.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#8FD8FF"
+    accent-color: "#FFFFFF"
+    blocks: [IRON_BLOCK, WHITE_CONCRETE, LIGHT_BLUE_STAINED_GLASS, DIAMOND_BLOCK]
+    scale: 1.0
+  sound:
+    cast: ITEM_TRIDENT_THUNDER
+    impact: ENTITY_GENERIC_EXPLODE
+
+nhat_thuc_vinh_hang:
+  finisher: VORTEX
+  enabled: true
+  display-name: "&#B040FFNHẬT THỰC VĨNH HẰNG"
+  description:
+    - "&5◈ &lNhật Thực Vĩnh Hằng"
+    - "&7Một &8&lmặt trời đen &7hiện trên bầu trời, vầng sáng &5&ltím &7bao trọn chiến trường,"
+    - "&7cánh hoa bóng tối bay chậm, &d&lcổng hư vô &7mở sau lưng, kéo kẻ địch về tâm,"
+    - "&7kết thúc bằng &8&lnhật thực khổng lồ &7nuốt chửng ánh sáng."
+  tagline: "&7&o“Khi mặt trời tắt, hư vô lên tiếng.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: BLACK_DYE
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 65.0
+  cooldown-per-level: -4.0
+  damage: 90.0
+  damage-per-level: 12.0
+  range: 34.0
+  range-per-level: 2.0
+  radius: 10.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#B040FF"
+    accent-color: "#E0A8FF"
+    blocks: [BLACK_CONCRETE, PURPLE_CONCRETE, OBSIDIAN, CRYING_OBSIDIAN]
+    scale: 1.0
+  sound:
+    cast: ENTITY_WITHER_SPAWN
+    impact: BLOCK_END_PORTAL_SPAWN
+
+phuong_hoang_than_gioi:
+  finisher: METEOR
+  enabled: true
+  display-name: "&#FFC933PHƯỢNG HOÀNG THẦN GIỚI"
+  description:
+    - "&6🔥 &lPhượng Hoàng Thần Giới"
+    - "&7Quả cầu mặt trời hình thành phía sau, &6&lPhượng Hoàng thần thánh &7bay ra,"
+    - "&7ba tầng cánh mở rộng với hàng trăm &elông vũ ánh sáng&7, vòng hoa văn thần thánh dưới chân,"
+    - "&7kết thúc khi phượng hoàng &f&lhóa thành ánh sáng&7, hồi máu cho người dùng."
+  tagline: "&7&o“Từ tro tàn, ánh sáng tái sinh.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: FIRE_CHARGE
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 65.0
+  cooldown-per-level: -4.0
+  damage: 90.0
+  damage-per-level: 12.0
+  range: 34.0
+  range-per-level: 2.0
+  radius: 10.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#FFC933"
+    accent-color: "#FFFFFF"
+    blocks: [GOLD_BLOCK, YELLOW_CONCRETE, WHITE_CONCRETE, ORANGE_CONCRETE]
+    scale: 1.0
+  sound:
+    cast: ENTITY_BLAZE_SHOOT
+    impact: ENTITY_FIREWORK_ROCKET_BLAST
+
+van_co_thoi_khong:
+  finisher: SPIRES
+  enabled: true
+  display-name: "&#66F0FFVẠN CỔ THỜI KHÔNG"
+  description:
+    - "&b⌚ &lVạn Cổ Thời Không"
+    - "&7Chiếc &e&lđồng hồ cổ đại &7khổng lồ hiện trên không, bánh răng 3D xoay nhiều tầng,"
+    - "&7không gian nứt toạc, người dùng &b&lphân thân &7thành sáu bản sao rồi hợp nhất,"
+    - "&7kẻ địch bị kéo ngược về vị trí cũ, người dùng được hồi máu và tăng tốc."
+  tagline: "&7&o“Vạn cổ chỉ là một khoảnh khắc.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: CLOCK
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 65.0
+  cooldown-per-level: -4.0
+  damage: 85.0
+  damage-per-level: 12.0
+  range: 32.0
+  range-per-level: 2.0
+  radius: 10.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#66F0FF"
+    accent-color: "#FFD84D"
+    blocks: [SEA_LANTERN, GOLD_BLOCK, LIGHT_BLUE_STAINED_GLASS, COPPER_BLOCK]
+    scale: 1.0
+  sound:
+    cast: BLOCK_BEACON_ACTIVATE
+    impact: ENTITY_ENDERMAN_TELEPORT
+
+astra_ultimate:
+  secret: true
+  finisher: ASCENSION
+  enabled: true
+  display-name: "&#4DB8FFASTRA ULTIMATE – KHỞI NGUYÊN VẠN GIỚI"
+  description:
+    - "&d✦ &lAstra Ultimate – Khởi Nguyên Vạn Giới"
+    - "&7Biểu tượng &b&lASTRA &7khổng lồ hiện giữa trời, &e&lsáu vòng ma pháp nguyên tố &7xoay quanh,"
+    - "&7sáu linh thể &6rồng, phượng hoàng, hổ, rùa, kỳ lân, sư tử &7hội tụ thành &d&ltrái tim vũ trụ&7,"
+    - "&7đôi cánh &8đen &6vàng &7mở rộng, kết thúc bằng &b&llogo AstraxBoxMine &7phát sáng."
+    - "&c&oKỹ năng biểu tượng: chỉ nhận được sau chuỗi thử thách hạ toàn bộ boss."
+  tagline: "&7&o“Khởi nguyên của vạn giới, là Astrax.”"
+  rarity: SECRET_DIVINE
+  max-level: 5
+  icon: BEACON
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 100.0
+  cooldown-per-level: -6.0
+  damage: 160.0
+  damage-per-level: 18.0
+  range: 40.0
+  range-per-level: 2.0
+  radius: 12.0
+  radius-per-level: 0.8
+  duration: 5.0
+  knockback: 1.6
+  visual:
+    glow-color: "#4DB8FF"
+    accent-color: "#FFD54D"
+    blocks: [GOLD_BLOCK, BLACK_CONCRETE, LIGHT_BLUE_STAINED_GLASS, SEA_LANTERN]
+    scale: 1.0
+  sound:
+    cast: ENTITY_ENDER_DRAGON_DEATH
+    impact: BLOCK_BEACON_POWER_SELECT
+
+tinh_ha_sup_do:
+  finisher: METEOR
+  enabled: true
+  display-name: "&#8A7DFFTINH HÀ SỤP ĐỔ"
+  description:
+    - "&9🌌 &lTinh Hà Sụp Đổ"
+    - "&7Một &9&lthiên hà xoáy ốc &7cùng các hành tinh hiện trên trời, ba chòm sao thắp sáng,"
+    - "&7mưa sao băng trút xuống rồi thiên hà &5&lsụp đổ &7thành hố đen nuốt chửng chiến trường,"
+    - "&7kết thúc bằng &f&lsiêu tân tinh &7nổ tung, kẻ địch bị kéo về tâm."
+  tagline: "&7&o“Khi sao tắt, vũ trụ rơi xuống.”"
+  rarity: DIVINE
+  max-level: 5
+  icon: NETHER_STAR
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 80.0
+  cooldown-per-level: -5.0
+  damage: 115.0
+  damage-per-level: 14.0
+  range: 36.0
+  range-per-level: 2.0
+  radius: 14.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.5
+  visual:
+    glow-color: "#8A7DFF"
+    accent-color: "#FFFFFF"
+    blocks: [BLACK_CONCRETE, PURPLE_CONCRETE, LIGHT_BLUE_CONCRETE, WHITE_CONCRETE]
+    scale: 1.0
+  sound:
+    cast: BLOCK_END_PORTAL_SPAWN
+    impact: ENTITY_GENERIC_EXPLODE
+
+hai_than_thon_thien:
+  finisher: VORTEX
+  enabled: true
+  display-name: "&#2EE6D6HẢI THẦN THÔN THIÊN"
+  description:
+    - "&b🔱 &lHải Thần Thôn Thiên"
+    - "&7Tam xoa thần biển khổng lồ lơ lửng trên trời, &3&lLong Vương biển cả &7cùng hai hải xà bơi vòng,"
+    - "&7hai &b&lbức tường sóng thần &7quét tới, xoáy nước đôi nuốt kẻ địch,"
+    - "&7kết thúc bằng cú &3&lđâm tam xoa &7làm nước nổ tung."
+  tagline: "&7&o“Biển cả nổi giận, trời đất ngập chìm.”"
+  rarity: DIVINE
+  max-level: 5
+  icon: TRIDENT
+  default-trigger: SHIFT_RIGHT_CLICK
+  cooldown: 80.0
+  cooldown-per-level: -5.0
+  damage: 110.0
+  damage-per-level: 13.0
+  range: 36.0
+  range-per-level: 2.0
+  radius: 13.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.5
+  visual:
+    glow-color: "#2EE6D6"
+    accent-color: "#FFFFFF"
+    blocks: [PRISMARINE, DARK_PRISMARINE, SEA_LANTERN, LIGHT_BLUE_CONCRETE]
+    scale: 1.0
+  sound:
+    cast: ITEM_TRIDENT_THUNDER
+    impact: ENTITY_GENERIC_EXPLODE
+
+ma_cot_van_kiem:
+  boss-only: true
+  finisher: SPIRES
+  enabled: true
+  display-name: "&#7A4DFFMa Cốt Vạn Kiếm"
+  description:
+    - "&d⚔ &lMa Cốt Vạn Kiếm"
+    - "&7Kỹ năng của &d&lBoss&7: Hàng trăm thanh kiếm xương bay quanh rồi đâm xuống, kèm nguyền rủa Héo Mòn."
+  tagline: "&7&o“Xương cốt cũng biết chém.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: WITHER_SKELETON_SKULL
+  default-trigger: RIGHT_CLICK
+  cooldown: 40.0
+  damage: 75.0
+  damage-per-level: 10.0
+  range: 34.0
+  range-per-level: 2.0
+  radius: 12.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.5
+  visual:
+    glow-color: "#7A4DFF"
+    accent-color: "#FF2D2D"
+    blocks: [BONE_BLOCK, BLACK_CONCRETE, REDSTONE_BLOCK, POLISHED_BLACKSTONE]
+    scale: 1.0
+  sound:
+    cast: ENTITY_WITHER_SPAWN
+    impact: ENTITY_GENERIC_EXPLODE
+
+dung_nham_phun_trao:
+  boss-only: true
+  finisher: METEOR
+  enabled: true
+  display-name: "&#FF6A1ADung Nham Phun Trào"
+  description:
+    - "&d⚔ &lDung Nham Phun Trào"
+    - "&7Kỹ năng của &d&lBoss&7: Mặt đất nứt toác, nham thạch phun trào và thiên thạch lửa rơi xuống nhiều đợt."
+  tagline: "&7&o“Đất mẹ nổi giận.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: MAGMA_BLOCK
+  default-trigger: RIGHT_CLICK
+  cooldown: 40.0
+  damage: 80.0
+  damage-per-level: 11.0
+  range: 34.0
+  range-per-level: 2.0
+  radius: 13.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.5
+  visual:
+    glow-color: "#FF6A1A"
+    accent-color: "#FFD54D"
+    blocks: [MAGMA_BLOCK, RED_CONCRETE, ORANGE_STAINED_GLASS, YELLOW_CONCRETE]
+    scale: 1.0
+  sound:
+    cast: BLOCK_LAVA_POP
+    impact: ENTITY_GENERIC_EXPLODE
+
+bang_long_tuyet_bao:
+  boss-only: true
+  finisher: VORTEX
+  enabled: true
+  display-name: "&#9FE8FFBăng Long Tuyết Bão"
+  description:
+    - "&d⚔ &lBăng Long Tuyết Bão"
+    - "&7Kỹ năng của &d&lBoss&7: Băng long lượn vòng, bão tuyết trút xuống, đóng băng và làm chậm mọi kẻ địch."
+  tagline: "&7&o“Mùa đông vĩnh cửu.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: BLUE_ICE
+  default-trigger: RIGHT_CLICK
+  cooldown: 40.0
+  damage: 75.0
+  damage-per-level: 10.0
+  range: 34.0
+  range-per-level: 2.0
+  radius: 12.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.5
+  visual:
+    glow-color: "#9FE8FF"
+    accent-color: "#FFFFFF"
+    blocks: [LIGHT_BLUE_CONCRETE, WHITE_CONCRETE, BLUE_ICE, PACKED_ICE]
+    scale: 1.0
+  sound:
+    cast: ENTITY_PLAYER_HURT_FREEZE
+    impact: ENTITY_GENERIC_EXPLODE
+
+co_thu_cuong_re:
+  boss-only: true
+  finisher: SPIRES
+  enabled: true
+  display-name: "&#4DFF6ACổ Thụ Cuồng Rễ"
+  description:
+    - "&d⚔ &lCổ Thụ Cuồng Rễ"
+    - "&7Kỹ năng của &d&lBoss&7: Rễ cây khổng lồ trồi lên kéo kẻ địch vào tâm, gây chậm và nhiễm độc."
+  tagline: "&7&o“Rừng già thức giấc.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: MOSS_BLOCK
+  default-trigger: RIGHT_CLICK
+  cooldown: 40.0
+  damage: 70.0
+  damage-per-level: 10.0
+  range: 34.0
+  range-per-level: 2.0
+  radius: 12.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.5
+  visual:
+    glow-color: "#4DFF6A"
+    accent-color: "#C8FF8A"
+    blocks: [GREEN_CONCRETE, MOSS_BLOCK, LIME_STAINED_GLASS, OAK_LOG]
+    scale: 1.0
+  sound:
+    cast: ENTITY_RAVAGER_ROAR
+    impact: ENTITY_GENERIC_EXPLODE
+
+hu_khong_cong_trieu:
+  boss-only: true
+  finisher: VORTEX
+  enabled: true
+  display-name: "&#B45CFFHư Không Cổng Triều"
+  description:
+    - "&d⚔ &lHư Không Cổng Triều"
+    - "&7Kỹ năng của &d&lBoss&7: Bốn cổng không gian mở ra, hố đen hút kẻ địch rồi nổ tung."
+  tagline: "&7&o“Cánh cửa cuối cùng.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: END_PORTAL_FRAME
+  default-trigger: RIGHT_CLICK
+  cooldown: 40.0
+  damage: 85.0
+  damage-per-level: 12.0
+  range: 34.0
+  range-per-level: 2.0
+  radius: 13.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.5
+  visual:
+    glow-color: "#B45CFF"
+    accent-color: "#FFFFFF"
+    blocks: [BLACK_CONCRETE, PURPLE_CONCRETE, OBSIDIAN, MAGENTA_STAINED_GLASS]
+    scale: 1.0
+  sound:
+    cast: BLOCK_END_PORTAL_SPAWN
+    impact: ENTITY_GENERIC_EXPLODE
+
+thien_su_sa_nga_vu:
+  boss-only: true
+  finisher: SPIRES
+  enabled: true
+  display-name: "&#FFD54DThiên Sứ Sa Ngã Vũ"
+  description:
+    - "&d⚔ &lThiên Sứ Sa Ngã Vũ"
+    - "&7Kỹ năng của &d&lBoss&7: Đôi cánh đen vàng dang rộng, lông vũ và kiếm ánh sáng trút xuống."
+  tagline: "&7&o“Sa ngã nhưng vẫn rực rỡ.”"
+  rarity: MYTHIC
+  max-level: 5
+  icon: FEATHER
+  default-trigger: RIGHT_CLICK
+  cooldown: 40.0
+  damage: 80.0
+  damage-per-level: 11.0
+  range: 34.0
+  range-per-level: 2.0
+  radius: 12.0
+  radius-per-level: 0.8
+  duration: 4.0
+  knockback: 1.5
+  visual:
+    glow-color: "#FFD54D"
+    accent-color: "#FFFFFF"
+    blocks: [GOLD_BLOCK, WHITE_CONCRETE, BLACK_CONCRETE, YELLOW_STAINED_GLASS]
+    scale: 1.0
+  sound:
+    cast: ENTITY_ELDER_GUARDIAN_CURSE
+    impact: ENTITY_GENERIC_EXPLODE

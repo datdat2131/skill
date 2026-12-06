@@ -1,0 +1,73 @@
+name: AstraxSkillWeapon
+main: com.astrax.skillweapon.AstraxSkillWeapon
+version: ${project.version}
+api-version: '1.21'
+author: Astrax
+description: Ep ky nang vao vu khi voi hieu ung Display Entity 3D
+website: https://astrax.vn
+
+commands:
+  asw:
+    description: Lenh quan tri AstraxSkillWeapon
+    usage: /asw help
+    aliases: [astraxskill, askill]
+
+permissions:
+  asw.admin:
+    description: Toan quyen quan tri AstraxSkillWeapon
+    default: op
+    children:
+      asw.help: true
+      asw.give: true
+      asw.remove: true
+      asw.upgrade: true
+      asw.reload: true
+      asw.list: true
+      asw.menu: true
+      asw.info: true
+      asw.replace: true
+      asw.bypass.cooldown: true
+      asw.finisher: true
+      asw.givebook: true
+      asw.boss: true
+      asw.boss.summon: true
+      asw.book.use: true
+  asw.help:
+    default: true
+  asw.list:
+    default: true
+  asw.info:
+    default: true
+  asw.menu:
+    description: Mo giao dien quan ly ky nang tren vu khi dang cam
+    default: true
+  asw.give:
+    default: op
+  asw.remove:
+    default: op
+  asw.upgrade:
+    default: op
+  asw.reload:
+    default: op
+  asw.replace:
+    default: op
+  asw.bypass.cooldown:
+    default: op
+  asw.finisher:
+    description: Hieu ung ket lieu khi ha guc muc tieu bang ky nang
+    default: true
+  asw.use:
+    description: Cho phep kich hoat ky nang tren vu khi
+    default: true
+  asw.givebook:
+    description: Lay / tang sach ky nang (givebook, books)
+    default: op
+  asw.book.use:
+    description: Keo sach ky nang len vu khi de ep
+    default: true
+  asw.boss:
+    description: Quan tri boss (spawn, give, kill, list, setspawn)
+    default: op
+  asw.boss.summon:
+    description: Dung vat pham trieu hoi boss
+    default: true

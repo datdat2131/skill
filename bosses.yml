@@ -1,0 +1,1137 @@
+# ============================================================
+#  AstraxSkillWeapon - bosses.yml  (HE THONG BOSS ASTRAXBOXMINE - 15 BOSS)
+#  tier: WORLD | LEGENDARY | DIVINE | SECRET | FINAL
+#  shape: HUMANOID | DRAGON | TREE | CRYSTAL (than that vo hinh, hinh anh la Block/Item Display)
+#  phases: pha dau hp 100; pha co awaken: true se doi mo hinh + to hon (awaken-model)
+#  music.sound: ten Sound (vd MUSIC_DISC_PIGSTEP); rewards.items: "VAT_LIEU|so_luong|ti_le_%|ten"
+#  Dinh dang vat pham day du: "VAT_LIEU|so_luong|ti_le_%|ten|dong lore 1;;dong lore 2|glow(true/false)" ({boss} = ten boss)
+#  summon-item: {material, name, lore: [..] ({name},{hp}), glow: true/false}
+#  requires: boss phai ha truoc moi duoc trieu hoi bang vat pham (admin bo qua)
+#  respawn-minutes + /asw boss setspawn <id>: hoi sinh theo lich tai diem co dinh
+# ============================================================
+#  Nang cap skill boss: moi pha co the co combo-chance (ra them 1 chieu), level-bonus (+cap skill),
+#  ultimate: "id:cap" + ultimate-interval (giay): tuyet chieu bao truoc ~2.3s. Boss: minion-skills, minion-cast-seconds: quai nho cung ra chieu.
+bosses:
+  hac_cot_ma_vuong:
+    tier: WORLD
+    shape: HUMANOID
+    lore: Bộ xương khổng lồ khoác giáp đen. Khi thức tỉnh, đôi mắt đỏ rực và bộ giáp Ma Vương hiện ra.
+    display-name: '&8&l☠ &7&lHẮC CỐT MA VƯƠNG &8&l☠'
+    entity: WITHER_SKELETON
+    health: 1500
+    scale: 3.0
+    damage: 18
+    speed: 0.28
+    armor: 14
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_SWORD
+    bossbar: {color: PURPLE, style: SEGMENTED_10}
+    skill-damage-multiplier: 0.45
+    skill-size-multiplier: 1.2
+    cast-range: 44
+    enrage-seconds: 420
+    spawn-weight: 6
+    death-style: SPIRES
+    music: {sound: MUSIC_DISC_OTHERSIDE, length-seconds: 195, volume: 0.7}
+    model:
+      enabled: true
+      full-body: true
+      glow-color: '#7A4DFF'
+      accent-color: '#FF2D2D'
+      blocks: [BLACK_CONCRETE, COAL_BLOCK, CRYING_OBSIDIAN, POLISHED_BLACKSTONE]
+    awaken-model:
+      blocks: [REDSTONE_BLOCK, BLACK_CONCRETE, RED_NETHER_BRICKS, CRYING_OBSIDIAN]
+      glow-color: '#FF1A1A'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 110
+        skills: ['blade_storm:3', 'sky_slash:3', 'phantom_dash:3', 'ma_cot_van_kiem:2']
+      p2:
+        hp: 60
+        interval: 88
+        skills: ['blade_storm:4', 'void_orb:3', 'dread_roar:3', 'sky_slash:4', 'ma_cot_van_kiem:3', 'thunder_chain:3']
+        speed-boost: 0.1
+        leap: 135
+        minions: SKELETON:4:60
+        message: '&8Hàng trăm thanh kiếm xương nổi lên!'
+        combo-chance: 0.2
+      p3:
+        hp: 25
+        interval: 66
+        skills: ['blade_storm:5', 'void_orb:5', 'dread_roar:5', 'phantom_dash:5', 'ma_cot_van_kiem:5', 'cyclone:4']
+        speed-boost: 0.2
+        leap: 100
+        minions: WITHER_SKELETON:3:90
+        message: '&c&lMA VƯƠNG THỨC TỈNH! &7Đôi mắt đỏ rực!'
+        awaken: true
+        combo-chance: 0.25
+        ultimate: doom_meteor_storm:3
+        ultimate-interval: 55
+    rewards:
+      exp: 2500
+      min-damage-percent: 3
+      commands: []
+      books: ['blade_storm:3:45', 'dread_roar:2:10']
+      items: [BONE_BLOCK|8|100|&f&lMa Cốt, NETHERITE_SCRAP|4|60|&8&lHắc Thiết, NETHERITE_INGOT|1|8|&8&lHắc Thiết Tinh Luyện]
+    first-kill:
+      commands: []
+      items: [NETHERITE_BLOCK|1|100|&8&lMa Vương Ấn]
+    respawn-minutes: 0
+    summon-item: {material: NETHER_STAR, name: '&8&l☠ Xương Ma Vương'}
+    armor-items: &id001 [NETHERITE_HELMET, NETHERITE_CHESTPLATE, NETHERITE_LEGGINGS, NETHERITE_BOOTS]
+    minion-skills: ['blade_storm:2']
+    minion-cast-seconds: 9
+  dung_nham_cu_nhan:
+    tier: WORLD
+    shape: HUMANOID
+    lore: Người khổng lồ bằng đá núi lửa. Nắm đấm dung nham nghiền nát mặt đất; khi thức tỉnh toàn thân rực như miệng núi lửa.
+    display-name: '&6&l🔥 &c&lDUNG NHAM CỰ NHÂN &6&l🔥'
+    entity: IRON_GOLEM
+    health: 1800
+    scale: 4.0
+    damage: 22
+    speed: 0.28
+    armor: 10
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_AXE
+    bossbar: {color: RED, style: SEGMENTED_10}
+    skill-damage-multiplier: 0.45
+    skill-size-multiplier: 1.2
+    cast-range: 44
+    enrage-seconds: 420
+    spawn-weight: 6
+    death-style: METEOR
+    music: {sound: MUSIC_DISC_PIGSTEP, length-seconds: 149, volume: 0.7}
+    model:
+      enabled: true
+      full-body: true
+      glow-color: '#FF6A00'
+      accent-color: '#FFD24D'
+      blocks: [MAGMA_BLOCK, BLACKSTONE, ORANGE_CONCRETE, SHROOMLIGHT]
+    awaken-model:
+      blocks: [SHROOMLIGHT, ORANGE_CONCRETE, LAVA, GOLD_BLOCK]
+      glow-color: '#FFB000'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 110
+        skills: ['titan_fist:3', 'earth_breaker:3', 'meteor_fall:3', 'dung_nham_phun_trao:2']
+      p2:
+        hp: 60
+        interval: 88
+        skills: ['titan_fist:4', 'earth_breaker:4', 'meteor_fall:4', 'dragon_wrath:3', 'dung_nham_phun_trao:3', 'doom_meteor_storm:2']
+        speed-boost: 0.1
+        leap: 135
+        minions: MAGMA_CUBE:3:60
+        message: '&6Nắm đấm dung nham giáng xuống!'
+        combo-chance: 0.2
+      p3:
+        hp: 25
+        interval: 66
+        skills: ['meteor_fall:5', 'doom_meteor_storm:3', 'titan_fist:5', 'earth_breaker:5', 'dung_nham_phun_trao:5', 'dread_roar:4']
+        speed-boost: 0.2
+        leap: 100
+        minions: BLAZE:3:60
+        message: '&c&lNÚI LỬA PHUN TRÀO!'
+        awaken: true
+        combo-chance: 0.25
+        ultimate: doom_meteor_storm:4
+        ultimate-interval: 55
+    rewards:
+      exp: 3000
+      min-damage-percent: 3
+      commands: []
+      books: ['titan_fist:3:45', 'meteor_fall:3:30']
+      items: [MAGMA_BLOCK|8|100|&6&lLõi Dung Nham, BLAZE_POWDER|16|70|&e&lBụi Nham Thạch, NETHERITE_SCRAP|3|40|&c&lMảnh Hỏa Thạch]
+    first-kill:
+      commands: []
+      items: [MAGMA_BLOCK|16|100|&6&lTinh Hoa Núi Lửa]
+    respawn-minutes: 0
+    summon-item: {material: MAGMA_BLOCK, name: '&6&l🔥 Lõi Dung Nham'}
+    minion-skills: ['meteor_fall:1']
+    minion-cast-seconds: 9
+  co_long_bang_gia:
+    tier: WORLD
+    shape: DRAGON
+    lore: 'Cổ long phủ băng tuyết: bão tuyết, tinh thể băng, đôi cánh băng. Ở giai đoạn cuối khoác giáp pha lê.'
+    display-name: '&b&l❄ &f&lCỔ LONG BĂNG GIÁ &b&l❄'
+    entity: RAVAGER
+    health: 2000
+    scale: 2.4
+    damage: 20
+    speed: 0.32
+    armor: 12
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_SWORD
+    bossbar: {color: WHITE, style: SEGMENTED_12}
+    skill-damage-multiplier: 0.45
+    skill-size-multiplier: 1.2
+    cast-range: 44
+    enrage-seconds: 420
+    spawn-weight: 5
+    death-style: SPIRES
+    music: {sound: MUSIC_DISC_CAT, length-seconds: 185, volume: 0.7}
+    model:
+      enabled: true
+      full-body: false
+      glow-color: '#9FE8FF'
+      accent-color: '#FFFFFF'
+      blocks: [PACKED_ICE, BLUE_ICE, LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE]
+    awaken-model:
+      blocks: [DIAMOND_BLOCK, BLUE_ICE, CYAN_STAINED_GLASS, AMETHYST_BLOCK]
+      glow-color: '#00E5FF'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 110
+        skills: ['frost_prison:3', 'tidal_wave:3', 'cyclone:3', 'bang_long_tuyet_bao:2']
+      p2:
+        hp: 60
+        interval: 88
+        skills: ['frost_prison:4', 'cyclone:4', 'nova_beam:3', 'prism_lance:3', 'bang_long_tuyet_bao:3', 'tinh_ha_sup_do:1']
+        speed-boost: 0.1
+        leap: 135
+        minions: STRAY:4:60
+        message: '&bBão tuyết nổi lên!'
+        combo-chance: 0.2
+      p3:
+        hp: 25
+        interval: 66
+        skills: ['frost_prison:5', 'nova_beam:5', 'cyclone:5', 'bang_long_tuyet_bao:5', 'dread_roar:4']
+        speed-boost: 0.2
+        leap: 100
+        minions: SNOW_GOLEM:3:40
+        message: '&f&lGIÁP PHA LÊ BĂNG HIỆN RA!'
+        awaken: true
+        combo-chance: 0.25
+        ultimate: hai_than_thon_thien:3
+        ultimate-interval: 55
+    rewards:
+      exp: 3000
+      min-damage-percent: 3
+      commands: []
+      books: ['frost_prison:3:45', 'tidal_wave:3:30']
+      items: [BLUE_ICE|16|100|&b&lLong Tinh Băng, DIAMOND|4|50|&b&lKim Cương Băng Vĩnh Cửu, PRISMARINE_CRYSTALS|16|80|&f&lPha Lê Băng]
+    first-kill:
+      commands: []
+      items: [DIAMOND_BLOCK|2|100|&b&lTim Băng Giá]
+    respawn-minutes: 0
+    summon-item: {material: BLUE_ICE, name: '&b&l❄ Long Tinh Băng'}
+    minion-skills: ['frost_prison:1']
+    minion-cast-seconds: 9
+  co_thu_huy_diet:
+    tier: WORLD
+    shape: TREE
+    lore: 'Cây cổ thụ có gương mặt quái vật: rễ khổng lồ, gai gỗ, triệu hồi cây hộ vệ. Rừng phát sáng xanh khi thức tỉnh.'
+    display-name: '&2&l🌲 &a&lCỔ THỤ HỦY DIỆT &2&l🌲'
+    entity: IRON_GOLEM
+    health: 1700
+    scale: 2.6
+    damage: 19
+    speed: 0.28
+    armor: 10
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_SWORD
+    bossbar: {color: GREEN, style: SEGMENTED_10}
+    skill-damage-multiplier: 0.45
+    skill-size-multiplier: 1.2
+    cast-range: 44
+    enrage-seconds: 420
+    spawn-weight: 5
+    death-style: VORTEX
+    music: {sound: MUSIC_DISC_STRAD, length-seconds: 188, volume: 0.7}
+    model:
+      enabled: true
+      full-body: false
+      glow-color: '#3DFF7A'
+      accent-color: '#B6FF4D'
+      blocks: [DARK_OAK_LOG, MOSS_BLOCK, OAK_LEAVES, STRIPPED_DARK_OAK_LOG]
+    awaken-model:
+      blocks: [EMERALD_BLOCK, SHROOMLIGHT, GREEN_STAINED_GLASS, MOSS_BLOCK]
+      glow-color: '#00FF66'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 110
+        skills: ['earth_breaker:3', 'cyclone:3', 'titan_fist:3', 'co_thu_cuong_re:2']
+      p2:
+        hp: 60
+        interval: 88
+        skills: ['earth_breaker:4', 'cyclone:4', 'thunder_chain:3', 'titan_fist:4', 'co_thu_cuong_re:3', 'abyss_maw:3']
+        speed-boost: 0.1
+        leap: 135
+        minions: ZOMBIE:4:70
+        message: '&2Rễ cây trồi lên từ lòng đất!'
+        combo-chance: 0.2
+      p3:
+        hp: 25
+        interval: 66
+        skills: ['earth_breaker:5', 'cyclone:5', 'titan_fist:5', 'dragon_wrath:3', 'co_thu_cuong_re:5', 'doom_meteor_storm:3']
+        speed-boost: 0.2
+        leap: 100
+        minions: IRON_GOLEM:2:120
+        message: '&a&lRỪNG GIÀ THỨC TỈNH!'
+        awaken: true
+        combo-chance: 0.25
+        ultimate: dread_roar:4
+        ultimate-interval: 55
+    rewards:
+      exp: 3000
+      min-damage-percent: 3
+      commands: []
+      books: ['earth_breaker:3:45', 'cyclone:3:30']
+      items: [OAK_LOG|32|100|&2&lGỗ Cổ Thụ, WHEAT_SEEDS|16|80|&a&lHạt Giống Cổ Đại, EMERALD|8|50|&a&lLục Bảo Rừng Xanh]
+    first-kill:
+      commands: []
+      items: [MOSS_BLOCK|16|100|&a&lTinh Hoa Rừng Già]
+    respawn-minutes: 0
+    summon-item: {material: OAK_SAPLING, name: '&2&l🌲 Hạt Giống Cổ Đại'}
+    minion-skills: ['earth_breaker:1']
+    minion-cast-seconds: 9
+  hac_long_de_vuong:
+    tier: LEGENDARY
+    shape: DRAGON
+    lore: Rồng đen giáp đỏ thẫm, triệu hồi linh hồn rồng và ma pháp trận. 3 giai đoạn.
+    display-name: '&4&l🐉 &c&lHẮC LONG ĐẾ VƯƠNG &4&l🐉'
+    entity: RAVAGER
+    health: 4000
+    scale: 3.2
+    damage: 30
+    speed: 0.32
+    armor: 16
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_SWORD
+    bossbar: {color: RED, style: SEGMENTED_12}
+    skill-damage-multiplier: 0.45
+    skill-size-multiplier: 1.3
+    cast-range: 44
+    enrage-seconds: 600
+    spawn-weight: 4
+    death-style: METEOR
+    music: {sound: MUSIC_DISC_PIGSTEP, length-seconds: 149, volume: 0.7}
+    model:
+      enabled: true
+      full-body: false
+      glow-color: '#FF1F3D'
+      accent-color: '#FFB347'
+      blocks: [BLACK_CONCRETE, RED_CONCRETE, OBSIDIAN, CRIMSON_NYLIUM]
+    awaken-model:
+      blocks: [REDSTONE_BLOCK, OBSIDIAN, RED_NETHER_BRICKS, GOLD_BLOCK]
+      glow-color: '#FF0000'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 110
+        skills: ['dragon_wrath:3', 'abyss_maw:3', 'cyclone:3']
+      p2:
+        hp: 60
+        interval: 88
+        skills: ['dragon_wrath:4', 'abyss_maw:4', 'doom_meteor_storm:3', 'dread_roar:4']
+        speed-boost: 0.1
+        leap: 135
+        minions: VEX:5:40
+        message: '&4Linh hồn rồng gào thét!'
+        combo-chance: 0.3
+      p3:
+        hp: 25
+        interval: 66
+        skills: ['dragon_wrath:5', 'abyss_maw:5', 'doom_meteor_storm:5', 'dread_roar:5', 'nhat_thuc_vinh_hang:3']
+        speed-boost: 0.2
+        leap: 100
+        minions: WITHER_SKELETON:3:100
+        message: '&c&lHẮC LONG PHẪN NỘ!'
+        awaken: true
+        combo-chance: 0.35
+        level-bonus: 1
+        ultimate: cuu_long_than_phat:3
+        ultimate-interval: 50
+    rewards:
+      exp: 6000
+      min-damage-percent: 2
+      commands: []
+      books: ['dragon_wrath:4:40', 'abyss_maw:3:30', 'doom_meteor_storm:2:10']
+      items: [DRAGON_BREATH|8|100|&4&lHơi Thở Hắc Long, NETHERITE_INGOT|2|50|&c&lHuyết Hắc Thiết, CRYING_OBSIDIAN|16|100|&4&lHắc Long Tâm]
+    first-kill:
+      commands: []
+      items: [DRAGON_HEAD|1|100|&4&lĐầu Hắc Long]
+    respawn-minutes: 0
+    summon-item: {material: DRAGON_EGG, name: '&4&l🐉 Trứng Hắc Long'}
+    minion-skills: ['dragon_wrath:2']
+    minion-cast-seconds: 9
+  thien_su_sa_nga:
+    tier: LEGENDARY
+    shape: HUMANOID
+    lore: 'Thiên sứ cánh đen giáp vàng: kiếm ánh sáng, kết giới. Dạng cuối là Hắc Thiên Sứ.'
+    display-name: '&f&l✧ &8&lTHIÊN SỨ SA NGÃ &f&l✧'
+    entity: WITHER_SKELETON
+    health: 3600
+    scale: 2.8
+    damage: 28
+    speed: 0.28
+    armor: 14
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: DIAMOND_SWORD
+    bossbar: {color: WHITE, style: SEGMENTED_20}
+    skill-damage-multiplier: 0.45
+    skill-size-multiplier: 1.3
+    cast-range: 44
+    enrage-seconds: 600
+    spawn-weight: 4
+    death-style: SPIRES
+    music: {sound: MUSIC_DISC_RELIC, length-seconds: 218, volume: 0.7}
+    model:
+      enabled: true
+      full-body: true
+      glow-color: '#FFE27A'
+      accent-color: '#FFFFFF'
+      blocks: [WHITE_CONCRETE, GOLD_BLOCK, QUARTZ_BLOCK, YELLOW_STAINED_GLASS]
+    awaken-model:
+      blocks: [BLACK_CONCRETE, OBSIDIAN, PURPLE_STAINED_GLASS, GOLD_BLOCK]
+      glow-color: '#7A00FF'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 110
+        skills: ['celestial_rain:3', 'thunder_chain:3', 'prism_lance:3', 'thien_su_sa_nga_vu:2']
+      p2:
+        hp: 60
+        interval: 88
+        skills: ['celestial_rain:4', 'holy_aegis:3', 'prism_lance:4', 'thunder_judgment:3', 'thien_su_sa_nga_vu:3', 'prism_lance:4']
+        speed-boost: 0.1
+        leap: 135
+        minions: VEX:4:50
+        message: '&fKiếm ánh sáng giáng thế!'
+        combo-chance: 0.3
+      p3:
+        hp: 25
+        interval: 66
+        skills: ['celestial_rain:5', 'thunder_judgment:5', 'holy_aegis:3', 'dread_roar:3', 'thien_su_sa_nga_vu:5', 'celestial_rain:5']
+        speed-boost: 0.2
+        leap: 100
+        minions: STRAY:3:80
+        message: '&8&lHẮC THIÊN SỨ THỨC TỈNH!'
+        awaken: true
+        combo-chance: 0.35
+        level-bonus: 1
+        ultimate: van_kiem_thien_khai:3
+        ultimate-interval: 50
+    rewards:
+      exp: 6000
+      min-damage-percent: 2
+      commands: []
+      books: ['celestial_rain:4:40', 'thunder_chain:4:30', 'holy_aegis:3:25']
+      items: [GOLD_BLOCK|4|100|&6&lMảnh Thánh Quang, NETHER_STAR|1|35|&f&lThánh Tâm, GLOWSTONE|16|100|&e&lBụi Thiên Sứ]
+    first-kill:
+      commands: []
+      items: [BEACON|1|100|&f&lThánh Huy]
+    respawn-minutes: 0
+    summon-item: {material: NETHER_STAR, name: '&f&l✧ Lông Vũ Thiên Sứ'}
+    armor-items: [GOLDEN_HELMET, GOLDEN_CHESTPLATE, GOLDEN_LEGGINGS, GOLDEN_BOOTS]
+    minion-skills: ['prism_lance:2']
+    minion-cast-seconds: 9
+  chien_than_bat_diet:
+    tier: LEGENDARY
+    shape: HUMANOID
+    lore: 'Chiến binh khổng lồ giáp thần: thần kiếm và khiên cổ. Giáp biến đổi khi thức tỉnh.'
+    display-name: '&6&l⚔ &e&lCHIẾN THẦN BẤT DIỆT &6&l⚔'
+    entity: IRON_GOLEM
+    health: 4200
+    scale: 4.2
+    damage: 32
+    speed: 0.28
+    armor: 18
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_SWORD
+    bossbar: {color: YELLOW, style: SEGMENTED_10}
+    skill-damage-multiplier: 0.45
+    skill-size-multiplier: 1.3
+    cast-range: 44
+    enrage-seconds: 600
+    spawn-weight: 4
+    death-style: METEOR
+    music: {sound: MUSIC_DISC_FAR, length-seconds: 174, volume: 0.7}
+    model:
+      enabled: true
+      full-body: true
+      glow-color: '#FFD24D'
+      accent-color: '#7FD8FF'
+      blocks: [GOLD_BLOCK, LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, SEA_LANTERN]
+    awaken-model:
+      blocks: [NETHERITE_BLOCK, GOLD_BLOCK, RED_CONCRETE, SEA_LANTERN]
+      glow-color: '#FF4D4D'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 110
+        skills: ['sky_slash:3', 'titan_fist:3', 'phantom_dash:3', 'van_kiem_thien_khai:2']
+      p2:
+        hp: 60
+        interval: 88
+        skills: ['sky_slash:4', 'titan_fist:4', 'holy_aegis:3', 'blade_storm:4', 'ma_cot_van_kiem:4', 'dung_nham_phun_trao:3']
+        speed-boost: 0.1
+        leap: 135
+        minions: IRON_GOLEM:2:150
+        message: '&6Thần kiếm xé gió!'
+        combo-chance: 0.3
+      p3:
+        hp: 25
+        interval: 66
+        skills: ['sky_slash:5', 'titan_fist:5', 'holy_aegis:4', 'van_kiem_thien_khai:3', 'van_kiem_thien_khai:5', 'ma_cot_van_kiem:5']
+        speed-boost: 0.2
+        leap: 100
+        minions: WITHER_SKELETON:3:100
+        message: '&c&lGIÁP THẦN BIẾN ĐỔI!'
+        awaken: true
+        combo-chance: 0.35
+        level-bonus: 1
+        ultimate: doom_meteor_storm:5
+        ultimate-interval: 50
+    rewards:
+      exp: 6000
+      min-damage-percent: 2
+      commands: []
+      books: ['sky_slash:4:40', 'titan_fist:4:30', 'van_kiem_thien_khai:2:10']
+      items: [GOLD_BLOCK|8|100|&6&lGiáp Thần Vụn, NETHERITE_INGOT|2|50|&e&lChiến Thần Thiết, SHIELD|1|15|&6&lKhiên Cổ Đại]
+    first-kill:
+      commands: []
+      items: [NETHERITE_SWORD|1|100|&6&lThần Kiếm Chiến Thần]
+    respawn-minutes: 0
+    summon-item: {material: GOLDEN_APPLE, name: '&6&l⚔ Chiến Thần Ấn'}
+    armor-items: *id001
+    minion-skills: ['sky_slash:3']
+    minion-cast-seconds: 9
+  hu_khong_thon_phe:
+    tier: LEGENDARY
+    shape: CRYSTAL
+    lore: 'Quái vật hư không: cổng không gian và pha lê tím. Dạng thứ hai xuất hiện khi gần chết.'
+    display-name: '&5&l◈ &d&lHƯ KHÔNG THÔN PHỆ &5&l◈'
+    entity: ENDERMAN
+    health: 3800
+    scale: 2.4
+    damage: 27
+    speed: 0.28
+    armor: 12
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_SWORD
+    bossbar: {color: PURPLE, style: SEGMENTED_12}
+    skill-damage-multiplier: 0.45
+    skill-size-multiplier: 1.3
+    cast-range: 44
+    enrage-seconds: 600
+    spawn-weight: 4
+    death-style: VORTEX
+    music: {sound: MUSIC_END, length-seconds: 200, volume: 0.7}
+    model:
+      enabled: true
+      full-body: false
+      glow-color: '#B040FF'
+      accent-color: '#FF7AFF'
+      blocks: [PURPLE_CONCRETE, OBSIDIAN, AMETHYST_BLOCK, MAGENTA_STAINED_GLASS]
+    awaken-model:
+      blocks: [BLACK_CONCRETE, CRYING_OBSIDIAN, PURPLE_STAINED_GLASS, END_STONE]
+      glow-color: '#8000FF'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 110
+        skills: ['abyss_maw:3', 'void_orb:3', 'nhat_thuc_vinh_hang:2', 'hu_khong_cong_trieu:2']
+      p2:
+        hp: 60
+        interval: 88
+        skills: ['abyss_maw:4', 'void_orb:4', 'prism_lance:4', 'nhat_thuc_vinh_hang:3', 'hu_khong_cong_trieu:3', 'nova_beam:3']
+        speed-boost: 0.1
+        leap: 135
+        minions: ENDERMITE:5:30
+        message: '&5Cổng hư không mở ra!'
+        combo-chance: 0.3
+      p3:
+        hp: 25
+        interval: 66
+        skills: ['abyss_maw:5', 'void_orb:5', 'nhat_thuc_vinh_hang:4', 'dread_roar:5', 'hu_khong_cong_trieu:5', 'phantom_dash:5']
+        speed-boost: 0.2
+        leap: 100
+        minions: VEX:4:50
+        message: '&d&lDẠNG THỨ HAI: THÔN PHỆ TẤT CẢ!'
+        awaken: true
+        combo-chance: 0.35
+        level-bonus: 1
+        ultimate: nhat_thuc_vinh_hang:3
+        ultimate-interval: 50
+    rewards:
+      exp: 6000
+      min-damage-percent: 2
+      commands: []
+      books: ['abyss_maw:4:40', 'void_orb:4:30', 'nhat_thuc_vinh_hang:2:15']
+      items: [ENDER_EYE|8|100|&5&lMắt Hư Không, AMETHYST_SHARD|32|100|&d&lHư Không Thạch, END_CRYSTAL|1|20|&d&lPha Lê Hư Không]
+    first-kill:
+      commands: []
+      items: [DRAGON_EGG|1|100|&5&lTrứng Hư Không]
+    respawn-minutes: 0
+    summon-item: {material: ENDER_EYE, name: '&5&l◈ Lõi Hư Không'}
+    minion-skills: ['void_orb:2']
+    minion-cast-seconds: 9
+  astra_dragon_long_than:
+    tier: DIVINE
+    shape: DRAGON
+    lore: Rồng vàng-xanh với hào quang và đôi cánh năng lượng. 3 hình thái.
+    display-name: '&6&l🐲 &b&lASTRA DRAGON &6&l– &e&lLONG THẦN'
+    entity: RAVAGER
+    health: 8000
+    scale: 3.6
+    damage: 40
+    speed: 0.32
+    armor: 20
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_SWORD
+    bossbar: {color: YELLOW, style: SEGMENTED_20}
+    skill-damage-multiplier: 0.35
+    skill-size-multiplier: 1.3
+    cast-range: 44
+    enrage-seconds: 600
+    spawn-weight: 3
+    death-style: METEOR
+    music: {sound: MUSIC_DISC_CREATOR, length-seconds: 176, volume: 0.7}
+    model:
+      enabled: true
+      full-body: false
+      glow-color: '#4DC3FF'
+      accent-color: '#FFD54D'
+      blocks: [GOLD_BLOCK, LIGHT_BLUE_STAINED_GLASS, SEA_LANTERN, DIAMOND_BLOCK]
+    awaken-model:
+      blocks: [GOLD_BLOCK, YELLOW_CONCRETE, SEA_LANTERN, WHITE_CONCRETE]
+      glow-color: '#FFE066'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 100
+        skills: ['van_kiem_thien_khai:3', 'nova_beam:3', 'cuu_long_than_phat:2', 'bang_long_tuyet_bao:3', 'hai_than_thon_thien:2']
+      p2:
+        hp: 60
+        interval: 78
+        skills: ['van_kiem_thien_khai:4', 'nova_beam:4', 'celestial_rain:4', 'holy_aegis:3', 'bang_long_tuyet_bao:4', 'hai_than_thon_thien:3']
+        speed-boost: 0.1
+        leap: 135
+        minions: VEX:5:60
+        message: '&bLong Thần chuyển hình thái II!'
+        combo-chance: 0.4
+        ultimate: cuu_long_than_phat:4
+        ultimate-interval: 45
+      p3:
+        hp: 25
+        interval: 56
+        skills: ['van_kiem_thien_khai:5', 'cuu_long_than_phat:4', 'nova_beam:5', 'holy_aegis:4', 'dragon_wrath:5', 'hai_than_thon_thien:5', 'bang_long_tuyet_bao:5']
+        speed-boost: 0.2
+        leap: 100
+        minions: IRON_GOLEM:2:200
+        message: '&6&lLONG THẦN: HÌNH THÁI CUỐI CÙNG!'
+        awaken: true
+        combo-chance: 0.45
+        level-bonus: 1
+        ultimate: cuu_long_than_phat:5
+        ultimate-interval: 45
+    rewards:
+      exp: 12000
+      min-damage-percent: 2
+      commands: []
+      books: ['cuu_long_than_phat:3:40', 'van_kiem_thien_khai:3:25', 'holy_aegis:3:20']
+      items: [GOLD_BLOCK|8|100|&6&lVảy Long Thần, NETHER_STAR|2|60|&b&lLong Thần Huyết, BEACON|1|20|&e&lLong Thần Tâm]
+    first-kill:
+      commands: []
+      items: [ENCHANTED_GOLDEN_APPLE|2|100|&6&lQuả Long Thần]
+    respawn-minutes: 0
+    summon-item: {material: NETHER_STAR, name: '&6&l🐲 Huyết Long Thần'}
+    minion-skills: ['nova_beam:2']
+    minion-cast-seconds: 7
+  vo_cuc_tu_than:
+    tier: DIVINE
+    shape: HUMANOID
+    lore: Tử thần khổng lồ với ngai vàng bóng tối, lưỡi hái ma thuật và kết giới. Cánh đen ở dạng cuối.
+    display-name: '&8&l☠ &5&lVÔ CỰC TỬ THẦN &8&l☠'
+    entity: WITHER_SKELETON
+    health: 7500
+    scale: 4.0
+    damage: 38
+    speed: 0.28
+    armor: 18
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_HOE
+    bossbar: {color: PURPLE, style: SEGMENTED_20}
+    skill-damage-multiplier: 0.35
+    skill-size-multiplier: 1.3
+    cast-range: 44
+    enrage-seconds: 600
+    spawn-weight: 3
+    death-style: VORTEX
+    music: {sound: MUSIC_DISC_OTHERSIDE, length-seconds: 195, volume: 0.7}
+    model:
+      enabled: true
+      full-body: true
+      glow-color: '#7A00FF'
+      accent-color: '#C07AFF'
+      blocks: [BLACK_CONCRETE, PURPLE_CONCRETE, CRYING_OBSIDIAN, AMETHYST_BLOCK]
+    awaken-model:
+      blocks: [BLACK_CONCRETE, PURPLE_STAINED_GLASS, OBSIDIAN, SOUL_SAND]
+      glow-color: '#C000FF'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 100
+        skills: ['dread_roar:3', 'abyss_maw:3', 'void_orb:3', 'tinh_ha_sup_do:2']
+      p2:
+        hp: 60
+        interval: 78
+        skills: ['dread_roar:4', 'abyss_maw:4', 'nhat_thuc_vinh_hang:3', 'hu_khong_cong_trieu:4', 'tinh_ha_sup_do:3']
+        speed-boost: 0.1
+        leap: 135
+        minions: WITHER_SKELETON:4:120
+        message: '&5Lưỡi hái ma thuật vung lên!'
+        combo-chance: 0.4
+        ultimate: nhat_thuc_vinh_hang:4
+        ultimate-interval: 45
+      p3:
+        hp: 25
+        interval: 56
+        skills: ['dread_roar:5', 'abyss_maw:5', 'nhat_thuc_vinh_hang:4', 'hu_khong_cong_trieu:5', 'tinh_ha_sup_do:5']
+        speed-boost: 0.2
+        leap: 100
+        minions: VEX:5:50
+        message: '&8&lCÁNH ĐEN TỬ THẦN XÒE RA!'
+        awaken: true
+        combo-chance: 0.45
+        level-bonus: 1
+        ultimate: nhat_thuc_vinh_hang:5
+        ultimate-interval: 45
+    rewards:
+      exp: 12000
+      min-damage-percent: 2
+      commands: []
+      books: ['dread_roar:3:40', 'abyss_maw:3:25', 'dread_roar:3:25']
+      items: [WITHER_SKELETON_SKULL|1|40|&8&lSọ Tử Thần, NETHERITE_INGOT|3|60|&5&lTử Thần Thiết, SOUL_LANTERN|4|100|&5&lĐèn Linh Hồn]
+    first-kill:
+      commands: []
+      items: [NETHERITE_HOE|1|100|&5&lLưỡi Hái Tử Thần]
+    respawn-minutes: 0
+    summon-item: {material: WITHER_SKELETON_SKULL, name: '&5&l☠ Tử Thần Ấn'}
+    minion-skills: ['void_orb:3']
+    minion-cast-seconds: 7
+  thoi_khong_chi_than:
+    tier: DIVINE
+    shape: CRYSTAL
+    lore: 'Chiếc đồng hồ khổng lồ: bánh răng ma thuật, hiệu ứng không gian và bản sao.'
+    display-name: '&e&l⌚ &b&lTHỜI KHÔNG CHI THẦN &e&l⌚'
+    entity: IRON_GOLEM
+    health: 8200
+    scale: 3.4
+    damage: 36
+    speed: 0.28
+    armor: 18
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_SWORD
+    bossbar: {color: BLUE, style: SEGMENTED_20}
+    skill-damage-multiplier: 0.35
+    skill-size-multiplier: 1.3
+    cast-range: 44
+    enrage-seconds: 600
+    spawn-weight: 3
+    death-style: SPIRES
+    music: {sound: MUSIC_DISC_CHIRP, length-seconds: 185, volume: 0.7}
+    model:
+      enabled: true
+      full-body: false
+      glow-color: '#66F0FF'
+      accent-color: '#FFE066'
+      blocks: [CLOCK, GOLD_BLOCK, LIGHT_BLUE_STAINED_GLASS, COPPER_BLOCK]
+    awaken-model:
+      blocks: [CYAN_CONCRETE, GOLD_BLOCK, WHITE_STAINED_GLASS, SEA_LANTERN]
+      glow-color: '#00F0FF'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 100
+        skills: ['van_co_thoi_khong:2', 'phantom_dash:3', 'nova_beam:3', 'hu_khong_cong_trieu:3']
+      p2:
+        hp: 60
+        interval: 78
+        skills: ['van_co_thoi_khong:3', 'phantom_dash:4', 'nova_beam:4', 'nhat_thuc_vinh_hang:3', 'hu_khong_cong_trieu:4', 'tinh_ha_sup_do:3']
+        speed-boost: 0.1
+        leap: 135
+        minions: VEX:6:50
+        message: '&bBản sao thời gian xuất hiện!'
+        combo-chance: 0.4
+        ultimate: van_co_thoi_khong:4
+        ultimate-interval: 45
+      p3:
+        hp: 25
+        interval: 56
+        skills: ['van_co_thoi_khong:5', 'phantom_dash:5', 'nova_beam:5', 'tinh_ha_sup_do:5', 'hu_khong_cong_trieu:5']
+        speed-boost: 0.2
+        leap: 100
+        minions: VEX:6:50
+        message: '&e&lTHỜI GIAN NGỪNG TRÔI!'
+        awaken: true
+        combo-chance: 0.45
+        level-bonus: 1
+        ultimate: van_co_thoi_khong:5
+        ultimate-interval: 45
+    rewards:
+      exp: 12000
+      min-damage-percent: 2
+      commands: []
+      books: ['van_co_thoi_khong:3:40', 'van_co_thoi_khong:3:25', 'nhat_thuc_vinh_hang:3:25']
+      items: [CLOCK|4|100|&e&lBánh Răng Thời Gian, AMETHYST_BLOCK|8|100|&b&lThời Không Thạch, NETHER_STAR|1|40|&b&lĐồng Hồ Cổ]
+    first-kill:
+      commands: []
+      items: [RECOVERY_COMPASS|1|100|&b&lKim Thời Không]
+    respawn-minutes: 0
+    summon-item: {material: CLOCK, name: '&b&l⌚ Thời Không Thạch'}
+    minion-skills: ['phantom_dash:3']
+    minion-cast-seconds: 7
+  nhat_dieu_than_hoang:
+    tier: DIVINE
+    shape: HUMANOID
+    lore: Vị thần mặt trời với những vòng hào quang vàng. Dạng Thần Hoàng khi thức tỉnh.
+    display-name: '&6&l☀ &e&lNHẬT DIỆU THẦN HOÀNG &6&l☀'
+    entity: BLAZE
+    health: 9000
+    scale: 3.8
+    damage: 40
+    speed: 0.28
+    armor: 18
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: GOLDEN_SWORD
+    bossbar: {color: YELLOW, style: SEGMENTED_20}
+    skill-damage-multiplier: 0.35
+    skill-size-multiplier: 1.3
+    cast-range: 44
+    enrage-seconds: 600
+    spawn-weight: 3
+    death-style: METEOR
+    music: {sound: MUSIC_DISC_5, length-seconds: 178, volume: 0.7}
+    model:
+      enabled: true
+      full-body: true
+      glow-color: '#FFC933'
+      accent-color: '#FF6A00'
+      blocks: [GOLD_BLOCK, ORANGE_CONCRETE, YELLOW_CONCRETE, GLOWSTONE]
+    awaken-model:
+      blocks: [GOLD_BLOCK, SHROOMLIGHT, RED_CONCRETE, SEA_LANTERN]
+      glow-color: '#FF5A00'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 100
+        skills: ['phuong_hoang_than_gioi:2', 'phoenix_descent:3', 'celestial_rain:3', 'dung_nham_phun_trao:3']
+      p2:
+        hp: 60
+        interval: 78
+        skills: ['phuong_hoang_than_gioi:3', 'phoenix_descent:4', 'dragon_wrath:4', 'meteor_fall:4', 'dung_nham_phun_trao:4', 'thien_su_sa_nga_vu:3']
+        speed-boost: 0.1
+        leap: 135
+        minions: BLAZE:5:80
+        message: '&6Vầng dương chói lọi!'
+        combo-chance: 0.4
+        ultimate: phuong_hoang_than_gioi:4
+        ultimate-interval: 45
+      p3:
+        hp: 25
+        interval: 56
+        skills: ['phuong_hoang_than_gioi:5', 'phoenix_descent:5', 'dragon_wrath:5', 'celestial_rain:5', 'meteor_fall:5', 'thien_su_sa_nga_vu:5', 'dung_nham_phun_trao:5']
+        speed-boost: 0.2
+        leap: 100
+        minions: IRON_GOLEM:2:200
+        message: '&e&lTHẦN HOÀNG GIÁNG THẾ!'
+        awaken: true
+        combo-chance: 0.45
+        level-bonus: 1
+        ultimate: phuong_hoang_than_gioi:5
+        ultimate-interval: 45
+    rewards:
+      exp: 12000
+      min-damage-percent: 2
+      commands: []
+      books: ['phuong_hoang_than_gioi:3:40', 'phoenix_descent:4:25', 'dragon_wrath:4:25']
+      items: [SUNFLOWER|16|100|&e&lHoa Mặt Trời, GLOWSTONE|32|100|&6&lNhật Diệu Thạch, NETHER_STAR|2|60|&6&lNhật Diệu Thần Hạch]
+    first-kill:
+      commands: []
+      items: [TOTEM_OF_UNDYING|1|100|&6&lThần Hoàng Ấn]
+    respawn-minutes: 0
+    summon-item: {material: SUNFLOWER, name: '&6&l☀ Hạch Nhật Diệu'}
+    armor-items: [GOLDEN_HELMET, GOLDEN_CHESTPLATE, GOLDEN_LEGGINGS, GOLDEN_BOOTS]
+    minion-skills: ['phoenix_descent:2']
+    minion-cast-seconds: 7
+  hon_mang_long_de:
+    tier: SECRET
+    shape: DRAGON
+    lore: Rồng cổ đại với hai luồng năng lượng đối lập. Nhiều giai đoạn.
+    display-name: '&f&l☯ &8&lHỖN MANG LONG ĐẾ &f&l☯'
+    entity: RAVAGER
+    health: 14000
+    scale: 4.0
+    damage: 48
+    speed: 0.32
+    armor: 22
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_SWORD
+    bossbar: {color: WHITE, style: SEGMENTED_20}
+    skill-damage-multiplier: 0.35
+    skill-size-multiplier: 1.3
+    cast-range: 44
+    enrage-seconds: 600
+    spawn-weight: 1
+    death-style: VORTEX
+    music: {sound: MUSIC_DISC_PRECIPICE, length-seconds: 299, volume: 0.7}
+    model:
+      enabled: true
+      full-body: false
+      glow-color: '#FFFFFF'
+      accent-color: '#222222'
+      blocks: [BLACK_CONCRETE, WHITE_CONCRETE, OBSIDIAN, QUARTZ_BLOCK]
+    awaken-model:
+      blocks: [WHITE_CONCRETE, BLACK_CONCRETE, GOLD_BLOCK, CRYING_OBSIDIAN]
+      glow-color: '#FFFFFF'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 100
+        skills: ['cuu_long_than_phat:3', 'nhat_thuc_vinh_hang:3', 'van_kiem_thien_khai:3', 'hai_than_thon_thien:2']
+      p2:
+        hp: 65
+        interval: 78
+        skills: ['cuu_long_than_phat:4', 'nhat_thuc_vinh_hang:4', 'van_kiem_thien_khai:4', 'dread_roar:4', 'holy_aegis:4', 'hai_than_thon_thien:3', 'tinh_ha_sup_do:3']
+        speed-boost: 0.1
+        leap: 135
+        minions: VEX:6:60
+        message: '&fÂm và Dương xung đột!'
+        combo-chance: 0.5
+      p3:
+        hp: 30
+        interval: 56
+        skills: ['cuu_long_than_phat:5', 'nhat_thuc_vinh_hang:5', 'van_kiem_thien_khai:5', 'dread_roar:5', 'frost_prison:5', 'hai_than_thon_thien:5', 'tinh_ha_sup_do:5']
+        speed-boost: 0.2
+        leap: 100
+        minions: WITHER_SKELETON:3:150
+        message: '&8&lHỖN MANG THỨC TỈNH!'
+        awaken: true
+        combo-chance: 0.55
+        level-bonus: 1
+        ultimate: cuu_long_than_phat:5
+        ultimate-interval: 40
+      p4:
+        hp: 12
+        interval: 34
+        skills: ['astra_ultimate:2', 'cuu_long_than_phat:5', 'nhat_thuc_vinh_hang:5', 'van_co_thoi_khong:5']
+        speed-boost: 0.3
+        leap: 70
+        minions: WITHER_SKELETON:3:150
+        message: '&f&lHỖN MANG – CHUNG CỤC!'
+        combo-chance: 0.6
+        level-bonus: 1
+        ultimate: astra_ultimate:3
+        ultimate-interval: 40
+    rewards:
+      exp: 25000
+      min-damage-percent: 2
+      commands: []
+      books: ['cuu_long_than_phat:4:50', 'van_kiem_thien_khai:4:30', 'dread_roar:4:30']
+      items: [NETHER_STAR|3|100|&f&lHỗn Mang Long Tâm, DRAGON_EGG|1|10|&8&lTrứng Hỗn Mang, NETHERITE_INGOT|4|80|&f&lHỗn Mang Thiết]
+    first-kill:
+      commands: []
+      items: [ELYTRA|1|100|&f&lCánh Hỗn Mang]
+    respawn-minutes: 0
+    summon-item: {material: NETHER_STAR, name: '&f&l☯ Lõi Hỗn Mang'}
+    secret: true
+    auto-spawn: false
+    minion-skills: ['nova_beam:3']
+    minion-cast-seconds: 7
+  thuc_the_sang_the:
+    tier: SECRET
+    shape: CRYSTAL
+    lore: Thực thể vô định hình cấu thành từ pha lê và ma pháp trận.
+    display-name: '&b&l✦ &d&lTHỰC THỂ SÁNG THẾ &b&l✦'
+    entity: WARDEN
+    health: 16000
+    scale: 3.8
+    damage: 50
+    speed: 0.28
+    armor: 24
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_SWORD
+    bossbar: {color: PINK, style: SEGMENTED_20}
+    skill-damage-multiplier: 0.35
+    skill-size-multiplier: 1.3
+    cast-range: 44
+    enrage-seconds: 600
+    spawn-weight: 1
+    death-style: SPIRES
+    music: {sound: MUSIC_DISC_CREATOR_MUSIC_BOX, length-seconds: 73, volume: 0.7}
+    model:
+      enabled: true
+      full-body: false
+      glow-color: '#D98CFF'
+      accent-color: '#8CF0FF'
+      blocks: [AMETHYST_BLOCK, SEA_LANTERN, PURPLE_STAINED_GLASS, WHITE_STAINED_GLASS]
+    awaken-model:
+      blocks: [END_ROD, SEA_LANTERN, WHITE_STAINED_GLASS, AMETHYST_BLOCK]
+      glow-color: '#FFFFFF'
+      scale-multiplier: 1.25
+    phases:
+      p1:
+        hp: 100
+        interval: 100
+        skills: ['van_co_thoi_khong:3', 'nhat_thuc_vinh_hang:3', 'thien_su_sa_nga_vu:4', 'tinh_ha_sup_do:3']
+      p2:
+        hp: 60
+        interval: 78
+        skills: ['van_co_thoi_khong:4', 'nhat_thuc_vinh_hang:4', 'holy_aegis:4', 'van_kiem_thien_khai:3', 'thien_su_sa_nga_vu:5', 'hu_khong_cong_trieu:4']
+        speed-boost: 0.1
+        leap: 135
+        minions: VEX:6:70
+        message: '&dPha lê vỡ ra thành vạn mảnh!'
+        combo-chance: 0.5
+        ultimate: tinh_ha_sup_do:5
+        ultimate-interval: 40
+      p3:
+        hp: 25
+        interval: 56
+        skills: ['van_co_thoi_khong:5', 'nhat_thuc_vinh_hang:5', 'van_kiem_thien_khai:5', 'frost_prison:5', 'hai_than_thon_thien:5', 'thien_su_sa_nga_vu:5', 'hu_khong_cong_trieu:5']
+        speed-boost: 0.2
+        leap: 100
+        minions: VEX:6:70
+        message: '&b&lSÁNG THẾ – KIẾN TẠO LẠI!'
+        awaken: true
+        combo-chance: 0.55
+        level-bonus: 1
+        ultimate: astra_ultimate:3
+        ultimate-interval: 40
+    rewards:
+      exp: 28000
+      min-damage-percent: 2
+      commands: []
+      books: ['van_co_thoi_khong:4:50', 'van_co_thoi_khong:4:30', 'nhat_thuc_vinh_hang:4:30']
+      items: [AMETHYST_BLOCK|16|100|&d&lPha Lê Sáng Thế, NETHER_STAR|3|100|&b&lSáng Thế Chi Tâm, END_CRYSTAL|2|40|&d&lTinh Thể Nguyên Sơ]
+    first-kill:
+      commands: []
+      items: [BEACON|2|100|&b&lĐèn Hiệu Sáng Thế]
+    respawn-minutes: 0
+    summon-item: {material: END_CRYSTAL, name: '&b&l✦ Hạt Giống Sáng Thế'}
+    secret: true
+    auto-spawn: false
+    minion-skills: ['prism_lance:3']
+    minion-cast-seconds: 7
+  ast_rax:
+    tier: FINAL
+    shape: DRAGON
+    lore: 'Rồng thần đen-vàng cánh khổng lồ: Đấng Khởi Nguyên. Boss cuối của máy chủ, chỉ ai đã hạ cả 14 boss khác mới triệu hồi được.'
+    display-name: '&0&l✦ &6&lAST RAX &8&l– &e&lĐẤNG KHỞI NGUYÊN &0&l✦'
+    entity: RAVAGER
+    health: 30000
+    scale: 5.0
+    damage: 70
+    speed: 0.32
+    armor: 28
+    knockback-resistance: 1.0
+    follow-range: 64
+    weapon: NETHERITE_SWORD
+    bossbar: {color: YELLOW, style: SEGMENTED_20}
+    skill-damage-multiplier: 0.35
+    skill-size-multiplier: 1.3
+    cast-range: 44
+    enrage-seconds: 600
+    spawn-weight: 1
+    death-style: METEOR
+    music: {sound: MUSIC_DISC_PRECIPICE, length-seconds: 299, volume: 0.7}
+    model:
+      enabled: true
+      full-body: false
+      glow-color: '#FFC933'
+      accent-color: '#FFFFFF'
+      blocks: [BLACK_CONCRETE, GOLD_BLOCK, YELLOW_CONCRETE, OBSIDIAN]
+    awaken-model:
+      blocks: [BLACK_CONCRETE, GOLD_BLOCK, WHITE_CONCRETE, GLOWSTONE]
+      glow-color: '#FFFFFF'
+      scale-multiplier: 1.35
+    phases:
+      p1:
+        hp: 100
+        interval: 100
+        skills: ['van_kiem_thien_khai:4', 'cuu_long_than_phat:4', 'nhat_thuc_vinh_hang:4', 'holy_aegis:4', 'tinh_ha_sup_do:4', 'hai_than_thon_thien:3']
+      p2:
+        hp: 65
+        interval: 78
+        skills: ['van_co_thoi_khong:5', 'dread_roar:5', 'phuong_hoang_than_gioi:5', 'van_kiem_thien_khai:5', 'hu_khong_cong_trieu:5', 'thien_su_sa_nga_vu:5', 'tinh_ha_sup_do:4']
+        speed-boost: 0.1
+        leap: 135
+        minions: WITHER_SKELETON:4:200
+        message: '&6&lKHỞI NGUYÊN – KỶ NGUYÊN THỨ NHẤT!'
+        combo-chance: 0.6
+        ultimate: phuong_hoang_than_gioi:5
+        ultimate-interval: 36
+      p3:
+        hp: 30
+        interval: 56
+        skills: ['astra_ultimate:3', 'cuu_long_than_phat:5', 'nhat_thuc_vinh_hang:5', 'frost_prison:5', 'van_co_thoi_khong:5', 'hai_than_thon_thien:5', 'tinh_ha_sup_do:5', 'ma_cot_van_kiem:5', 'bang_long_tuyet_bao:5']
+        speed-boost: 0.2
+        leap: 100
+        minions: VEX:8:80
+        message: '&e&lĐẤNG KHỞI NGUYÊN THỨC TỈNH!'
+        awaken: true
+        combo-chance: 0.65
+        level-bonus: 1
+        ultimate: nhat_thuc_vinh_hang:5
+        ultimate-interval: 36
+      p4:
+        hp: 12
+        interval: 34
+        skills: ['astra_ultimate:5', 'van_kiem_thien_khai:5', 'cuu_long_than_phat:5', 'van_co_thoi_khong:5', 'phuong_hoang_than_gioi:5', 'doom_meteor_storm:5']
+        speed-boost: 0.3
+        leap: 70
+        minions: VEX:8:80
+        message: '&f&lKHỞI NGUYÊN – NGÀY TẬN THẾ!'
+        combo-chance: 0.7
+        level-bonus: 2
+        ultimate: astra_ultimate:5
+        ultimate-interval: 36
+    rewards:
+      exp: 60000
+      min-damage-percent: 2
+      commands: []
+      books: ['astra_ultimate:1:100', 'van_kiem_thien_khai:5:60', 'cuu_long_than_phat:5:60', 'van_co_thoi_khong:5:60']
+      items: [NETHER_STAR|5|100|&6&lAstrax Core, NETHERITE_BLOCK|2|100|&6&lKhởi Nguyên Thiết, DRAGON_EGG|1|100|&6&lTrứng Khởi Nguyên]
+    first-kill:
+      commands: []
+      items: [BEACON|3|100|&6&lẤn Khởi Nguyên, ENCHANTED_GOLDEN_APPLE|8|100|&6&lQuả Khởi Nguyên]
+    respawn-minutes: 0
+    summon-item: {material: NETHER_STAR, name: '&6&l✦ Hạt Giống Khởi Nguyên'}
+    requires: [hac_cot_ma_vuong, dung_nham_cu_nhan, co_long_bang_gia, co_thu_huy_diet, hac_long_de_vuong, thien_su_sa_nga, chien_than_bat_diet, hu_khong_thon_phe, astra_dragon_long_than, vo_cuc_tu_than,
+      thoi_khong_chi_than, nhat_dieu_than_hoang, hon_mang_long_de, thuc_the_sang_the]
+    auto-spawn: false
+    minion-skills: ['thunder_judgment:3', 'nova_beam:3']
+    minion-cast-seconds: 7

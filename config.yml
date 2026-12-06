@@ -1,0 +1,203 @@
+# ============================================================
+#  AstraxSkillWeapon - config.yml
+#  Phong cach Astrax: xanh duong - trang
+#  Ma mau ho tro: &b, &f ... va hex dang &#RRGGBB
+# ============================================================
+
+weapons:
+  # Vat pham duoc coi la vu khi: ten Material KET THUC bang mot trong cac gia tri nay
+  materials: ["_SWORD", "_AXE", "BOW", "CROSSBOW", "TRIDENT", "MACE"]
+  # Them vat pham cu the (ten Material day du) de tich hop plugin vu khi khac, vi du STICK, BLAZE_ROD
+  extra-materials: []
+  # So ky nang toi da tren mot vu khi (bi gioi han them boi so phim kich hoat kha dung)
+  max-skills-per-weapon: 3
+  # Tran cap do toan cuc (moi ky nang con co max-level rieng trong skills.yml)
+  max-level-cap: 10
+  # Thu tu uu tien khi tu dong gan phim kich hoat neu phim mac dinh cua ky nang da bi chiem
+  trigger-order: [RIGHT_CLICK, SHIFT_RIGHT_CLICK, SWAP_HAND, DROP_KEY, SHIFT_LEFT_CLICK]
+  # Khoang cach toi thieu giua hai lan kich hoat (tick) de chong double-trigger
+  cast-lockout-ticks: 6
+
+triggers:
+  # Bat/tat tung loai phim kich hoat tren toan server
+  RIGHT_CLICK: true         # Chuot phai
+  SHIFT_RIGHT_CLICK: true   # Shift + chuot phai
+  SWAP_HAND: true           # Phim doi tay (mac dinh F)
+  DROP_KEY: false           # Phim vut do (mac dinh Q) - se huy viec vut do khi dang cam vu khi co ky nang
+  SHIFT_LEFT_CLICK: false   # Shift + chuot trai
+
+combat:
+  # Co gay sat thuong cho nguoi choi khac khong (tuong thich plugin bao ve: sat thuong di qua su kien Bukkit)
+  damage-players: true
+  # Co gay sat thuong cho thu cung / sinh vat duoc thuan hoa khong
+  damage-tamed: false
+  # He so knockback chung (nhan voi gia tri trong skills.yml)
+  knockback-multiplier: 1.0
+
+effects:
+  # Cau hinh tung hieu ung bo tro: enabled (bat/tat), scale (nhan kich thuoc), life-ticks (thoi gian ton tai)
+  flair:
+    shockwave: { enabled: true, scale: 1.0 }
+    starburst: { enabled: true, scale: 1.0 }
+    pillar: { enabled: true, scale: 1.0 }
+    lotus: { enabled: true, scale: 1.0, life-ticks: 40 }
+    sigil: { enabled: true, scale: 1.0, life-ticks: 18 }
+    helix: { enabled: true, life-ticks: 20 }
+    gyro: { enabled: true, life-ticks: 26 }
+    awaken: { enabled: true, scale: 1.0 }
+  # He so tam nhin cua Display Entity (1.0 la mac dinh cua Minecraft)
+  view-range: 1.5
+  # Do sang cua vat the (0-15), 15 = sang toi da kieu nang luong
+  brightness: 15
+  # Bat vien phat sang quanh vat the (mau theo tung ky nang)
+  glow: true
+  # Gioi han Entity de bao ve hieu nang
+  max-total-displays: 800
+  max-displays-per-effect: 40
+  max-active-effects-per-player: 3
+  # So tick giua hai lan cap nhat bien doi (client noi suy nen van muot)
+  update-interval-ticks: 2
+  # Xoa hieu ung cua nguoi choi khi ho thoat server
+  cleanup-on-quit: true
+  # Song xung kich + cot sang tai diem va cham cua ky nang (trang tri)
+  impact-flair: true
+  # Moi cap ky nang tang them bay nhieu % kich thuoc hieu ung (0.07 = +7% moi cap, cap 5 = +28%)
+  level-scale: 0.07
+  # He so phong to chung cho TOAN BO hieu ung ky nang (1.0 = goc, 1.3 = to hon 30%)
+  size-multiplier: 1.3
+  # An chu duoi chan + xoan oc pha le khi ra chieu, tia sao tai diem va cham (mau me, trang tri)
+  cast-flair: true
+  # Ky nang dat cap toi da (Thuc Tinh) co hieu ung to hon bay nhieu lan
+  awakened-scale: 1.25
+  # Vong ma phap xoay duoi chan moi lan ra chieu (trang tri, khong tinh vao gioi han)
+  cast-circle: true
+  # Am thanh di kem (khong phai Particle)
+  sounds: true
+
+finisher:
+  # Hieu ung ket lieu (Display Entity): phat khi mot ky nang ha guc muc tieu
+  enabled: true
+  # true: chi khi nan nhan la nguoi choi; false: ca quai vat
+  players-only: true
+  # SKILL: moi ky nang co kieu ket lieu rieng (khoa finisher trong skills.yml)
+  # Hoac co dinh: BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX, RANDOM
+  style: SKILL
+  # Thông báo cho người chơi trong bán kính (block) khi có người bị kết liễu; 0 = tắt
+  announce-radius: 48
+  glow-color: "#6FB7FF"
+  blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, BLUE_CONCRETE, DIAMOND_BLOCK]
+
+rarities:
+  COMMON:
+    display-name: "&f&lPHỔ THÔNG"
+    color: "&f"
+    damage-multiplier: 1.0
+    cooldown-multiplier: 1.0
+    cost-multiplier: 1.0
+  UNCOMMON:
+    display-name: "&b&lHIẾM"
+    color: "&b"
+    damage-multiplier: 1.1
+    cooldown-multiplier: 0.95
+    cost-multiplier: 1.2
+  RARE:
+    display-name: "&9&lQUÝ HIẾM"
+    color: "&9"
+    damage-multiplier: 1.25
+    cooldown-multiplier: 0.9
+    cost-multiplier: 1.5
+  EPIC:
+    display-name: "&#6C8CFF&lSỬ THI"
+    color: "&#6C8CFF"
+    damage-multiplier: 1.4
+    cooldown-multiplier: 0.85
+    cost-multiplier: 2.0
+  LEGENDARY:
+    display-name: "&#3D8BFF&lHUYỀN THOẠI"
+    color: "&#3D8BFF"
+    damage-multiplier: 1.6
+    cooldown-multiplier: 0.8
+    cost-multiplier: 3.0
+  MYTHIC:
+    display-name: "&#A8E0FF&l✦ THẦN THOẠI ✦"
+    color: "&#A8E0FF"
+    damage-multiplier: 1.85
+    cooldown-multiplier: 0.7
+    cost-multiplier: 4.0
+
+  DIVINE:
+    display-name: "&#FFD54D&l❖ THẦN THÁNH ❖"
+    color: "&#FFD54D"
+    damage-multiplier: 2.1
+    cooldown-multiplier: 0.65
+    cost-multiplier: 6.0
+  SECRET_DIVINE:
+    display-name: "&#FF4DFF&l⚜ BÍ MẬT THẦN THÁNH ⚜"
+    color: "&#FF4DFF"
+    damage-multiplier: 2.6
+    cooldown-multiplier: 0.6
+    cost-multiplier: 10.0
+
+# Chi phi khi nguoi choi tu quan ly ky nang qua giao dien /asw menu (don vi: cap kinh nghiem)
+# Lenh quan tri /asw give, /asw upgrade luon mien phi.
+gui:
+  # Hiện tiêu đề lớn tên kỹ năng mỗi lần ra chiêu
+  title: "&#3D8BFF&lAstrax &f&lSkills"
+  imbue-cost-levels: 5
+  upgrade-cost-levels-per-level: 3
+  remove-refund-levels: 0
+
+storage:
+  # Tu dong luu du lieu nguoi choi (giay)
+  save-interval-seconds: 300
+
+ui:
+  # Hien thanh hoi chieu tren action bar
+  actionbar-cooldown: true
+  # Chieu dai thanh tien trinh
+  bar-length: 12
+
+boss:
+  # Chat luong do hoa boss: HIGH, MEDIUM (bo vong ma phap khi ra chieu), LOW (chi giu mo hinh 3D, bo hieu ung phu)
+  quality: HIGH
+  # Mau that toi da cua thuc the boss; boss nhieu mau hon se nhan sat thuong giam theo ti le (tong mau van dung cau hinh)
+  hp-cap: 1000
+  # Ban kinh (block) nguoi choi thay thanh mau / nghe nhac boss
+  bar-range: 80
+  # Ban kinh thong bao gan boss (pha, thuc tinh, ha guc)
+  announce-range: 100
+  # Hien tieu de toan server khi boss cap Than Thanh / Bi Mat / Cuoi xuat hien
+  announce-title: true
+  music:
+    enabled: true
+    # Nhan voi music.volume cua tung boss
+    volume-multiplier: 1.0
+  enrage:
+    damage-multiplier: 1.5
+    speed-multiplier: 1.25
+    # Nho hon 1 = ra chieu nhanh hon
+    cast-interval-multiplier: 0.6
+  # So boss toi da song cung luc khi nguoi choi trieu hoi
+  max-alive: 3
+  # Thoi gian cho giua hai lan trieu hoi cua mot nguoi choi (giay)
+  summon-cooldown-seconds: 30
+  auto-spawn:
+    # Boss tu xuat hien quanh mot nguoi choi ngau nhien (co thong bao toan server)
+    enabled: false
+    interval-minutes: 60
+    min-players: 1
+    max-alive: 1
+    # Danh sach the gioi cho phep; de trong = tat ca
+    worlds: []
+    # Xac suat moi lan spawn tu dong ra BOSS BI MAT (roi sach ky nang bi mat)
+    secret-chance: 0.05
+    min-distance: 40
+    max-distance: 100
+
+combo:
+  # Dung 2 ky nang KHAC NHAU lien tiep trong cua so thoi gian de kich hoat Combo
+  enabled: true
+  window-seconds: 5.0
+  # Cap combo toi da; cham muc nay se tung chieu ket Combo roi dat lai
+  max-stack: 4
+  damage-per-stack: 5.0

@@ -1,1 +1,179 @@
-# skill
+# AstraxSkillWeapon
+
+Plugin Minecraft Java (Paper 1.21.x, Java 21) giúp **ép kỹ năng trực tiếp vào vũ khí**. Mọi hiệu ứng được dựng từ
+**BlockDisplay / ItemDisplay** (vật thể 3D thật, không dùng Particle), có chuyển động, xoay, va chạm và tan vỡ tự nhiên.
+Giao diện và thông báo theo phong cách **xanh dương – trắng** của Astrax.
+
+## Tính năng
+
+- Ép nhiều kỹ năng lên một vũ khí (kiếm, rìu, cung, nỏ, đinh ba, chùy...). Dữ liệu nằm ngay trên vật phẩm (PersistentDataContainer).
+- Nâng cấp, tháo, thay thế kỹ năng bằng lệnh quản trị hoặc giao diện `/asw menu`.
+- Độ hiếm (Phổ Thông → Thần Thoại) ảnh hưởng sát thương, hồi chiêu và chi phí.
+- **Giao diện tiếng Việt có dấu**: toàn bộ thông báo, mô tả, lore. Mỗi kỹ năng có mô tả hào hùng và câu thoại (`tagline`) riêng trong `skills.yml`.
+- **Lore vũ khí**: hiện tên kỹ năng, độ hiếm, phím, cấp (sao), sát thương, hồi chiêu và tầm đánh.
+- **Tiêu đề lớn** tên kỹ năng mỗi lần ra chiêu (`ui.cast-title`) và thông báo kết liễu cho người chơi xung quanh (`finisher.announce-radius`).
+- **Vòng ma pháp** xoay dưới chân và tinh thể bay xoắn ốc mỗi lần ra chiêu (`effects.cast-circle`, không tính vào giới hạn hiệu ứng).
+- **Sóng xung kích + cột sáng** (3D, không Particle) tại điểm va chạm của mọi kỹ năng (`effects.impact-flair`); Sky Slash có thêm 2 vệt trăng liềm theo sau, Dragon Wrath có gai lưng.
+- **Hiệu ứng to hơn**: `effects.size-multiplier` (mặc định 1.3) phóng to mọi kỹ năng; sóng xung kích 2 lớp, cột sáng cao hơn có mảnh pha lê xoay quanh.
+- **Cấp càng cao hiệu ứng càng lớn**: mỗi cấp tăng kích thước thêm `effects.level-scale` (mặc định 7%).
+- Phím kích hoạt: chuột phải, Shift + chuột phải, phím F (đổi tay), phím Q (vứt đồ), Shift + chuột trái. Bật/tắt từng phím trong `config.yml`.
+- Hồi chiêu lưu qua lần thoát/vào server, thanh hồi chiêu trên action bar.
+- Cấu hình sát thương, tầm, bán kính, thời gian tồn tại, knockback, màu phát sáng, vật liệu mô hình, âm thanh cho từng kỹ năng.
+- Tối ưu: một scheduler duy nhất cho mọi hiệu ứng, nội suy phía client, giới hạn entity theo hiệu ứng / người chơi / toàn server, tự dọn khi tắt plugin.
+- **Hiệu ứng kết liễu** (3 kiểu, chọn bằng `finisher.style`, mặc định ngẫu nhiên): `BLADE_RING` (sáu lưỡi kiếm hội tụ, cột sáng, tinh thể vỡ), `DRAGON` (rồng năng lượng xoắn ốc bay thẳng lên trời rồi vỡ thành mưa mảnh sáng), `ASCENSION` (đôi cánh thiên thần, trụ pha lê, kiếm bay quanh, linh hồn thăng thiên). Phát khi một kỹ năng hạ gục người chơi. Chỉnh trong mục `finisher` của `config.yml`, quyền `asw.finisher`.
+- **Sách kỹ năng**: `/asw givebook`, kéo sách vào vũ khí trong túi đồ để ép/nâng cấp; menu `/asw books`. Mỗi kỹ năng có hiệu ứng kết liễu riêng (6 kiểu), xem thử bằng `/asw finisher`.
+- **Boss** (`bosses.yml`): boss tung chính các kỹ năng theo pha máu, thanh máu, mô hình 3D (cánh, quang hào hoặc toàn thân bằng Display Entity), phần thưởng sách kỹ năng. Tạo bằng `/asw boss spawn <id>`, vật phẩm triệu hồi `/asw boss give <người> <id>`, hoặc tự động xuất hiện (`boss.auto-spawn` trong `config.yml`).
+- **Hiệu ứng màu mè**: mỗi lần ra chiêu có ấn chữ sao 8 cánh dưới chân và xoắn ốc pha lê hai sắc (`effects.cast-flair`), điểm va chạm bùng chùm tia sao; mỗi kỹ năng có màu phụ riêng `visual.accent-color`.
+- **Boss nâng cấp**: ấn chữ chạy dưới chân, cảnh báo vòng đỏ trước mỗi chiêu, nhảy đè (`leap`), triệu hồi hầu cận theo pha (`minions`), nổi điên sau `enrage-seconds`; có 5 boss mẫu.
+- **Thức Tỉnh**: kỹ năng đạt cấp tối đa có hiệu ứng to hơn (`effects.awakened-scale`), ấn chữ lớn, cột sáng và chùm tia sao khổng lồ.
+- **Combo**: dùng 2 kỹ năng khác nhau liên tiếp trong 5 giây để nổ combo (Song Kích → Tam Tấu → Vạn Kiếm Quy Tông), có buff và tiêu đề; chỉnh trong mục `combo` của `config.yml`.
+- **Kỹ năng riêng của boss** (`boss-only: true`, không ép được vào vũ khí): `abyss_maw` (hố đen), `doom_meteor_storm` (mưa thiên thạch có vòng cảnh báo), `dread_roar` (ba đợt sóng gầm). Có thêm boss **Vực Thẳm Chúa Tể** và **Thần Khổng Lồ Diệt Thế** (tổng 7 boss).
+- **8 kỹ năng tối thượng – Astrax Final Collection** (mỗi skill một hoạt ảnh riêng, nhiều lớp mô hình 3D, hiệu ứng môi trường, rung màn hình, âm thanh độc quyền, tự dọn vật thể): `cuu_long_than_phat` (Cửu Long Thần Phạt, DIVINE), `van_kiem_thien_khai` (Vạn Kiếm Thiên Khải, DIVINE), `nhat_thuc_vinh_hang` (Nhật Thực Vĩnh Hằng, MYTHIC), `phuong_hoang_than_gioi` (Phượng Hoàng Thần Giới, MYTHIC), `van_co_thoi_khong` (Vạn Cổ Thời Không, MYTHIC) `tinh_ha_sup_do` (Tinh Hà Sụp Đổ, DIVINE), `hai_than_thon_thien` (Hải Thần Thôn Thiên, DIVINE) và `astra_ultimate` (ASTRA ULTIMATE – Khởi Nguyên Vạn Giới, SECRET_DIVINE, `secret: true`: không thể mua, chỉ nhận qua chuỗi thử thách hạ 14 boss để triệu hồi AST RAX và nhận sách từ boss này). Ra chiêu không còn hiện chữ giữa màn hình.
+- API + sự kiện để plugin vũ khí khác tích hợp.
+
+## 18 kỹ năng mẫu
+
+| ID | Kỹ năng | Mô tả |
+|---|---|---|
+| `sky_slash` | Sky Slash | Kiếm năng lượng khổng lồ hiện ra, chém xuống và phóng sóng kiếm hình lưỡi liềm xuyên mục tiêu. |
+| `earth_breaker` | Earth Breaker | Dãy cột đá trồi lên từ mặt đất theo hướng nhắm, hất tung mục tiêu rồi vỡ vụn. |
+| `frost_prison` | Frost Prison | Vòng tinh thể băng mọc quanh mục tiêu, làm chậm, giữ trong lồng và nổ tung khi hết giờ. |
+| `dragon_wrath` | Dragon Wrath | Đầu rồng năng lượng có thân uốn lượn lao về phía trước, nghiền nát mọi thứ. |
+| `meteor_fall` | Meteor Fall | Thiên thạch (kèm vệt đuôi) rơi xuống điểm nhắm, tạo sóng xung kích. Không phá block. |
+| `void_orb` | Void Orb | Quả cầu bóng tối hút mục tiêu vào tâm, gây sát thương theo nhịp rồi sụp đổ. |
+| `blade_storm` | Blade Storm | Vòng kiếm năng lượng khổng lồ xoay quanh bạn như bão tạp, xé nát kẻ địch rồi bung nổ. |
+| `phoenix_descent` | Phoenix Descent | Phượng hoàng băng sải cánh khổng lồ (vỗ cánh thật, đuôi xòe) lao vút theo cung vòng, cuốn phăng tất cả. |
+| `celestial_rain` | Celestial Rain | Mưa giáo năng lượng từ trời đâm xuống vùng đất, kết thúc bằng một thanh kiếm thiên thể khổng lồ. |
+| `thunder_judgment` | Thunder Judgment | Vòng phong ấn hiện ra, tia sét khối ziczac giáng xuống cùng bốn tia phụ. Không gây cháy. |
+| `titan_fist` | Titan Fist | Nắm đấm băng khổng lồ giáng từ trời xuống, đập nát mặt đất và trào gai băng lan tỏa, làm chậm kẻ địch. |
+| `nova_beam` | Nova Beam | Tích tụ ngôi sao ba vòng quay rồi bắn tia năng lượng khổng lồ bám theo hướng nhìn. |
+| `cyclone` | Cyclone | Lốc xoáy nhiều tầng quay ngược chiều nhau, cuốn kẻ địch lên không và tiến về phía trước. |
+| `thunder_chain` | Thunder Chain | Tia sét nhảy chuỗi giữa các kẻ địch, mỗi nhịp là một tia sét gấp khúc 3D. |
+| `tidal_wave` | Tidal Wave | Bức tường sóng khổng lồ cuốn về phía trước, đỉnh sóng có bọt trắng. |
+| `prism_lance` | Prism Lance | Ngọn thương pha lê xuyên thấu, vỡ thành mưa gai tinh thể. |
+| `phantom_dash` | Phantom Dash | Lao đi để lại bóng ảnh hình người, kết thúc bằng nhát chém chữ X. |
+| `holy_aegis` | Holy Aegis | Vòng thuẫn thánh quang xoay quanh thân, hấp thụ sát thương và hất văng kẻ địch. |
+
+## Yêu cầu
+
+- Java 21, Maven 3.8+ (để build)
+- Server **Paper 1.21.x** (hoặc fork như Purpur). Spigot thuần **không** được hỗ trợ vì plugin dùng Paper API.
+- Kết nối mạng lần đầu build để Maven tải `paper-api` từ `repo.papermc.io`.
+
+## Build file JAR
+
+```bash
+git clone <repo> AstraxSkillWeapon   # hoặc giải nén thư mục dự án
+cd AstraxSkillWeapon
+mvn clean package
+```
+
+File kết quả: `target/AstraxSkillWeapon-1.0.0.jar`.
+
+Đổi phiên bản API biên dịch trong `pom.xml` (thuộc tính `paper.version`) nếu cần, ví dụ `1.21.8-R0.1-SNAPSHOT`.
+
+## Cài đặt
+
+1. Dừng server, chép `AstraxSkillWeapon-1.0.0.jar` vào thư mục `plugins/`.
+2. Khởi động server. Plugin tạo `plugins/AstraxSkillWeapon/` gồm `config.yml`, `skills.yml`, `messages.yml`, `playerdata/`.
+3. Chỉnh cấu hình rồi chạy `/asw reload` (không cần restart).
+4. Thử: cầm một thanh kiếm, gõ `/asw give <tên bạn> sky_slash 3`, sau đó nhấp chuột phải.
+
+## Lệnh
+
+| Lệnh | Quyền | Mô tả |
+|---|---|---|
+| `/asw help` | `asw.help` | Xem hướng dẫn |
+| `/asw list` | `asw.list` | Danh sách kỹ năng |
+| `/asw info [người chơi]` | `asw.info` | Kỹ năng trên vũ khí đang cầm |
+| `/asw menu` | `asw.menu` | Giao diện ép / nâng cấp / tháo bằng cấp kinh nghiệm |
+| `/asw give <người chơi> <kỹ năng> [cấp]` | `asw.give` | Ép kỹ năng vào vũ khí đang cầm |
+| `/asw remove <người chơi> <kỹ năng>` | `asw.remove` | Tháo kỹ năng |
+| `/asw upgrade <người chơi> <kỹ năng>` | `asw.upgrade` | Nâng lên 1 cấp |
+| `/asw replace <người chơi> <cũ> <mới>` | `asw.replace` | Thay kỹ năng, giữ cấp và phím nếu hợp lệ |
+| `/asw reload` | `asw.reload` | Tải lại cấu hình |
+
+Quyền khác: `asw.admin` (tất cả, mặc định OP), `asw.use` (dùng kỹ năng, mặc định mọi người), `asw.bypass.cooldown`.
+Mỗi kỹ năng có thể yêu cầu quyền riêng bằng khóa `permission:` trong `skills.yml`.
+
+## Cấu hình
+
+- `config.yml`: loại vũ khí hợp lệ, số kỹ năng tối đa, bật/tắt phím, giới hạn hiệu ứng, độ hiếm, chi phí GUI, thời gian tự lưu.
+- `skills.yml`: mọi chỉ số kỹ năng. Mỗi chỉ số `X` có thêm `X-per-level` (cộng thêm mỗi cấp). Thời gian tính bằng giây, khoảng cách bằng block.
+- `messages.yml`: toàn bộ thông báo. Hỗ trợ `&` và hex `&#RRGGBB`.
+
+Nếu phím mặc định của kỹ năng đã bị kỹ năng khác trên cùng vũ khí chiếm, plugin tự gán phím trống đầu tiên theo `weapons.trigger-order`.
+
+## API cho plugin khác
+
+Thêm `softdepend: [AstraxSkillWeapon]` (hoặc `depend`) vào `plugin.yml`, và đưa JAR vào classpath với phạm vi `provided`.
+
+```java
+AstraxSkillAPI api = AstraxSkillAPI.get();
+if (api != null) {
+    ItemStack sword = api.imbue(myItem, "sky_slash", 3);   // null nếu không ép được
+    int level = api.getLevel(sword, "sky_slash");
+    api.cast(player, "frost_prison", 2, true);               // kích hoạt trực tiếp, có hồi chiêu
+}
+```
+
+Tự viết kỹ năng riêng:
+
+```java
+public final class MySkill implements Skill {
+    public String id() { return "my_skill"; }
+    public boolean cast(CastContext ctx) {
+        // ctx.player(), ctx.level(), ctx.damage(), ctx.range(), ctx.radius()...
+        return true; // true = đã dùng (bắt đầu hồi chiêu)
+    }
+}
+
+YamlConfiguration cfg = new YamlConfiguration();
+cfg.set("display-name", "&bMy Skill");
+cfg.set("rarity", "RARE");
+cfg.set("max-level", 3);
+cfg.set("cooldown", 8.0);
+cfg.set("damage", 6.0);
+api.registerSkill(new MySkill(), cfg);
+```
+
+Sự kiện `SkillCastEvent` (có thể huy) phát ra trước mỗi lần dùng kỹ năng.
+
+Để dựng hiệu ứng 3D, dùng `Model`, `Part`, `ActiveEffect`, `Combat`, `ShatterEffect` trong gói `effect`
+(xem các kỹ năng mẫu trong `skill/impl`). Đăng ký hiệu ứng bằng `plugin.effects().run(effect)`.
+
+## Hệ thống Boss RPG (15 boss)
+
+Cấu hình trong `bosses.yml`; dữ liệu người chơi lưu ở `bosses-data.yml`. Mô hình boss hoàn toàn bằng Block/Item Display (không Particle): người, rồng (thân bám theo vết di chuyển, cánh vỗ), cây cổ thụ (mặt quái vật, rễ, tán lá), pha lê (lõi, vòng ma pháp, mảnh bay).
+
+| Cấp | Boss |
+|---|---|
+| World Boss | Hắc Cốt Ma Vương, Dung Nham Cự Nhân, Cổ Long Băng Giá, Cổ Thụ Hủy Diệt |
+| Huyền Thoại | Hắc Long Đế Vương, Thiên Sứ Sa Ngã, Chiến Thần Bất Diệt, Hư Không Thôn Phệ |
+| Thần Thánh | Astra Dragon – Long Thần, Vô Cực Tử Thần, Thời Không Chi Thần, Nhật Diệu Thần Hoàng |
+| Bí Mật | Hỗn Mang Long Đế, Thực Thể Sáng Thế |
+| Cuối Cùng | AST RAX – Đấng Khởi Nguyên |
+
+Cơ chế: nhiều pha theo % máu, **thức tỉnh** (`awaken: true`: đổi mô hình, to hơn, mạnh hơn), thanh máu, **nhạc riêng** (`music`), thông báo toàn server cho boss cấp cao, phần thưởng theo đóng góp (sách kỹ năng + vật phẩm `rewards.items`), **phần thưởng hạ đầu tiên** (`first-kill`), **sách sinh vật** (`/asw bestiary`, boss chưa gặp hiện `???`), **lịch hồi sinh** (`respawn-minutes` + `/asw boss setspawn <id>`).
+
+AST RAX có `requires` toàn bộ 14 boss còn lại: người chơi phải từng hạ hết mới dùng được vật phẩm triệu hồi (admin dùng `/asw boss spawn` không bị chặn) và không tự xuất hiện. Boss nhiều hơn 1000 máu dùng hệ số giảm sát thương để tổng máu đúng cấu hình (giới hạn máu của máy chủ).
+
+**Skill boss nâng cấp:** mỗi pha có `combo-chance` (ra thêm chiêu nối tiếp), `level-bonus` (tăng cấp skill), `ultimate` + `ultimate-interval` (tuyệt chiêu báo trước ~2,3 giây bằng ấn đỏ, boss phát sáng, cảnh báo chat; sát thương ×1,4, phạm vi ×1,15); boss có `minion-skills` để quái nhỏ cũng ra chiêu. Boss cấp cao dùng 6 skill tối thượng làm tuyệt chiêu, AST RAX có 3 tuyệt chiêu theo pha.
+
+Chất lượng đồ họa: `boss.quality` trong `config.yml` = `HIGH` / `MEDIUM` / `LOW`.
+
+## Hiệu năng
+
+- Một task lặp duy nhất (mặc định 2 tick) cập nhật mọi hiệu ứng; client tự nội suy chuyển động và xoay.
+- Giới hạn trong `config.yml` mục `effects`: `max-total-displays`, `max-displays-per-effect`, `max-active-effects-per-player`.
+- Display Entity không lưu xuống đĩa (`persistent=false`) và có tag `asw_fx`; plugin tự quét dọn lúc bật/tắt.
+- Mảnh vỡ dùng lại chính entity của mô hình, không tạo thêm.
+
+## Ghi chú
+
+- Kỹ năng gây sát thương qua `LivingEntity#damage(amount, owner)`, nên các plugin bảo vệ (WorldGuard...) hoạt động bình thường nếu chúng lắng nghe `EntityDamageByEntityEvent`.
+- Plugin không phá hay thay đổi block của thế giới.
+- Kỹ năng gắn với vật phẩm, nên thả / trao đổi / cất rương vũ khí vẫn giữ nguyên kỹ năng.
+
+## Kỹ năng riêng của Boss (boss-only)
+Sáu kỹ năng chỉ boss mới dùng (`boss-only: true`, chỉnh trong `skills.yml`): **Ma Cốt Vạn Kiếm**, **Dung Nham Phun Trào**, **Băng Long Tuyết Bão**, **Cổ Thụ Cuồng Rễ**, **Hư Không Cổng Triều**, **Thiên Sứ Sa Ngã Vũ**. Mỗi boss trong `bosses.yml` đã được thêm các kỹ năng này (kèm kỹ năng Divine) vào từng pha; chỉnh danh sách `skills` của pha để đổi.
