@@ -254,7 +254,7 @@ public final class BossDefinition {
         }
     }
 
-    private static void parseItems(List<String> raw, List<ItemDrop> out) {
+    public static void parseItems(List<String> raw, List<ItemDrop> out) {
         for (String line : raw) {
             String[] p = line.split("\\|");
             Material m = Material.matchMaterial(p[0].trim());

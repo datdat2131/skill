@@ -17,13 +17,14 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.astrax.skillweapon.util.Text;
 import java.util.Locale;
 
 /** Lenh /asw va tab-complete. */
 public final class AswCommand implements CommandExecutor, TabCompleter {
 
     private static final List<String> SUBS = List.of("help", "list", "info", "menu", "give", "remove", "upgrade",
-            "replace", "reload", "givebook", "books", "finisher", "boss", "bestiary");
+            "replace", "reload", "givebook", "fxbook", "unbindbook", "books", "finisher", "boss", "bestiary", "admin", "vfx");
 
     private final AstraxSkillWeapon plugin;
 
@@ -49,6 +50,8 @@ public final class AswCommand implements CommandExecutor, TabCompleter {
             case "replace" -> replace(sender, args);
             case "reload" -> reload(sender);
             case "givebook" -> givebook(sender, args);
+            case "fxbook" -> fxBook(sender, args);
+            case "unbindbook" -> unbindBook(sender, args);
             case "books" -> books(sender);
             case "boss" -> boss(sender, args);
             case "bestiary" -> {
@@ -56,6 +59,20 @@ public final class AswCommand implements CommandExecutor, TabCompleter {
                     new com.astrax.skillweapon.gui.BestiaryMenu(plugin, bp).open();
                 } else {
                     msg().send(sender, "general.player-only");
+                }
+            }
+            case "admin", "gui", "editor" -> {
+                if (!(sender instanceof Player ap)) {
+                    msg().send(sender, "general.player-only");
+                } else if (perm(sender, "asw.admin")) {
+                    new com.astrax.skillweapon.gui.AdminMenu(plugin, ap).open();
+                }
+            }
+            case "vfx" -> {
+                if (!(sender instanceof Player vp)) {
+                    msg().send(sender, "general.player-only");
+                } else if (perm(sender, "asw.vfx")) {
+                    new com.astrax.skillweapon.gui.VfxMenu(plugin, vp).open();
                 }
             }
             case "finisher" -> finisher(sender, args);
@@ -161,6 +178,69 @@ public final class AswCommand implements CommandExecutor, TabCompleter {
         new com.astrax.skillweapon.gui.BookMenu(plugin, p).open();
     }
 
+    /** /asw fxbook <nguoi> <FINISHER|SLASH> <kieu> [so luong] */
+    private void fxBook(CommandSender s, String[] args) {
+        if (!perm(s, "asw.givebook")) {
+            return;
+        }
+        if (args.length < 4) {
+            s.sendMessage(Text.color("&b[Astrax] &fDùng: &b/asw fxbook <người> <FINISHER|SLASH> <kiểu> [số lượng]"));
+            return;
+        }
+        Player t = target(s, args[1]);
+        if (t == null) {
+            return;
+        }
+        com.astrax.skillweapon.weapon.EffectBooks.Kind kind;
+        try {
+            kind = com.astrax.skillweapon.weapon.EffectBooks.Kind.valueOf(args[2].toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException ex) {
+            s.sendMessage(Text.color("&b[Astrax] &cLoại phải là FINISHER hoặc SLASH."));
+            return;
+        }
+        if (!com.astrax.skillweapon.weapon.EffectBooks.validStyle(kind, args[3])) {
+            s.sendMessage(Text.color("&b[Astrax] &cKiểu không tồn tại: &f" + args[3]));
+            return;
+        }
+        int amount = 1;
+        try {
+            amount = args.length >= 5 ? Integer.parseInt(args[4]) : 1;
+        } catch (NumberFormatException ex) {
+            amount = 1;
+        }
+        give(t, plugin.effectBooks().createFxBook(kind, args[3], amount));
+        s.sendMessage(Text.color("&b[Astrax] &fĐã tặng sách hiệu ứng cho &b" + t.getName() + "&f."));
+    }
+
+    /** /asw unbindbook <nguoi> [so luong] */
+    private void unbindBook(CommandSender s, String[] args) {
+        if (!perm(s, "asw.givebook")) {
+            return;
+        }
+        if (args.length < 2) {
+            s.sendMessage(Text.color("&b[Astrax] &fDùng: &b/asw unbindbook <người> [số lượng]"));
+            return;
+        }
+        Player t = target(s, args[1]);
+        if (t == null) {
+            return;
+        }
+        int amount = 1;
+        try {
+            amount = args.length >= 3 ? Integer.parseInt(args[2]) : 1;
+        } catch (NumberFormatException ex) {
+            amount = 1;
+        }
+        give(t, plugin.effectBooks().createUnbindBook(amount));
+        s.sendMessage(Text.color("&b[Astrax] &fĐã tặng Sách Hủy Ép cho &b" + t.getName() + "&f."));
+    }
+
+    private static void give(Player t, org.bukkit.inventory.ItemStack book) {
+        for (org.bukkit.inventory.ItemStack left : t.getInventory().addItem(book).values()) {
+            t.getWorld().dropItemNaturally(t.getLocation(), left);
+        }
+    }
+
     private void givebook(CommandSender s, String[] args) {
         if (!perm(s, "asw.givebook")) {
             return;
@@ -202,6 +282,12 @@ public final class AswCommand implements CommandExecutor, TabCompleter {
     private void finisher(CommandSender s, String[] args) {
         if (!(s instanceof Player p)) {
             msg().send(s, "general.player-only");
+            return;
+        }
+        if (args.length < 2) {
+            if (perm(s, "asw.finisher")) {
+                new com.astrax.skillweapon.gui.FinisherMenu(plugin, p).open();
+            }
             return;
         }
         if (!perm(s, "asw.admin")) {
@@ -478,6 +564,19 @@ public final class AswCommand implements CommandExecutor, TabCompleter {
             out.add("RANDOM");
         } else if (args.length == 3 && args[0].equalsIgnoreCase("finisher")) {
             out.addAll(plugin.registry().ids());
+        } else if (args.length == 2 && (args[0].equalsIgnoreCase("fxbook") || args[0].equalsIgnoreCase("unbindbook"))) {
+            for (Player p : Bukkit.getOnlinePlayers()) {
+                out.add(p.getName());
+            }
+        } else if (args.length == 3 && args[0].equalsIgnoreCase("fxbook")) {
+            out.addAll(List.of("FINISHER", "SLASH"));
+        } else if (args.length == 4 && args[0].equalsIgnoreCase("fxbook")) {
+            try {
+                out.addAll(com.astrax.skillweapon.weapon.EffectBooks.styles(
+                        com.astrax.skillweapon.weapon.EffectBooks.Kind.valueOf(args[2].toUpperCase(Locale.ROOT))));
+            } catch (IllegalArgumentException ignored) {
+                // chua nhap loai
+            }
         } else if (args.length == 2 && args[0].equalsIgnoreCase("givebook")) {
             for (Player p : Bukkit.getOnlinePlayers()) {
                 out.add(p.getName());

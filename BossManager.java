@@ -86,6 +86,8 @@ public final class BossManager implements Listener {
         double baseSpeed;
         long spawnTick;
         long lastLeap;
+        long lastBlink;
+        int casts;
         boolean enraged;
         final List<UUID> minions = new ArrayList<>();
 
@@ -149,18 +151,35 @@ public final class BossManager implements Listener {
             plugin.saveResource("bosses.yml", false);
         }
         yaml = YamlConfiguration.loadConfiguration(f);
+        loadDefinitions();
+        nextAuto = System.currentTimeMillis() + autoIntervalMs();
+        data.load();
+    }
+
+    /** Nap lai dinh nghia boss (kem chinh sua tu GUI) ma khong dong vao du lieu nguoi choi. */
+    public void reloadDefinitions() {
+        File f = new File(plugin.getDataFolder(), "bosses.yml");
+        yaml = YamlConfiguration.loadConfiguration(f);
+        loadDefinitions();
+    }
+
+    /** Phan cau hinh (da ap chinh sua GUI) cua mot boss; dung cho GUI quan tri. */
+    public org.bukkit.configuration.ConfigurationSection section(String id) {
+        return yaml.getConfigurationSection("bosses." + id);
+    }
+
+    private void loadDefinitions() {
         defs.clear();
         var sec = yaml.getConfigurationSection("bosses");
         if (sec != null) {
             for (String id : sec.getKeys(false)) {
                 var s = sec.getConfigurationSection(id);
                 if (s != null) {
+                    plugin.overrides().apply("bosses", id, s);
                     defs.put(id.toLowerCase(Locale.ROOT), new BossDefinition(id, s));
                 }
             }
         }
-        nextAuto = System.currentTimeMillis() + autoIntervalMs();
-        data.load();
     }
 
     public void start() {
@@ -412,6 +431,7 @@ public final class BossManager implements Listener {
             maintainMinions(in, target);
             if (target != null) {
                 tryLeap(in, target, now);
+                tryBlink(in, target, now);
             }
             if (target != null && now - in.lastCast >= (long) (phaseOf(in).interval() * (in.enraged ? plugin.getConfig().getDouble("boss.enrage.cast-interval-multiplier", 0.6) : 1.0)) && phaseOf(in).skills().size() > 0) {
                 tryCast(in, target, now);
@@ -633,6 +653,7 @@ public final class BossManager implements Listener {
             Flair.impact(plugin, in.entity, at, intro, 9.0);
         }
         Combat.sound(plugin, at, Sound.ENTITY_ENDER_DRAGON_GROWL, 1.6f, 0.7f);
+        phaseShockwave(in, at, intro);
         if (!p.message().isEmpty()) {
             String m = plugin.messages().get("boss.phase", "name", in.def.displayName(),
                     "text", com.astrax.skillweapon.util.Text.color(p.message()));
@@ -823,6 +844,12 @@ public final class BossManager implements Listener {
         }
         in.lastCast = now;
         in.lastSkill = pick.skillId();
+        in.casts++;
+        if (plugin.getConfig().getBoolean("boss.upgrade.chain.enabled", true) && list.size() >= 2
+                && in.phase >= 1 && in.casts % Math.max(2, plugin.getConfig().getInt("boss.upgrade.chain.every-casts", 5)) == 0) {
+            chainCast(in, target, list, now);
+            return;
+        }
         if (in.model != null) {
             in.model.raise(26);
         }
@@ -839,6 +866,117 @@ public final class BossManager implements Listener {
             plugin.skills().castMob(e, d, boosted(d, use.level(), phaseOf(in)), in.def.skillDamage(), in.def.skillSize());
             comboFollowUp(in, target, use);
         }, 14L);
+    }
+
+    /** Chuoi chieu lien hoan: boss ra lien tiep nhieu skill khac nhau (cap cao hon), co bao truoc ro rang. */
+    private void chainCast(Instance in, Player target, List<SkillUse> list, long now) {
+        final LivingEntity e = in.entity;
+        final int length = Math.max(2, Math.min(6, plugin.getConfig().getInt("boss.upgrade.chain.length", 3)));
+        final int gap = Math.max(8, plugin.getConfig().getInt("boss.upgrade.chain.gap-ticks", 16));
+        final int bonus = plugin.getConfig().getInt("boss.upgrade.chain.level-bonus", 1);
+        final BossDefinition.Phase ph = phaseOf(in);
+        in.lastCast = now + (long) length * gap;
+        if (in.model != null) {
+            in.model.raise(length * gap + 20);
+        }
+        e.setGlowing(true);
+        Combat.sound(plugin, e.getLocation(), Sound.ENTITY_WITHER_AMBIENT, 1.6f, 0.5f);
+        Combat.sound(plugin, e.getLocation(), Sound.BLOCK_BEACON_POWER_SELECT, 1.6f, 0.6f);
+        if (quality() >= 1) {
+            plugin.effects().run(new com.astrax.skillweapon.effect.SigilEffect(plugin, e, e.getLocation(),
+                    Material.RED_STAINED_GLASS, Material.WHITE_STAINED_GLASS, org.bukkit.Color.RED, org.bukkit.Color.WHITE,
+                    Math.max(5.0, in.def.scale() * 2.0), 30, e));
+        }
+        List<SkillUse> pool = new ArrayList<>(list);
+        java.util.Collections.shuffle(pool);
+        for (int i = 0; i < length; i++) {
+            final SkillUse use = pool.get(i % pool.size());
+            final boolean last = i == length - 1;
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (last) {
+                    e.setGlowing(false);
+                }
+                if (!e.isValid() || e.isDead() || !target.isOnline() || target.getWorld() != e.getWorld()) {
+                    e.setGlowing(false);
+                    return;
+                }
+                SkillDefinition d = plugin.registry().definition(use.skillId());
+                if (d == null || !d.enabled()) {
+                    return;
+                }
+                face(e, target);
+                Combat.sound(plugin, e.getLocation(), Sound.ENTITY_EVOKER_CAST_SPELL, 1.5f, 0.8f + 0.15f * pool.indexOf(use));
+                plugin.skills().castMob(e, d, boosted(d, use.level() + bonus, ph), in.def.skillDamage() * 0.9, in.def.skillSize());
+            }, 30L + (long) i * gap);
+        }
+    }
+
+    /** Dich chuyen tuc thoi ra sau lung muc tieu khi o qua xa, roi ra chieu ngay. */
+    private void tryBlink(Instance in, Player target, long now) {
+        if (!plugin.getConfig().getBoolean("boss.upgrade.blink.enabled", true) || in.phase < 1) {
+            return;
+        }
+        LivingEntity e = in.entity;
+        long cd = (long) (plugin.getConfig().getDouble("boss.upgrade.blink.cooldown-seconds", 12.0) * 20);
+        if (now - in.lastBlink < cd || e.getWorld() != target.getWorld()) {
+            return;
+        }
+        double dist = target.getLocation().distance(e.getLocation());
+        double min = plugin.getConfig().getDouble("boss.upgrade.blink.min-distance", 16.0);
+        if (dist < min || dist > Math.max(min + 10, in.def.castRange() * 2.0)) {
+            return;
+        }
+        org.bukkit.util.Vector dir = target.getLocation().toVector().subtract(e.getLocation().toVector()).setY(0);
+        if (dir.lengthSquared() < 1.0) {
+            return;
+        }
+        dir.normalize();
+        Location dest = target.getLocation().clone().subtract(dir.multiply(Math.max(4.0, in.def.scale() * 1.6)));
+        dest.setY(target.getLocation().getY());
+        if (!dest.getBlock().isPassable() || !dest.clone().add(0, 1, 0).getBlock().isPassable()) {
+            return;
+        }
+        in.lastBlink = now;
+        SkillDefinition intro = introDef(in.def);
+        Location from = e.getLocation();
+        if (intro != null) {
+            Flair.impact(plugin, e, from, intro, 5.0);
+        }
+        dest.setDirection(target.getLocation().toVector().subtract(dest.toVector()));
+        e.teleport(dest);
+        if (intro != null) {
+            Flair.impact(plugin, e, dest, intro, 5.0);
+        }
+        Combat.sound(plugin, from, Sound.ENTITY_ENDERMAN_TELEPORT, 1.6f, 0.6f);
+        Combat.sound(plugin, dest, Sound.ENTITY_ENDERMAN_TELEPORT, 1.6f, 0.8f);
+        in.lastCast = Math.min(in.lastCast, now - phaseOf(in).interval() + 12);
+    }
+
+    /** Song xung kich khi chuyen pha: hat lui va lam cham nguoi choi gan boss. */
+    private void phaseShockwave(Instance in, Location at, SkillDefinition intro) {
+        if (!plugin.getConfig().getBoolean("boss.upgrade.phase-shockwave.enabled", true)) {
+            return;
+        }
+        double radius = plugin.getConfig().getDouble("boss.upgrade.phase-shockwave.radius", 14.0);
+        double power = plugin.getConfig().getDouble("boss.upgrade.phase-shockwave.knockback", 1.6);
+        int slow = (int) (plugin.getConfig().getDouble("boss.upgrade.phase-shockwave.slow-seconds", 3.0) * 20);
+        if (intro != null) {
+            Flair.shockwave(plugin, in.entity, at, intro, radius);
+            Flair.starburst(plugin, in.entity, at, intro, radius * 0.8);
+        }
+        for (Player pl : at.getWorld().getPlayers()) {
+            if (pl.getLocation().distanceSquared(at) > radius * radius || !valid(pl)) {
+                continue;
+            }
+            org.bukkit.util.Vector push = pl.getLocation().toVector().subtract(at.toVector()).setY(0);
+            if (push.lengthSquared() < 0.01) {
+                push = new org.bukkit.util.Vector(1, 0, 0);
+            }
+            pl.setVelocity(push.normalize().multiply(power).setY(0.5));
+            if (slow > 0) {
+                pl.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.SLOWNESS, slow, 1, false, false, true));
+            }
+        }
     }
 
     private int boosted(SkillDefinition d, int level, BossDefinition.Phase ph) {

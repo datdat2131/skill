@@ -9,7 +9,7 @@ website: https://astrax.vn
 commands:
   asw:
     description: Lenh quan tri AstraxSkillWeapon
-    usage: /asw help
+    usage: /asw help | /asw admin
     aliases: [astraxskill, askill]
 
 permissions:
@@ -32,6 +32,10 @@ permissions:
       asw.boss: true
       asw.boss.summon: true
       asw.book.use: true
+      asw.vfx: true
+  asw.vfx:
+    description: Dung va chinh hieu ung chem (Combat VFX)
+    default: true
   asw.help:
     default: true
   asw.list:

@@ -80,10 +80,34 @@ finisher:
   # true: chi khi nan nhan la nguoi choi; false: ca quai vat
   players-only: true
   # SKILL: moi ky nang co kieu ket lieu rieng (khoa finisher trong skills.yml)
-  # Hoac co dinh: BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX, RANDOM
+  # Hoac co dinh: BLADE_RING, DRAGON, ASCENSION, SPIRES, METEOR, VORTEX, THIEN_LOI, HUYET_NGUYET, BACH_HO, HU_KHONG, LONG_HON, BANG_PHONG, RANDOM
   style: SKILL
   # Thông báo cho người chơi trong bán kính (block) khi có người bị kết liễu; 0 = tắt
   announce-radius: 48
+  # true: ca đòn đánh thường cũng kích hoạt kết liễu (không chỉ kỹ năng)
+  melee-kills: false
+  # Kích thước hiệu ứng kết liễu mới (THIEN_LOI, HUYET_NGUYET, BACH_HO, HU_KHONG, LONG_HON, BANG_PHONG)
+  scale: 1.0
+  # Kiểu nào được dùng khi RANDOM / cho người chơi chọn (mặc định đều bật)
+  styles-enabled:
+    BLADE_RING: true
+    DRAGON: true
+    ASCENSION: true
+    SPIRES: true
+    METEOR: true
+    VORTEX: true
+    THIEN_LOI: true
+    HUYET_NGUYET: true
+    BACH_HO: true
+    HU_KHONG: true
+    LONG_HON: true
+    BANG_PHONG: true
+    KIEM_VU: true
+    PHUONG_HOANG: true
+    TINH_VAN: true
+    AM_DAO: true
+  # Màu riêng từng kiểu mới (tùy chọn): colors.<KIỂU>.glow / accent dạng "#RRGGBB"
+  colors: {}
   glow-color: "#6FB7FF"
   blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, BLUE_CONCRETE, DIAMOND_BLOCK]
 
@@ -177,6 +201,26 @@ boss:
     speed-multiplier: 1.25
     # Nho hon 1 = ra chieu nhanh hon
     cast-interval-multiplier: 0.6
+  # Nang cap AI boss (cap boss.upgrade.*)
+  upgrade:
+    # Song xung kich khi boss chuyen pha: hat lui + lam cham nguoi choi gan boss
+    phase-shockwave:
+      enabled: true
+      radius: 14.0
+      knockback: 1.6
+      slow-seconds: 3.0
+    # Chuoi chieu lien hoan: cu moi 'every-casts' lan ra chieu (tu pha 2), boss ra 'length' skill khac nhau lien tiep
+    chain:
+      enabled: true
+      every-casts: 5
+      length: 3
+      gap-ticks: 16
+      level-bonus: 1
+    # Dich chuyen ra sau lung nguoi choi khi o xa (tu pha 2)
+    blink:
+      enabled: true
+      min-distance: 16.0
+      cooldown-seconds: 12.0
   # So boss toi da song cung luc khi nguoi choi trieu hoi
   max-alive: 3
   # Thoi gian cho giua hai lan trieu hoi cua mot nguoi choi (giay)

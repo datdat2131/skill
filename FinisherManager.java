@@ -24,7 +24,23 @@ public final class FinisherManager implements Listener {
     private final Map<UUID, Mark> marks = new HashMap<>();
     private final Map<UUID, String> lastSkill = new HashMap<>();
 
-    public static final String[] STYLES = {"BLADE_RING", "DRAGON", "ASCENSION", "SPIRES", "METEOR", "VORTEX"};
+    public static final String[] STYLES = {"BLADE_RING", "DRAGON", "ASCENSION", "SPIRES", "METEOR", "VORTEX",
+            "THIEN_LOI", "HUYET_NGUYET", "BACH_HO", "HU_KHONG", "LONG_HON", "BANG_PHONG",
+            "KIEM_VU", "PHUONG_HOANG", "TINH_VAN", "AM_DAO"};
+
+    /** Kieu dang duoc bat trong cau hinh (finisher.styles-enabled.KIEU, mac dinh bat). */
+    public java.util.List<String> enabledStyles() {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (String st : STYLES) {
+            if (plugin.getConfig().getBoolean("finisher.styles-enabled." + st, true)) {
+                out.add(st);
+            }
+        }
+        if (out.isEmpty()) {
+            out.add(STYLES[0]);
+        }
+        return out;
+    }
 
     /** Ghi nho ky nang vua ra chieu cua nguoi choi de chon hieu ung ket lieu rieng. */
     public void noteCast(UUID player, String skillId) {
@@ -56,6 +72,9 @@ public final class FinisherManager implements Listener {
     public void onDeath(EntityDeathEvent e) {
         LivingEntity victim = e.getEntity();
         Mark m = marks.remove(victim.getUniqueId());
+        if (m == null && plugin.getConfig().getBoolean("finisher.melee-kills", false) && victim.getKiller() != null) {
+            m = new Mark(victim.getKiller().getUniqueId(), Bukkit.getCurrentTick(), lastSkill.get(victim.getKiller().getUniqueId()));
+        }
         if (m == null || !plugin.getConfig().getBoolean("finisher.enabled", true)) {
             return;
         }
@@ -72,25 +91,47 @@ public final class FinisherManager implements Listener {
         if (plugin.effects().serverBusy()) {
             return;
         }
+        com.astrax.skillweapon.vfx.VfxPrefs.Settings pref = plugin.vfx().prefs().get(killer.getUniqueId());
+        if (!pref.kill) {
+            return;
+        }
         com.astrax.skillweapon.skill.SkillDefinition def = m.skill() == null ? null : plugin.registry().definition(m.skill());
         String style = plugin.getConfig().getString("finisher.style", "SKILL").toUpperCase(java.util.Locale.ROOT);
         if (style.equals("SKILL")) {
             style = def != null && !def.finisherStyle().isEmpty() ? def.finisherStyle() : "RANDOM";
+        }
+        String mine = pref.killStyle == null ? "AUTO" : pref.killStyle.toUpperCase(java.util.Locale.ROOT);
+        if (!mine.equals("AUTO") && (mine.equals("RANDOM") || enabledStyles().contains(mine))) {
+            style = mine;
+        }
+        String onWeapon = plugin.effectBooks().bound(killer.getInventory().getItemInMainHand(),
+                com.astrax.skillweapon.weapon.EffectBooks.Kind.FINISHER);
+        if (onWeapon != null) {
+            style = onWeapon;
         }
         play(killer, victim, style, def);
     }
 
     /** Phat hieu ung ket lieu (dung ca cho lenh thu /asw finisher). */
     public void play(Player killer, LivingEntity victim, String style, com.astrax.skillweapon.skill.SkillDefinition def) {
+        play(killer, victim, style, def, true);
+    }
+
+    /** Nhu play nhung co the tat thong bao (dung cho xem truoc trong menu). */
+    public void play(Player killer, LivingEntity victim, String style, com.astrax.skillweapon.skill.SkillDefinition def,
+                     boolean announce) {
         org.bukkit.Location at = victim.getLocation();
         style = style.toUpperCase(java.util.Locale.ROOT);
         if (style.equals("RANDOM") || !java.util.Arrays.asList(STYLES).contains(style)) {
-            style = STYLES[java.util.concurrent.ThreadLocalRandom.current().nextInt(STYLES.length)];
+            java.util.List<String> pool = enabledStyles();
+            style = pool.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(pool.size()));
         }
         if (def == null && !plugin.registry().definitions().isEmpty()) {
             def = plugin.registry().definitions().iterator().next();
         }
-        announce(killer, victim, style);
+        if (announce) {
+            announce(killer, victim, style);
+        }
         switch (style) {
             case "DRAGON" -> plugin.effects().run(new DragonFinisherEffect(plugin, killer, victim, at));
             case "ASCENSION" -> plugin.effects().run(new AscensionFinisherEffect(plugin, killer, victim, at));
@@ -100,6 +141,16 @@ public final class FinisherManager implements Listener {
                     ThemedFinisherEffect.Theme.METEOR));
             case "VORTEX" -> plugin.effects().run(new ThemedFinisherEffect(plugin, killer, victim, at, def,
                     ThemedFinisherEffect.Theme.VORTEX));
+            case "THIEN_LOI" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.THIEN_LOI));
+            case "HUYET_NGUYET" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.HUYET_NGUYET));
+            case "BACH_HO" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.BACH_HO));
+            case "HU_KHONG" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.HU_KHONG));
+            case "LONG_HON" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.LONG_HON));
+            case "BANG_PHONG" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.BANG_PHONG));
+            case "KIEM_VU" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.KIEM_VU));
+            case "PHUONG_HOANG" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.PHUONG_HOANG));
+            case "TINH_VAN" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.TINH_VAN));
+            case "AM_DAO" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.AM_DAO));
             default -> plugin.effects().run(new FinisherEffect(plugin, killer, victim, at));
         }
     }

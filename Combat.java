@@ -83,6 +83,9 @@ public final class Combat {
         return dx * dx + dy * dy + dz * dz;
     }
 
+    /** Dang gay sat thuong bang ky nang (de he thong Combat VFX khong nham voi don danh thuong). */
+    public static boolean skillDamage;
+
     /** Gay sat thuong kem knockback (neu co). */
     public static void hit(AstraxSkillWeapon plugin, LivingEntity owner, LivingEntity target, double damage, Vector knockback) {
         if (!canHit(plugin, owner, target)) {
@@ -92,7 +95,12 @@ public final class Combat {
             if (owner instanceof Player killer) {
                 plugin.finisher().mark(killer, target);
             }
-            target.damage(damage, owner);
+            skillDamage = true;
+            try {
+                target.damage(damage, owner);
+            } finally {
+                skillDamage = false;
+            }
         }
         if (knockback != null && knockback.lengthSquared() > 1.0E-6 && target.isValid() && !target.isDead()) {
             Vector kb = knockback.clone();
