@@ -104,10 +104,17 @@ public final class FinisherManager implements Listener {
         if (!mine.equals("AUTO") && (mine.equals("RANDOM") || enabledStyles().contains(mine))) {
             style = mine;
         }
-        String onWeapon = plugin.effectBooks().bound(killer.getInventory().getItemInMainHand(),
-                com.astrax.skillweapon.weapon.EffectBooks.Kind.FINISHER);
-        if (onWeapon != null) {
-            style = onWeapon;
+        java.util.List<String> mineOk = new java.util.ArrayList<>();
+        for (String cand : enabledStyles()) {
+            if (plugin.effectBooks().owns(killer, com.astrax.skillweapon.weapon.EffectBooks.Kind.FINISHER, cand)) {
+                mineOk.add(cand);
+            }
+        }
+        if (mineOk.isEmpty()) {
+            return; // chua mo khoa kieu ket lieu nao
+        }
+        if (!mineOk.contains(style)) {
+            style = mineOk.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(mineOk.size()));
         }
         play(killer, victim, style, def);
     }

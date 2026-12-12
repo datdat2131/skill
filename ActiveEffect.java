@@ -29,6 +29,7 @@ public abstract class ActiveEffect {
         this.ownerId = owner.getUniqueId();
         this.world = owner.getWorld();
         this.boost = plugin.effects().currentBoost();
+        Model.ctxOwner = owner;
     }
 
     final float boost() {

@@ -98,10 +98,9 @@ public final class EffectBooks implements Listener {
         lore.add(c("&8&m                              "));
         lore.add(c(fin ? "&7Hiệu ứng khi hạ gục mục tiêu bằng vũ khí này." : "&7Đường chém 3D mỗi lần vung vũ khí này."));
         lore.add(c(""));
-        lore.add(c("&#6FB7FF&l▶ &fCầm sách bằng chuột, &b&lbấm vào vũ khí"));
-        lore.add(c("&ftrong túi đồ để ép hiệu ứng."));
-        lore.add(c("&7Vũ khí đã có hiệu ứng cùng loại sẽ được thay,"));
-        lore.add(c("&7sách cũ trả lại cho bạn."));
+        lore.add(c("&#6FB7FF&l▶ &b&lChuột phải &fđể mở khóa vĩnh viễn"));
+        lore.add(c("&fhiệu ứng này cho tài khoản của bạn."));
+        lore.add(c("&7Sau đó chọn dùng trong &b/asw fx&7."));
         meta.lore(lore);
         meta.setEnchantmentGlintOverride(true);
         meta.addItemFlags(ItemFlag.values());
@@ -153,6 +152,78 @@ public final class EffectBooks implements Listener {
     public boolean isUnbindBook(ItemStack item) {
         return item != null && item.getType() == Material.ENCHANTED_BOOK && item.hasItemMeta()
                 && item.getItemMeta().getPersistentDataContainer().has(unbindKey, PersistentDataType.BYTE);
+    }
+
+    // ------------------------------------------------------------------ so huu / mo khoa
+
+    private static String own(Kind k, String style) {
+        return k.name() + ":" + style.toUpperCase(Locale.ROOT);
+    }
+
+    /** Hieu ung cao cap co can mo khoa khong (premium.*-requires-book). */
+    public boolean locked(Kind k) {
+        return plugin.getConfig().getBoolean(k == Kind.FINISHER ? "premium.finisher-requires-book" : "premium.slash-requires-book", true);
+    }
+
+    public boolean owns(Player p, Kind k, String style) {
+        if (!locked(k) || p.hasPermission("asw.fx.all")) {
+            return true;
+        }
+        return plugin.vfx().prefs().get(p.getUniqueId()).unlocked.contains(own(k, style));
+    }
+
+    public List<String> owned(Player p, Kind k) {
+        List<String> out = new ArrayList<>();
+        for (String s : styles(k)) {
+            if (owns(p, k, s)) {
+                out.add(s);
+            }
+        }
+        return out;
+    }
+
+    public void unlock(Player p, Kind k, String style, boolean on) {
+        var st = plugin.vfx().prefs().get(p.getUniqueId());
+        if (on) {
+            st.unlocked.add(own(k, style));
+        } else {
+            st.unlocked.remove(own(k, style));
+        }
+        plugin.vfx().prefs().markDirty();
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onUse(org.bukkit.event.player.PlayerInteractEvent e) {
+        if (e.getHand() != org.bukkit.inventory.EquipmentSlot.HAND
+                || (e.getAction() != org.bukkit.event.block.Action.RIGHT_CLICK_AIR
+                && e.getAction() != org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK)) {
+            return;
+        }
+        ItemStack it = e.getItem();
+        FxBook fx = readFxBook(it);
+        if (fx == null) {
+            return;
+        }
+        e.setCancelled(true);
+        Player p = e.getPlayer();
+        if (!p.hasPermission("asw.book.use") && !p.hasPermission("asw.admin")) {
+            plugin.messages().send(p, "general.no-permission");
+            return;
+        }
+        if (!validStyle(fx.kind(), fx.style())) {
+            return;
+        }
+        if (plugin.vfx().prefs().get(p.getUniqueId()).unlocked.contains(own(fx.kind(), fx.style()))) {
+            p.sendMessage(Text.color("&b[Astrax] &cBạn đã mở khóa &f" + styleName(fx.kind(), fx.style()) + " &crồi."));
+            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+            return;
+        }
+        unlock(p, fx.kind(), fx.style(), true);
+        it.setAmount(it.getAmount() - 1);
+        p.sendMessage(Text.color("&b[Astrax] &a&l✔ MỞ KHÓA &f" + (fx.kind() == Kind.FINISHER ? "kết liễu " : "đường kiếm ")
+                + "&b" + styleName(fx.kind(), fx.style()) + "&f! Chọn dùng trong &b/asw fx&f."));
+        p.playSound(p.getLocation(), Sound.BLOCK_ENCHANTMENT_TABLE_USE, 1.0f, 1.2f);
+        p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 0.8f, 1.5f);
     }
 
     // ------------------------------------------------------------------ doc hieu ung tren vu khi
@@ -230,9 +301,9 @@ public final class EffectBooks implements Listener {
         if (cursor == null || target == null || !plugin.weapons().isWeapon(target)) {
             return;
         }
-        FxBook fx = readFxBook(cursor);
-        boolean unbind = fx == null && isUnbindBook(cursor);
-        if (fx == null && !unbind) {
+        FxBook fx = null;
+        boolean unbind = isUnbindBook(cursor);
+        if (!unbind) {
             return;
         }
         e.setCancelled(true);

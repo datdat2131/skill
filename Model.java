@@ -42,6 +42,9 @@ public final class Model {
     private boolean removed;
     private float boost;
     private int budgetLeft;
+    /** Chu so huu hieu ung dang duoc tao (ActiveEffect dat truoc khi tao Model). */
+    static org.bukkit.entity.LivingEntity ctxOwner;
+    private final List<org.bukkit.entity.Player> hiders = new ArrayList<>();
 
     public Model(AstraxSkillWeapon plugin, Location origin) {
         this.plugin = plugin;
@@ -51,6 +54,18 @@ public final class Model {
         this.base = origin.toVector();
         this.budgetLeft = fx.maxPerEffect();
         this.boost = fx.currentBoost();
+        org.bukkit.entity.LivingEntity owner = ctxOwner;
+        ctxOwner = null;
+        if (owner != null && plugin.vfx() != null) {
+            this.budgetLeft = Math.max(4, (int) Math.round(fx.maxPerEffect() * plugin.vfx().effectFactor(owner)));
+            boolean boss = plugin.bosses() != null && plugin.bosses().isBoss(owner);
+            for (org.bukkit.entity.Player v : world.getPlayers()) {
+                com.astrax.skillweapon.vfx.VfxPrefs.Settings st = plugin.vfx().prefs().get(v.getUniqueId());
+                if (boss ? st.hideBossFx : (owner instanceof org.bukkit.entity.Player && !v.equals(owner) && st.hideOthersFx)) {
+                    hiders.add(v);
+                }
+            }
+        }
     }
 
     // ------------------------------------------------------------------ tao khoi
@@ -90,7 +105,7 @@ public final class Model {
         int light = Math.max(0, Math.min(15, plugin.getConfig().getInt("effects.brightness", 15)));
         Location at = new Location(world, base.getX(), base.getY(), base.getZ());
         try {
-            return world.spawn(at, type, e -> {
+            T made = world.spawn(at, type, e -> {
                 e.setPersistent(false);
                 e.addScoreboardTag(EffectManager.TAG);
                 e.setViewRange(viewRange);
@@ -105,6 +120,10 @@ public final class Model {
                 e.setTransformation(new Transformation(new Vector3f(), new Quaternionf(), new Vector3f(0f), new Quaternionf()));
                 init.accept(e);
             });
+            for (org.bukkit.entity.Player v : hiders) {
+                v.hideEntity(plugin, made);
+            }
+            return made;
         } catch (Throwable t) {
             fx.release(1);
             budgetLeft++;

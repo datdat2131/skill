@@ -1092,6 +1092,13 @@ public final class BossManager implements Listener {
 
     // ------------------------------------------------------------------ su kien
 
+    /** Entity co phai boss (hoac quai phu cua boss) khong. */
+    public boolean isBoss(org.bukkit.entity.Entity e) {
+        return e != null && (alive.containsKey(e.getUniqueId())
+                || e.getPersistentDataContainer().has(bossKey, PersistentDataType.STRING)
+                || e.getPersistentDataContainer().has(minionKey, PersistentDataType.BYTE));
+    }
+
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDamage(EntityDamageByEntityEvent ev) {
         Instance in = alive.get(ev.getEntity().getUniqueId());

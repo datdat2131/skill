@@ -112,6 +112,22 @@ public final class CombatVfx implements Listener {
         return q;
     }
 
+    /** He so so luong Display cua mot hieu ung theo chat luong: nguoi choi theo cai dat rieng, boss theo vfx.yml. */
+    public double effectFactor(org.bukkit.entity.Entity owner) {
+        VfxQuality q;
+        if (owner instanceof Player p) {
+            q = quality(prefs.get(p.getUniqueId()));
+        } else {
+            q = VfxQuality.parse(config.str("boss-effect-quality", "SERVER"), config.serverQuality());
+            q = VfxQuality.min(q, config.serverQuality());
+        }
+        return Math.max(0.1, config.num("effect-quality-factors." + q.name(), switch (q) {
+            case LOW -> 0.35;
+            case MEDIUM -> 0.65;
+            default -> 1.0;
+        }));
+    }
+
     private boolean isWeapon(ItemStack it) {
         if (it == null || it.getType().isAir()) {
             return false;
@@ -183,12 +199,12 @@ public final class CombatVfx implements Listener {
         return config.neutral();
     }
 
-    private SlashStyle pickStyle(VfxPrefs.Settings st, int combo, boolean[] finisher) {
+    private SlashStyle pickStyle(Player p, VfxPrefs.Settings st, int combo, boolean[] finisher) {
         int every = config.integer("combo.finisher-every", 4);
         boolean comboOn = config.flag("combo.enabled", true) && st.combo;
         finisher[0] = comboOn && every > 0 && combo > 0 && combo % every == 0;
         SlashStyle chosen = SlashStyle.parse(st.style);
-        if (chosen != null && !config.styleEnabled(chosen)) {
+        if (chosen != null && (!config.styleEnabled(chosen) || !ownsSlash(p, chosen))) {
             chosen = null;
         }
         if (chosen != null) {
@@ -196,7 +212,7 @@ public final class CombatVfx implements Listener {
         }
         if (finisher[0]) {
             SlashStyle f = SlashStyle.parse(config.str("combo.finisher-style", "DIVINE_IMPACT"));
-            if (f != null && config.styleEnabled(f)) {
+            if (f != null && config.styleEnabled(f) && ownsSlash(p, f)) {
                 return f;
             }
         }
@@ -204,11 +220,16 @@ public final class CombatVfx implements Listener {
         List<SlashStyle> list = new ArrayList<>();
         for (String s : pattern) {
             SlashStyle x = SlashStyle.parse(s);
-            if (x != null && config.styleEnabled(x)) {
+            if (x != null && config.styleEnabled(x) && ownsSlash(p, x)) {
                 list.add(x);
             }
         }
         if (list.isEmpty()) {
+            for (SlashStyle any : SlashStyle.values()) {
+                if (config.styleEnabled(any) && ownsSlash(p, any)) {
+                    return any;
+                }
+            }
             return SlashStyle.CRESCENT;
         }
         return list.get(Math.floorMod(combo - 1, list.size()));
@@ -241,21 +262,42 @@ public final class CombatVfx implements Listener {
         }
         State s = state(p);
         long t = now();
-        if (t - s.lastSlash < config.integer("slash-trail.min-ticks-between", 4)) {
+        if (slashLocked(p)) {
             return;
         }
-        if (config.flag("slash-trail.ignore-block-swing", true) && miningBlock(p)) {
+        boolean swingMode = trigger().equals("SWING");
+        if (swingMode && t - s.lastSlash < config.integer("slash-trail.min-ticks-between", 4)) {
+            return;
+        }
+        if (swingMode && config.flag("slash-trail.ignore-block-swing", true) && miningBlock(p)) {
             return;
         }
         // combo: dem lien tiep trong cua so thoi gian
         int window = config.integer("combo.window-ticks", 28);
         s.combo = t - s.lastSwing <= window ? s.combo + 1 : 1;
         s.lastSwing = t;
+        if (!swingMode) {
+            return; // duong kiem se ve luc danh trung (onHit)
+        }
         s.lastSlash = t;
         if (gated(p, s)) {
             return;
         }
         spawnSlash(p, s, st, hand, null, null);
+    }
+
+    /** Khi nao ve duong kiem: HIT_PLAYER (chi khi chem trung nguoi choi), HIT_ENTITY (trung sinh vat), SWING (moi lan vung). */
+    /** Duong kiem la "cao cap": phai ep Sach Duong Kiem vao vu khi moi hien (premium.slash-requires-book). */
+    private boolean slashLocked(Player p) {
+        return plugin.effectBooks().owned(p, com.astrax.skillweapon.weapon.EffectBooks.Kind.SLASH).isEmpty();
+    }
+
+    private boolean ownsSlash(Player p, SlashStyle x) {
+        return plugin.effectBooks().owns(p, com.astrax.skillweapon.weapon.EffectBooks.Kind.SLASH, x.name());
+    }
+
+    private String trigger() {
+        return config.str("slash-trail.trigger", "HIT_PLAYER").toUpperCase(Locale.ROOT);
     }
 
     private boolean miningBlock(Player p) {
@@ -270,8 +312,7 @@ public final class CombatVfx implements Listener {
     /** Tao mot vet chem. styleOverride / paletteOverride dung cho xem thu. */
     private void spawnSlash(Player p, State s, VfxPrefs.Settings st, ItemStack hand, SlashStyle styleOverride, VfxElement elementOverride) {
         boolean[] finisher = new boolean[1];
-        SlashStyle bound = styleOverride == null ? plugin.effectBooks().boundSlash(hand) : null;
-        SlashStyle style = styleOverride != null ? styleOverride : bound != null ? bound : pickStyle(st, s.combo, finisher);
+        SlashStyle style = styleOverride != null ? styleOverride : pickStyle(p, st, s.combo, finisher);
         VfxElement element = elementOverride != null ? elementOverride : element(p, hand, st);
         VfxElement palette = style.fixedPalette() && config.stylePalette(style) != null ? config.stylePalette(style) : element;
         VfxQuality q = quality(st);
@@ -340,6 +381,19 @@ public final class CombatVfx implements Listener {
         ItemStack hand = p.getInventory().getItemInMainHand();
         if (!isWeapon(hand) || !p.hasPermission("asw.vfx")) {
             return;
+        }
+        String trig = trigger();
+        if (st.slash && config.flag("slash-trail.enabled", true) && !trig.equals("SWING") && !slashLocked(p)
+                && (trig.equals("HIT_ENTITY") || victim instanceof Player)) {
+            State hs = state(p);
+            long ht = now();
+            if (ht - hs.lastSlash >= config.integer("slash-trail.min-ticks-between", 4) && !gated(p, hs)) {
+                hs.lastSlash = ht;
+                if (hs.combo < 1) {
+                    hs.combo = 1;
+                }
+                spawnSlash(p, hs, st, hand, null, null);
+            }
         }
         boolean impactOn = config.flag("hit-impact.enabled", true) && st.impact;
         boolean crit = config.flag("critical.enabled", true) && st.crit && isCrit(p);

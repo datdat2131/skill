@@ -8,6 +8,14 @@ enabled: true
 # Chat luong TOI DA cua may chu: LOW / MEDIUM / HIGH / ULTRA. Nguoi choi chi chon duoc <= muc nay.
 quality: HIGH
 # Tu ha chat luong 1 bac khi TPS thap (bao ve may chu)
+# Chat luong ap dung cho MOI hieu ung (ky nang, boss, ket lieu, duong kiem): he so nhan so luong Display toi da moi hieu ung
+effect-quality-factors:
+  LOW: 0.35
+  MEDIUM: 0.65
+  HIGH: 1.0
+  ULTRA: 1.0
+# Chat luong cua hieu ung do boss tao ra: SERVER (theo quality tren) hoac LOW/MEDIUM/HIGH/ULTRA
+boss-effect-quality: SERVER
 auto-quality:
   enabled: true
   tps-below: 18.0
@@ -15,6 +23,11 @@ auto-quality:
 # Duong chem (Slash Trail)
 slash-trail:
   enabled: true
+  # Khi nao hien duong kiem:
+  #   HIT_PLAYER = chi khi chem TRUNG nguoi choi (mac dinh)
+  #   HIT_ENTITY = chem trung bat ky sinh vat nao
+  #   SWING      = moi lan vung vu khi
+  trigger: HIT_PLAYER
   # Ban kinh vet chem (block) va khoang cach tu mat toi giua vet chem
   length: 2.7
   distance: 2.4

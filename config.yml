@@ -74,6 +74,13 @@ effects:
   # Am thanh di kem (khong phai Particle)
   sounds: true
 
+# Hieu ung cao cap: phai dung sach ep vao vu khi moi duoc su dung
+premium:
+  # true: duong kiem chi hien khi vu khi da ep Sach Duong Kiem (/asw fxbook <nguoi> SLASH <kieu>)
+  slash-requires-book: true
+  # true: hieu ung ket lieu chi phat khi vu khi da ep Sach Ket Lieu (/asw fxbook <nguoi> FINISHER <kieu>)
+  finisher-requires-book: true
+
 finisher:
   # Hieu ung ket lieu (Display Entity): phat khi mot ky nang ha guc muc tieu
   enabled: true

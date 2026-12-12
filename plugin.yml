@@ -57,6 +57,9 @@ permissions:
     default: op
   asw.bypass.cooldown:
     default: op
+  asw.fx.all:
+    description: Dung moi duong kiem / ket lieu khong can mo khoa
+    default: op
   asw.finisher:
     description: Hieu ung ket lieu khi ha guc muc tieu bang ky nang
     default: true

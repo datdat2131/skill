@@ -23,6 +23,20 @@ public final class MenuListener implements Listener {
             }
             return;
         }
+        if (e.getView().getTopInventory().getHolder() instanceof QualityMenu qm) {
+            e.setCancelled(true);
+            if (e.getWhoClicked() instanceof Player) {
+                qm.click(e);
+            }
+            return;
+        }
+        if (e.getView().getTopInventory().getHolder() instanceof FxMenu fx) {
+            e.setCancelled(true);
+            if (e.getWhoClicked() instanceof Player) {
+                fx.click(e);
+            }
+            return;
+        }
         if (e.getView().getTopInventory().getHolder() instanceof FinisherMenu fm) {
             e.setCancelled(true);
             if (e.getWhoClicked() instanceof Player) {
@@ -71,6 +85,8 @@ public final class MenuListener implements Listener {
                 || e.getView().getTopInventory().getHolder() instanceof AdminMenu
                 || e.getView().getTopInventory().getHolder() instanceof VfxMenu
                 || e.getView().getTopInventory().getHolder() instanceof FinisherMenu
+                || e.getView().getTopInventory().getHolder() instanceof FxMenu
+                || e.getView().getTopInventory().getHolder() instanceof QualityMenu
                 || e.getView().getTopInventory().getHolder() instanceof BookMenu) {
             e.setCancelled(true);
         }

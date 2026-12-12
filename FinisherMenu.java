@@ -224,6 +224,10 @@ public final class FinisherMenu implements InventoryHolder {
             if (!plugin.finisher().enabledStyles().contains(id)) {
                 return;
             }
+            if (!plugin.effectBooks().owns(player, com.astrax.skillweapon.weapon.EffectBooks.Kind.FINISHER, id)) {
+                player.sendMessage(Text.color("&b[Astrax] &cChưa mở khóa kiểu kết liễu này. Dùng sách để mở khóa (&b/asw fx&c)."));
+                return;
+            }
             st.killStyle = id;
         } else {
             return;

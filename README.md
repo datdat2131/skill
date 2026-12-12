@@ -227,3 +227,24 @@ Mỗi lần vung kiếm / rìu / đinh ba / chùy (hoặc vũ khí đã ép kỹ
 - `/asw fxbook <người> <FINISHER|SLASH> <kiểu> [số lượng]`: sách ép **kiểu kết liễu** hoặc **đường chém** vào vũ khí. Cầm sách bằng chuột, bấm vào vũ khí trong túi đồ. Hiệu ứng trên vũ khí được ưu tiên hơn cài đặt cá nhân và menu; ép sách mới cùng loại sẽ thay và trả sách cũ.
 - `/asw unbindbook <người> [số lượng]`: **Sách Hủy Ép**. Bấm vào vũ khí: vũ khí trở về trống, mọi sách kỹ năng và sách hiệu ứng đã ép được trả lại thành sách riêng đúng cấp như ban đầu.
 - Cùng quyền `asw.givebook` để tặng và `asw.book.use` để dùng.
+
+- Đường kiếm chỉ hiện khi **chém trúng người chơi** (`slash-trail.trigger: HIT_PLAYER` trong `vfx.yml`). Đổi `HIT_ENTITY` để trúng quái cũng hiện, hoặc `SWING` để hiện mỗi lần vung.
+
+## Hiệu ứng cao cấp (phải dùng sách)
+
+- Kỹ năng, hiệu ứng kết liễu và đường kiếm đều phải ép bằng sách vào vũ khí mới dùng được (`premium.slash-requires-book`, `premium.finisher-requires-book` trong `config.yml`, đặt `false` để mở lại cho mọi người).
+- `/asw books` giờ có 3 tab: **Sách Kỹ Năng**, **Sách Kết Liễu**, **Sách Đường Kiếm**, cùng nút lấy **Sách Hủy Ép**. Bấm một sách để lấy.
+- Menu `/asw finisher` và `/asw vfx` vẫn dùng để xem thử hiệu ứng.
+
+## Sở hữu hiệu ứng (mở khóa bằng sách)
+
+- Sách Đường Kiếm / Sách Kết Liễu giờ **chuột phải để mở khóa vĩnh viễn** kiểu đó cho tài khoản (không còn ép vào vũ khí). Hiệu ứng chỉ hoạt động với kiểu bạn đã sở hữu.
+- Menu **`/asw fx`** (hoặc `/asw collection`): bộ sưu tập 2 tab (Đường kiếm, Kết liễu), kiểu đã mở khóa chọn được, kiểu chưa có hiện khóa; Shift hoặc chuột phải để xem thử. Có "Tự động" xoay vòng các kiểu đã có.
+- Lấy sách: `/asw books` (tab) hoặc `/asw fxbook`. Admin tặng thẳng: `/asw fxunlock <người> <FINISHER|SLASH> <kiểu|ALL> [lock]`. Quyền `asw.fx.all` dùng mọi kiểu không cần mở khóa.
+- Tắt cơ chế khóa: `premium.slash-requires-book` / `premium.finisher-requires-book` = `false` trong `config.yml`.
+
+## Chất lượng hiệu ứng (menu cho thành viên)
+
+- **`/asw quality`** (hoặc `/asw chatluong`, quyền `asw.vfx` mặc định cho mọi người): chọn chất lượng **Thấp / Trung bình / Cao / Cực cao**. Mức này giới hạn số Display tối đa của **mọi hiệu ứng** (kỹ năng, kết liễu, đường kiếm, va chạm) theo `effect-quality-factors` trong `vfx.yml`, và không vượt trần của máy chủ (`quality`); tự hạ 1 bậc khi TPS thấp.
+- Hiệu ứng do boss tạo ra dùng chất lượng `boss-effect-quality` của máy chủ. Thành viên có thể **tắt hẳn hiệu ứng boss** hoặc **hiệu ứng của người chơi khác** chỉ trên màn hình của mình (không ảnh hưởng người khác).
+- Menu còn bật/tắt đường kiếm, va chạm, chí mạng, chuỗi đòn, kết liễu và nối sang `/asw fx`, `/asw vfx`, `/asw finisher`.
