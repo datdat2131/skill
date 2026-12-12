@@ -77,7 +77,24 @@ public final class SkillRegistry {
                 plugin.getLogger().warning("skills.yml: '" + key + "' khong co ma thuc thi, bo qua.");
                 continue;
             }
+            plugin.overrides().apply("skills", id, s);
             definitions.put(id, new SkillDefinition(id, s, rarity(s.getString("rarity", "COMMON")), cap));
+        }
+        skills.entrySet().removeIf(en -> en.getValue() instanceof AliasSkill && !plugin.overrides().customIds().contains(en.getKey()));
+        for (String id : plugin.overrides().customIds()) {
+            ConfigurationSection c = plugin.overrides().custom(id);
+            Skill base = c == null ? null : skills.get(c.getString("based-on", "").toLowerCase(Locale.ROOT));
+            if (base == null || base instanceof AliasSkill || (skills.containsKey(id) && !(skills.get(id) instanceof AliasSkill))) {
+                continue;
+            }
+            skills.put(id, new AliasSkill(id, base));
+            YamlConfiguration tmp = new YamlConfiguration();
+            for (String key : c.getKeys(true)) {
+                if (!c.isConfigurationSection(key)) {
+                    tmp.set(key, c.get(key));
+                }
+            }
+            definitions.put(id, new SkillDefinition(id, tmp, rarity(tmp.getString("rarity", "COMMON")), cap));
         }
         for (Map.Entry<String, SkillDefinition> e : externalDefinitions.entrySet()) {
             definitions.putIfAbsent(e.getKey(), e.getValue());

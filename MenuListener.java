@@ -16,6 +16,27 @@ public final class MenuListener implements Listener {
 
     @EventHandler
     public void onClick(InventoryClickEvent e) {
+        if (e.getView().getTopInventory().getHolder() instanceof VfxMenu vfxMenu) {
+            e.setCancelled(true);
+            if (e.getWhoClicked() instanceof Player) {
+                vfxMenu.click(e);
+            }
+            return;
+        }
+        if (e.getView().getTopInventory().getHolder() instanceof FinisherMenu fm) {
+            e.setCancelled(true);
+            if (e.getWhoClicked() instanceof Player) {
+                fm.click(e);
+            }
+            return;
+        }
+        if (e.getView().getTopInventory().getHolder() instanceof AdminMenu admin) {
+            e.setCancelled(true);
+            if (e.getWhoClicked() instanceof Player && e.getClickedInventory() != null) {
+                admin.click(e);
+            }
+            return;
+        }
         if (e.getView().getTopInventory().getHolder() instanceof BestiaryMenu bestiary) {
             e.setCancelled(true);
             if (e.getWhoClicked() instanceof Player && e.getClickedInventory() != null
@@ -47,6 +68,9 @@ public final class MenuListener implements Listener {
     public void onDrag(InventoryDragEvent e) {
         if (e.getView().getTopInventory().getHolder() instanceof SkillMenu
                 || e.getView().getTopInventory().getHolder() instanceof BestiaryMenu
+                || e.getView().getTopInventory().getHolder() instanceof AdminMenu
+                || e.getView().getTopInventory().getHolder() instanceof VfxMenu
+                || e.getView().getTopInventory().getHolder() instanceof FinisherMenu
                 || e.getView().getTopInventory().getHolder() instanceof BookMenu) {
             e.setCancelled(true);
         }

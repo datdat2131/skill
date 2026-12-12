@@ -35,6 +35,8 @@ import java.io.File;
 /** Diem vao cua plugin AstraxSkillWeapon. */
 public final class AstraxSkillWeapon extends JavaPlugin {
 
+    private com.astrax.skillweapon.weapon.EffectBooks effectBooks;
+
     private static AstraxSkillWeapon instance;
 
     private Messages messages;
@@ -47,6 +49,16 @@ public final class AstraxSkillWeapon extends JavaPlugin {
     private com.astrax.skillweapon.boss.BossManager bosses;
     private SkillManager skills;
     private AstraxSkillAPIImpl api;
+    private com.astrax.skillweapon.util.GuiOverrides overrides;
+    private com.astrax.skillweapon.vfx.CombatVfx vfx;
+
+    public com.astrax.skillweapon.vfx.CombatVfx vfx() {
+        return vfx;
+    }
+
+    public com.astrax.skillweapon.util.GuiOverrides overrides() {
+        return overrides;
+    }
 
     public static AstraxSkillWeapon get() {
         return instance;
@@ -59,6 +71,7 @@ public final class AstraxSkillWeapon extends JavaPlugin {
         saveIfMissing("skills.yml");
         saveIfMissing("messages.yml");
 
+        overrides = new com.astrax.skillweapon.util.GuiOverrides(this);
         messages = new Messages(this);
         messages.reload();
         registry = new SkillRegistry(this);
@@ -102,8 +115,15 @@ public final class AstraxSkillWeapon extends JavaPlugin {
         getServer().getServicesManager().register(AstraxSkillAPI.class, api, this, ServicePriority.Normal);
 
         Bukkit.getPluginManager().registerEvents(new SkillListener(this), this);
+        vfx = new com.astrax.skillweapon.vfx.CombatVfx(this);
+        vfx.reload();
+        Bukkit.getPluginManager().registerEvents(vfx, this);
+        Bukkit.getScheduler().runTaskTimer(this, () -> vfx.prefs().saveIfDirty(), 6000L, 6000L);
         Bukkit.getPluginManager().registerEvents(new MenuListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new com.astrax.skillweapon.gui.ChatPrompt(this), this);
         Bukkit.getPluginManager().registerEvents(new com.astrax.skillweapon.listener.BookListener(this), this);
+        effectBooks = new com.astrax.skillweapon.weapon.EffectBooks(this);
+        Bukkit.getPluginManager().registerEvents(effectBooks, this);
         Bukkit.getPluginManager().registerEvents(finisher, this);
         bosses = new com.astrax.skillweapon.boss.BossManager(this);
         bosses.reload();
@@ -125,6 +145,9 @@ public final class AstraxSkillWeapon extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (vfx != null) {
+            vfx.shutdown();
+        }
         if (bosses != null) {
             bosses.shutdown();
         }
@@ -148,6 +171,11 @@ public final class AstraxSkillWeapon extends JavaPlugin {
     /** Tai lai config.yml, skills.yml, messages.yml. */
     public void reloadAll() {
         reloadConfig();
+        overrides.load();
+        overrides.apply("config", "finisher", getConfig().getConfigurationSection("finisher"));
+        if (vfx != null) {
+            vfx.reload();
+        }
         messages.reload();
         registry.reload();
         effects.start();
@@ -162,6 +190,10 @@ public final class AstraxSkillWeapon extends JavaPlugin {
 
     public SkillRegistry registry() {
         return registry;
+    }
+
+    public com.astrax.skillweapon.weapon.EffectBooks effectBooks() {
+        return effectBooks;
     }
 
     public WeaponService weapons() {

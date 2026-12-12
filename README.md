@@ -177,3 +177,53 @@ Chất lượng đồ họa: `boss.quality` trong `config.yml` = `HIGH` / `MEDIU
 
 ## Kỹ năng riêng của Boss (boss-only)
 Sáu kỹ năng chỉ boss mới dùng (`boss-only: true`, chỉnh trong `skills.yml`): **Ma Cốt Vạn Kiếm**, **Dung Nham Phun Trào**, **Băng Long Tuyết Bão**, **Cổ Thụ Cuồng Rễ**, **Hư Không Cổng Triều**, **Thiên Sứ Sa Ngã Vũ**. Mỗi boss trong `bosses.yml` đã được thêm các kỹ năng này (kèm kỹ năng Divine) vào từng pha; chỉnh danh sách `skills` của pha để đổi.
+
+## GUI quản trị (`/asw admin`, quyền `asw.admin`)
+Chỉnh mọi thứ ngay trong game, không cần mở file config. Mọi chỉnh sửa lưu vào `gui-overrides.yml` (file `skills.yml` / `bosses.yml` giữ nguyên chú thích) và áp dụng ngay.
+- **Chỉnh Skill**: sát thương, hồi chiêu, tầm, bán kính, thời lượng, hất lùi, cấp tối đa, bật/tắt. Chuột trái +, chuột phải −, Shift = bước lớn. Nút "Chế độ" đổi giữa giá trị gốc và mức tăng mỗi cấp. Có bảng chỉ số theo cấp và nút thử skill.
+- **Chỉnh Boss**: máu, sát thương, kích thước, tốc độ, giáp, nhân sát thương/cỡ skill, tầm ra chiêu, nổi điên, hồi sinh, trọng số, kinh nghiệm; mỗi pha chỉnh nhịp ra chiêu, tỉ lệ nối chiêu (chuột giữa), cộng cấp skill (phím Q); sửa danh sách skill từng pha và tuyệt chiêu.
+- **Đồ Boss nhanh**: bấm vào vật phẩm trong túi (hoặc "Thêm món đang cầm") để thêm vào đồ rơi, giữ nguyên tên/mô tả/hiệu ứng sáng; chỉnh tỉ lệ rơi, số lượng, xóa, lấy thử; đổi giữa đồ rơi thường và đồ hạ lần đầu.
+- Trong danh sách boss: Shift+trái lấy vật phẩm triệu hồi, Shift+phải triệu hồi tại chỗ.
+- Muốn khôi phục: nút "Khôi phục mặc định" hoặc xóa mục trong `gui-overrides.yml`.
+
+## Boss ngầu hơn (`boss.upgrade` trong config.yml)
+- **Sóng xung kích** khi chuyển pha: hất lùi và làm chậm người chơi quanh boss.
+- **Chuỗi chiêu liên hoàn**: từ pha 2, cứ vài lần ra chiêu boss phát sáng rồi ra liên tiếp nhiều skill khác nhau, cộng cấp.
+- **Dịch chuyển** ra sau lưng người chơi đứng xa, rồi ra chiêu ngay.
+
+## Skill tự làm & chỉnh chỉ số mở rộng (GUI `/asw admin`)
+- **Nhân bản skill**: trong màn hình sửa skill bấm "Nhân bản thành skill tự làm", hoặc ở danh sách skill bấm "+ Tạo skill tự làm", hoặc ở màn hình skill của một pha boss bấm "+ Tạo skill tự làm cho pha" (tự gán vào pha, dạng boss-only). Skill mới dùng cùng hiệu ứng 3D của skill mẫu nhưng có id, tên, chỉ số, màu, bộ khối, độ hiếm riêng (lưu trong `gui-overrides.yml`, mục `custom-skills`). Xóa bằng Shift+bấm nút TNT.
+- **Chỉnh thêm cho skill**: cỡ hiệu ứng, màu phát sáng/phụ, bộ khối 3D, độ hiếm, số đòn (nếu skill có), bật/tắt boss-only, đổi tên bằng chat.
+- **Chỉnh thêm cho boss**: kháng hất lùi, tầm đuổi theo, tự xuất hiện bật/tắt, màu thanh máu.
+
+## Combat VFX – hiệu ứng đường chém (`/asw vfx`, quyền `asw.vfx` mặc định cho mọi người)
+Mỗi lần vung kiếm / rìu / đinh ba / chùy (hoặc vũ khí đã ép kỹ năng) xuất hiện **đường chém 3D** bằng Display Entity (BlockDisplay, tuỳ chọn ItemDisplay), **không dùng particle**. Đường chém nằm trong mặt phẳng theo hướng nhìn và góc vung, quét ra theo nhịp vung, đuôi thu nhỏ dần rồi tự biến mất; tâm bám theo người chơi.
+- **Kiểu chém**: Crescent Slash, Cross Slash, Phantom Arc, Divine Impact, Elemental Slash và 7 kiểu bảng màu riêng:
+  - **Thiên Hà Trảm** – xanh tím, sao và bụi sáng chạy dọc quỹ đạo chém.
+  - **Huyết Nguyệt Trảm** – lưỡi liềm đỏ thẫm, phía sau có bóng trăng máu mờ.
+  - **Không Gian Liệt Trảm** – xanh đen, không gian nứt và tách thành nhiều mảnh.
+  - **Long Hồn Kiếm Ảnh** – vàng kim, rồng bay dọc đường chém và để lại dư ảnh.
+  - **Thiên Lôi Phá Không** – xanh điện, đường kiếm uốn lượn như tia sét, nhiều vết nứt ánh sáng dọc quỹ đạo.
+  - **Bạch Hổ Nguyệt Trảm** – lưỡi trăng khuyết trắng bạc, bóng hổ trắng (mô hình hổ chạy) lao vụt qua đường chém.
+  - **Hỗn Mang Diệt Trảm** – tím đen pha đỏ, không gian xoáy quanh lưỡi kiếm rồi bùng thành một vệt chém khổng lồ.
+- **Nguyên tố** (Hỏa, Băng, Lôi, Phong, Thổ, Hư Vô, Thánh): mỗi nguyên tố có màu, bộ khối 3D, hoạt ảnh riêng (tàn lửa, mảnh băng, tia sét, vệt gió, đá rơi, xoáy hút, sao sáng) và âm thanh riêng. Chế độ TỰ ĐỘNG lấy theo kỹ năng ép trên vũ khí, nếu không có thì theo chất liệu vũ khí.
+- **Hit Impact**: vết cắt chéo đúng góc vung trên mục tiêu, chớp sáng, mảnh vụn, vòng sóng. **Critical VFX**: khi chí mạng (rơi từ trên cao, không chạy...) có va chạm lớn hơn, tia sao, vòng sóng đôi, chữ 3D `CRIT <sát thương>` và âm thanh riêng. **Combo VFX**: đếm đòn liên tiếp, vết chém to dần, tự đổi kiểu theo vòng lặp, đòn thứ 4 ra Thần Phạt Kích, hiện chữ `COMBO ×N`.
+- **Menu riêng** `/asw vfx`: mỗi người bật/tắt Slash Trail, Hit Impact, Critical, Combo, Elemental, chọn chất lượng Thấp/Trung bình/Cao/Cực cao, chọn kiểu chém (chuột phải = xem thử) và nguyên tố. Admin có thêm trang quản trị máy chủ (công tắc tổng, giới hạn, tự hạ chất lượng khi TPS thấp, bật/tắt từng kiểu). Cũng mở được từ `/asw admin`.
+- **Cấu hình**: `vfx.yml` (màu, bộ khối, kiểu chém, giới hạn). Chỉnh trong GUI lưu ở `gui-overrides.yml` (mục `vfx.global`); cài đặt từng người lưu ở `vfx-players.yml`.
+- **Hiệu năng**: mỗi vết chém bị giới hạn số Display theo chất lượng (`limits.max-displays-per-slash`), tối đa vài vết đồng thời mỗi người, bỏ qua khi tổng Display của máy chủ vượt ngưỡng (ưu tiên kỹ năng), tự hạ chất lượng khi TPS thấp. Mọi vật thể tự xoá khi hiệu ứng kết thúc.
+- **Texture / mô hình tuỳ chỉnh**: trong `vfx.yml`, mục `elements.<nguyên tố>.item-model` (hoặc `styles.*` không hỗ trợ) điền khoá `item_model` của resource pack (ví dụ `astrax:slash/fire`) để thêm một tấm sprite ItemDisplay vào đường chém của nguyên tố đó. Để trống = chỉ dùng khối.
+
+## Hiệu ứng kết liễu mới + menu riêng
+
+- 6 kiểu mới (toàn bộ bằng Display Entity, không particle): `THIEN_LOI` (Thiên Lôi Phán Quyết), `HUYET_NGUYET` (Huyết Nguyệt Giáng Thế), `BACH_HO` (Bạch Hổ Vồ Mồi), `HU_KHONG` (Hư Không Nuốt Chửng), `LONG_HON` (Long Hồn Thăng Thiên), `BANG_PHONG` (Băng Phong Vĩnh Cửu). Tổng cộng 12 kiểu.
+- **Menu riêng `/asw finisher`** (quyền `asw.finisher`): bật/tắt kết liễu của bản thân, chọn Tự động / Ngẫu nhiên / từng kiểu, Shift hoặc chuột phải để xem thử ngay trước mặt. Admin bấm nút ở góc phải dưới để sang chế độ quản trị (bật hệ thống, chỉ-người-chơi, đòn đánh thường, bán kính thông báo, kích thước, kiểu mặc định, kiểu nào được phép). Cũng có nút trong `/asw admin`.
+- Cấu hình thêm trong `config.yml` mục `finisher`: `melee-kills`, `scale`, `styles-enabled`, `colors.<KIỂU>.glow/accent`.
+- Lệnh thử cũ vẫn dùng được: `/asw finisher <kiểu> [kỹ năng]` (admin).
+
+- Thêm 4 kiểu nữa (tổng 16): `KIEM_VU` (Vạn Kiếm Giáng Thế), `PHUONG_HOANG` (Phượng Hoàng Niết Bàn), `TINH_VAN` (Tinh Vân Sụp Đổ), `AM_DAO` (Ám Ảnh Đoạt Mệnh).
+
+## Sách hiệu ứng & Sách Hủy Ép
+
+- `/asw fxbook <người> <FINISHER|SLASH> <kiểu> [số lượng]`: sách ép **kiểu kết liễu** hoặc **đường chém** vào vũ khí. Cầm sách bằng chuột, bấm vào vũ khí trong túi đồ. Hiệu ứng trên vũ khí được ưu tiên hơn cài đặt cá nhân và menu; ép sách mới cùng loại sẽ thay và trả sách cũ.
+- `/asw unbindbook <người> [số lượng]`: **Sách Hủy Ép**. Bấm vào vũ khí: vũ khí trở về trống, mọi sách kỹ năng và sách hiệu ứng đã ép được trả lại thành sách riêng đúng cấp như ban đầu.
+- Cùng quyền `asw.givebook` để tặng và `asw.book.use` để dùng.
