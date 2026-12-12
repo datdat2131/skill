@@ -294,6 +294,11 @@ public final class VfxMenu implements InventoryHolder {
                             preview(SlashStyle.values()[i].name());
                             return;
                         }
+                        if (!plugin.effectBooks().owns(player, com.astrax.skillweapon.weapon.EffectBooks.Kind.SLASH,
+                                SlashStyle.values()[i].name())) {
+                            player.sendMessage(Text.color("&b[Astrax] &cChưa mở khóa đường kiếm này. Dùng sách để mở khóa (&b/asw fx&c)."));
+                            return;
+                        }
                         st.style = SlashStyle.values()[i].name();
                         changed = true;
                     }

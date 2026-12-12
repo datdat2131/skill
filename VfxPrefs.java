@@ -23,6 +23,9 @@ public final class VfxPrefs {
         public VfxQuality quality;
         public String style = "AUTO";
         public String element = "AUTO";
+        public final java.util.Set<String> unlocked = new java.util.HashSet<>();
+        public boolean hideBossFx;
+        public boolean hideOthersFx;
         public boolean kill = true;
         public String killStyle = "AUTO";
     }
@@ -56,6 +59,9 @@ public final class VfxPrefs {
                 st.quality = s.contains("quality") ? VfxQuality.parse(s.getString("quality"), null) : null;
                 st.style = s.getString("style", "AUTO");
                 st.element = s.getString("element", "AUTO");
+                st.unlocked.addAll(s.getStringList("unlocked"));
+                st.hideBossFx = s.getBoolean("hide-boss-fx", false);
+                st.hideOthersFx = s.getBoolean("hide-others-fx", false);
                 st.kill = s.getBoolean("kill", true);
                 st.killStyle = s.getString("kill-style", "AUTO");
                 map.put(UUID.fromString(key), st);
@@ -96,6 +102,9 @@ public final class VfxPrefs {
             }
             y.set(k + ".style", st.style);
             y.set(k + ".element", st.element);
+            y.set(k + ".unlocked", new java.util.ArrayList<>(st.unlocked));
+            y.set(k + ".hide-boss-fx", st.hideBossFx);
+            y.set(k + ".hide-others-fx", st.hideOthersFx);
             y.set(k + ".kill", st.kill);
             y.set(k + ".kill-style", st.killStyle);
         }
