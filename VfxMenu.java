@@ -162,9 +162,9 @@ public final class VfxMenu implements InventoryHolder {
         }
         inventory.setItem(47, item(Material.BLAZE_ROD, "&6Xem thử", false, "&7Vung thử kiểu và nguyên tố đang chọn", "&7ngay trước mặt bạn."));
         inventory.setItem(49, item(Material.BARRIER, "&cĐóng", false));
+        inventory.setItem(45, item(Material.OAK_DOOR, "&7« Menu chính", false));
         if (player.hasPermission("asw.admin")) {
             inventory.setItem(51, item(Material.COMMAND_BLOCK, "&dQuản trị máy chủ", false, "&7Bật/tắt từng hệ thống, giới hạn, kiểu chém."));
-            inventory.setItem(45, item(Material.OAK_DOOR, "&7Quay lại", false));
         }
     }
 
@@ -274,8 +274,10 @@ public final class VfxMenu implements InventoryHolder {
                 return;
             }
             case 45 -> {
-                if (player.hasPermission("asw.admin")) {
+                if (admin && player.hasPermission("asw.admin")) {
                     new AdminMenu(plugin, player).open();
+                } else {
+                    new HubMenu(plugin, player).open();
                 }
                 return;
             }

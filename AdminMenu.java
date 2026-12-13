@@ -539,7 +539,7 @@ public final class AdminMenu implements InventoryHolder {
             }
             case 20 -> new VfxMenu(plugin, player).open();
             case 22 -> player.closeInventory();
-            case 24 -> new FinisherMenu(plugin, player).open();
+            case 24 -> new FinisherMenu(plugin, player).openAdmin();
             case 26 -> {
                 int n = plugin.bosses().killAll();
                 player.sendMessage(Text.color("&b[Astrax] &fĐã xóa &e" + n + " &fboss."));

@@ -248,3 +248,24 @@ Mỗi lần vung kiếm / rìu / đinh ba / chùy (hoặc vũ khí đã ép kỹ
 - **`/asw quality`** (hoặc `/asw chatluong`, quyền `asw.vfx` mặc định cho mọi người): chọn chất lượng **Thấp / Trung bình / Cao / Cực cao**. Mức này giới hạn số Display tối đa của **mọi hiệu ứng** (kỹ năng, kết liễu, đường kiếm, va chạm) theo `effect-quality-factors` trong `vfx.yml`, và không vượt trần của máy chủ (`quality`); tự hạ 1 bậc khi TPS thấp.
 - Hiệu ứng do boss tạo ra dùng chất lượng `boss-effect-quality` của máy chủ. Thành viên có thể **tắt hẳn hiệu ứng boss** hoặc **hiệu ứng của người chơi khác** chỉ trên màn hình của mình (không ảnh hưởng người khác).
 - Menu còn bật/tắt đường kiếm, va chạm, chí mạng, chuỗi đòn, kết liễu và nối sang `/asw fx`, `/asw vfx`, `/asw finisher`.
+
+## Lệnh admin / lệnh thành viên & xem thử hiệu ứng
+
+- `/asw help` chỉ hiện **lệnh thành viên**; quản trị viên gõ `/asw help admin` để xem **lệnh quản trị**. Tab-complete cũng ẩn lệnh admin với người không có quyền.
+- **Xem thử hiệu ứng kỹ năng** (mọi thành viên, quyền `asw.preview`): trong `/asw menu` bấm **Shift + chuột phải** vào kỹ năng (đã ép hoặc chưa ép) hoặc gõ `/asw preview <kỹ năng> [cấp]`. Không gây sát thương, không tốn hồi chiêu / thống kê, có thời gian chờ `preview.cooldown-seconds`.
+- `/asw fx` và `/asw finisher`: Shift hoặc chuột phải vào hiệu ứng để xem thử, kể cả kiểu chưa mở khóa.
+
+## 7 đường kiếm + 7 kết liễu cấp cao (anime RPG)
+
+- **Đường kiếm:** `THIEN_KHUNG_NGUYET_TRAM` Thiên Khung Nguyệt Trảm, `PHUONG_HOANG_LIET_TRAM` Phượng Hoàng Liệt Trảm, `HU_KHONG_DOAN_GIOI` Hư Không Đoạn Giới, `LOI_LONG_THIEN_TRAM` Lôi Long Thiên Trảm, `BANG_TINH_PHA_NGUYET` Băng Tinh Phá Nguyệt, `HUYET_NHAT_THIEN_TRAM` Huyết Nhật Thiên Trảm, và **`ASTRA_NGUYEN_SO_TRAM` Astra Nguyên Sơ Trảm (MYTHIC / DIVINE)**. Bảng màu, bộ khối và âm thanh từng kiểu chỉnh trong `vfx.yml` mục `styles.*` (`sound:`).
+- **Kết liễu:** `THAN_PHAN` Thần Phán Giáng Lâm, `VINH_HANG_BANG_TANG` Vĩnh Hằng Băng Táng, `HU_VO_THON_PHE` Hư Vô Thôn Phệ, `PHUONG_HOANG_TAI_SINH` Phượng Hoàng Tái Sinh, `LOI_DE_CHUNG_CUC` Lôi Đế Chung Cực, `NHAT_THUC_HUY_DIET` Nhật Thực Hủy Diệt, và **`ASTRA_PHAN_QUYET` ASTRA – Phán Quyết Khởi Nguyên (MYTHIC / DIVINE)**: nhân vật chính là biểu tượng ASTRA, vòng năng lượng hội tụ thành cột sáng, kích thước ×1.25, thông báo bán kính gấp đôi.
+- Mỗi kết liễu có mở đầu, cao trào, kết thúc và **hai âm thanh riêng** (mở đầu, cao trào), đổi bằng `finisher.sounds.<KIỂU>.open/.climax` trong `config.yml`.
+- Bật/tắt từng kiểu: `finisher.styles-enabled.<KIỂU>` và `styles.<kiểu>.enabled`. Giới hạn lag: `effects.max-displays-per-effect`, chất lượng `/asw quality`. Không dùng particle.
+- Đều xuất hiện trong `/asw fx` (có nhãn MYTHIC), mở khóa bằng `/asw fxbook` / `/asw books`.
+- Lưu ý: menu `/asw vfx` chỉ hiện 12 kiểu đầu; dùng `/asw fx` để chọn đủ.
+
+## Menu gọn hơn
+
+- **`/asw`** mở **Menu chính** (Kỹ năng · Bộ sưu tập hiệu ứng · Cài đặt hiệu ứng · Sổ tay boss · Hướng dẫn · Quản trị). Mọi menu con đều có nút **« Menu chính** để quay lại.
+- Thành viên chỉ cần nhớ: `/asw`, `/asw menu`, `/asw fx`, `/asw quality`, `/asw preview`. `/asw vfx` (nguyên tố & màu chém) nằm trong Cài đặt hiệu ứng; `/asw finisher` mở thẳng tab Kết liễu của bộ sưu tập (admin: mở trang cấu hình kết liễu).
+- `/asw help` nhóm lệnh admin theo mục: Chung · Kỹ năng · Sách & hiệu ứng · Boss.

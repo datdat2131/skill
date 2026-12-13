@@ -110,11 +110,14 @@ public final class BestiaryMenu implements InventoryHolder {
         inventory.setItem(4, simple(Material.WRITTEN_BOOK, plugin.messages().get("bestiary.header", "found", found, "total", total),
                 List.of()));
         inventory.setItem(49, simple(Material.BARRIER, plugin.messages().get("gui.close"), List.of()));
+        inventory.setItem(45, simple(Material.OAK_DOOR, "§7« Menu chính", List.of()));
     }
 
     public void handleClick(int slot) {
         if (slot == 49) {
             player.closeInventory();
+        } else if (slot == 45) {
+            new HubMenu(plugin, player).open();
         }
     }
 

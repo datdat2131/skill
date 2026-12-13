@@ -41,6 +41,11 @@ public final class FxMenu implements InventoryHolder {
         this.player = player;
     }
 
+    public FxMenu(AstraxSkillWeapon plugin, Player player, Kind startTab) {
+        this(plugin, player);
+        this.tab = startTab;
+    }
+
     @Override
     public Inventory getInventory() {
         return inventory;
@@ -118,7 +123,9 @@ public final class FxMenu implements InventoryHolder {
             String id = all.get(idx);
             boolean own = eb.owns(player, tab, id);
             boolean sel = cur.equals(id);
-            String name = eb.styleName(tab, id);
+            boolean mythic = tab == Kind.SLASH ? (SlashStyle.parse(id) != null && !SlashStyle.parse(id).tier().isEmpty())
+                    : com.astrax.skillweapon.effect.FinisherManager.isMythic(id);
+            String name = (mythic ? "&6&l✦ " : "") + eb.styleName(tab, id) + (mythic ? " &6&l[MYTHIC]" : "");
             if (own) {
                 inventory.setItem(SLOTS[k], item(icon(tab, id, idx), "&a" + name, sel,
                         sel ? "&a✔ Đang dùng" : "&eTrái: chọn dùng", "&eShift/Phải: xem thử"));
@@ -134,6 +141,7 @@ public final class FxMenu implements InventoryHolder {
         if (page < pages - 1) {
             inventory.setItem(53, item(Material.ARROW, "&fTrang sau", false));
         }
+        inventory.setItem(47, item(Material.OAK_DOOR, "&7« Menu chính", false));
         inventory.setItem(49, item(Material.BARRIER, "&c&lĐóng", false));
     }
 
@@ -146,6 +154,10 @@ public final class FxMenu implements InventoryHolder {
         VfxPrefs.Settings st = plugin.vfx().prefs().get(player.getUniqueId());
         if (slot == 49) {
             player.closeInventory();
+            return;
+        }
+        if (slot == 47) {
+            new HubMenu(plugin, player).open();
             return;
         }
         if (slot == 2 || slot == 6) {

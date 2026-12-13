@@ -33,6 +33,10 @@ permissions:
       asw.boss.summon: true
       asw.book.use: true
       asw.vfx: true
+      asw.preview: true
+  asw.preview:
+    description: Xem thu hieu ung ky nang (khong sat thuong)
+    default: true
   asw.vfx:
     description: Dung va chinh hieu ung chem (Combat VFX)
     default: true

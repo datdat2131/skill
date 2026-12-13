@@ -50,6 +50,12 @@ public final class FinisherMenu implements InventoryHolder {
         return inventory;
     }
 
+    /** Mo thang che do quan tri (cau hinh may chu). */
+    public void openAdmin() {
+        admin = true;
+        open();
+    }
+
     public void open() {
         inventory = Bukkit.createInventory(this, 54, LEGACY.deserialize(Text.color(admin
                 ? "&4&lKết liễu &f» &7Quản trị máy chủ" : "&4&lAstrax &f» &7Hiệu ứng kết liễu")));
@@ -112,6 +118,8 @@ public final class FinisherMenu implements InventoryHolder {
             renderPlayer();
         }
         inventory.setItem(49, item(Material.BARRIER, "&c&lĐóng", false));
+        inventory.setItem(51, item(Material.ENCHANTED_BOOK, "&b&lBộ sưu tập đầy đủ", false,
+                "&7Xem toàn bộ " + FinisherManager.STYLES.length + " kiểu kết liễu", "&eBấm để mở /asw fx"));
         if (player.hasPermission("asw.admin")) {
             inventory.setItem(53, item(admin ? Material.PLAYER_HEAD : Material.COMMAND_BLOCK,
                     admin ? "&bChế độ người chơi" : "&6Chế độ quản trị", false, "&eBấm để chuyển"));
@@ -143,6 +151,7 @@ public final class FinisherMenu implements InventoryHolder {
 
     private void renderAdmin() {
         inventory.setItem(4, item(Material.COMMAND_BLOCK, "&6&lQuản trị kết liễu", false, "&7Lưu vào gui-overrides.yml."));
+        inventory.setItem(47, item(Material.OAK_DOOR, "&7« Quay lại quản trị", false));
         inventory.setItem(10, item(cfgOn("finisher.enabled") ? Material.LIME_DYE : Material.GRAY_DYE, "&cBật hệ thống", false,
                 "&7Trạng thái: " + onOff(cfgOn("finisher.enabled")), "&eBấm để đổi"));
         inventory.setItem(11, item(plugin.getConfig().getBoolean("finisher.players-only", true) ? Material.LIME_DYE : Material.GRAY_DYE,
@@ -176,10 +185,18 @@ public final class FinisherMenu implements InventoryHolder {
             return;
         }
         int slot = e.getSlot();
+        if (admin && slot == 47) {
+            new AdminMenu(plugin, player).open();
+            return;
+        }
         ClickType ct = e.getClick();
         boolean right = ct.isRightClick() || ct.isShiftClick();
         if (slot == 49) {
             player.closeInventory();
+            return;
+        }
+        if (slot == 51) {
+            new FxMenu(plugin, player).open();
             return;
         }
         if (slot == 53 && player.hasPermission("asw.admin")) {

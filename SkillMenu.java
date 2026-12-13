@@ -135,6 +135,7 @@ public final class SkillMenu implements InventoryHolder {
             lore.add(plugin.messages().get("gui.hint-upgrade", "cost", upgradeCost(def, b.level())));
         }
         lore.add(plugin.messages().get("gui.hint-remove"));
+        lore.add(plugin.messages().get("gui.hint-preview"));
         return icon(def, plugin.messages().get("gui.skill-slot-name", "name", def.displayName()), lore, true);
     }
 
@@ -153,6 +154,7 @@ public final class SkillMenu implements InventoryHolder {
         lore.add(plugin.weapons().statsLine(def, 1));
         lore.add("");
         lore.add(plugin.messages().get("gui.hint-imbue", "cost", imbueCost(def)));
+        lore.add(plugin.messages().get("gui.hint-preview"));
         return icon(def, plugin.messages().get("gui.skill-slot-name", "name", def.displayName()), lore, false);
     }
 
@@ -227,6 +229,15 @@ public final class SkillMenu implements InventoryHolder {
 
     // ------------------------------------------------------------------ xu ly bam
 
+    private void previewSkill(String id, int level) {
+        if (!player.hasPermission("asw.preview") && !player.hasPermission("asw.admin")) {
+            plugin.messages().send(player, "general.no-permission");
+            return;
+        }
+        player.closeInventory();
+        plugin.skills().preview(player, id, level);
+    }
+
     public void handleClick(int slot, ClickType click) {
         ItemStack weapon = player.getInventory().getItemInMainHand();
         if (!plugin.weapons().isWeapon(weapon)) {
@@ -252,6 +263,10 @@ public final class SkillMenu implements InventoryHolder {
         if (ownedId != null) {
             SkillDefinition def = plugin.registry().definition(ownedId);
             if (def == null) {
+                return;
+            }
+            if (click == ClickType.SHIFT_RIGHT) {
+                previewSkill(ownedId, plugin.weapons().find(weapon, ownedId) == null ? 1 : plugin.weapons().find(weapon, ownedId).level());
                 return;
             }
             if (click.isRightClick()) {
@@ -293,6 +308,10 @@ public final class SkillMenu implements InventoryHolder {
         if (freeId != null) {
             SkillDefinition def = plugin.registry().definition(freeId);
             if (def == null) {
+                return;
+            }
+            if (click == ClickType.SHIFT_RIGHT) {
+                previewSkill(freeId, def.maxLevel());
                 return;
             }
             int cost = imbueCost(def);

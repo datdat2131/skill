@@ -156,6 +156,49 @@ styles:
     glow: "#7A1FA2"
     accent: "#FF2D4A"
     blocks: [PURPLE_STAINED_GLASS, BLACK_CONCRETE, RED_STAINED_GLASS, CRYING_OBSIDIAN]
+  thien_khung_nguyet_tram:
+    enabled: true
+    glow: "#7FD6FF"
+    accent: "#FFFFFF"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, CYAN_STAINED_GLASS, BLUE_ICE]
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+  phuong_hoang_liet_tram:
+    enabled: true
+    glow: "#FF5A1F"
+    accent: "#FFD54D"
+    blocks: [ORANGE_STAINED_GLASS, RED_CONCRETE, YELLOW_STAINED_GLASS, MAGMA_BLOCK]
+    sound: ENTITY_BLAZE_SHOOT
+  hu_khong_doan_gioi:
+    enabled: true
+    glow: "#7A1FA2"
+    accent: "#E040FF"
+    blocks: [PURPLE_STAINED_GLASS, BLACK_CONCRETE, MAGENTA_STAINED_GLASS, OBSIDIAN]
+    sound: ENTITY_ENDERMAN_TELEPORT
+  loi_long_thien_tram:
+    enabled: true
+    glow: "#3DB8FF"
+    accent: "#E8FBFF"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, CYAN_STAINED_GLASS, DIAMOND_BLOCK]
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+  bang_tinh_pha_nguyet:
+    enabled: true
+    glow: "#CFEFFF"
+    accent: "#FFFFFF"
+    blocks: [WHITE_STAINED_GLASS, WHITE_CONCRETE, LIGHT_BLUE_STAINED_GLASS, BLUE_ICE]
+    sound: BLOCK_GLASS_BREAK
+  huyet_nhat_thien_tram:
+    enabled: true
+    glow: "#8B0A1E"
+    accent: "#FF4D5E"
+    blocks: [RED_STAINED_GLASS, BLACK_CONCRETE, RED_CONCRETE, NETHER_WART_BLOCK]
+    sound: ENTITY_WITHER_SHOOT
+  # MYTHIC / DIVINE: xanh, trang, vang kim
+  astra_nguyen_so_tram:
+    enabled: true
+    glow: "#6FB7FF"
+    accent: "#FFD54D"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, YELLOW_STAINED_GLASS, GOLD_BLOCK]
+    sound: ENTITY_PLAYER_LEVELUP
 
 # Nguyen to: mau, bo khoi 3D, hoat anh (motif) va am thanh rieng.
 # item-model: khoa item_model cua resource pack (vd astrax:slash/fire) de dung texture / mo hinh tuy chinh; rong = chi dung khoi.

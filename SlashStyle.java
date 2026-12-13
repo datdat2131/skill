@@ -17,7 +17,14 @@ public enum SlashStyle {
     LONG_HON_KIEM_ANH("Long Hồn Kiếm Ảnh", "Rồng vàng bay dọc đường chém, để lại dư ảnh", Material.DRAGON_HEAD, true),
     THIEN_LOI_PHA_KHONG("Thiên Lôi Phá Không", "Đường kiếm uốn như tia sét, nứt ánh sáng dọc quỹ đạo", Material.LIGHTNING_ROD, true),
     BACH_HO_NGUYET_TRAM("Bạch Hổ Nguyệt Trảm", "Trăng khuyết bạc, bóng hổ trắng lao vụt qua", Material.WHITE_WOOL, true),
-    HON_MANG_DIET_TRAM("Hỗn Mang Diệt Trảm", "Không gian xoáy quanh lưỡi kiếm rồi bùng thành vệt chém khổng lồ", Material.CRYING_OBSIDIAN, true);
+    HON_MANG_DIET_TRAM("Hỗn Mang Diệt Trảm", "Không gian xoáy quanh lưỡi kiếm rồi bùng thành vệt chém khổng lồ", Material.CRYING_OBSIDIAN, true),
+    THIEN_KHUNG_NGUYET_TRAM("Thiên Khung Nguyệt Trảm", "Trăng khuyết xanh băng, vòng sáng thiên hà và dư ảnh lấp lánh", Material.PRISMARINE_CRYSTALS, true),
+    PHUONG_HOANG_LIET_TRAM("Phượng Hoàng Liệt Trảm", "Vệt kiếm đỏ vàng như đôi cánh phượng hoàng kéo lửa", Material.BLAZE_ROD, true),
+    HU_KHONG_DOAN_GIOI("Hư Không Đoạn Giới", "Lưỡi kiếm tím đen xé không gian, khe nứt sáng rồi khép lại", Material.END_PORTAL_FRAME, true),
+    LOI_LONG_THIEN_TRAM("Lôi Long Thiên Trảm", "Rồng sét xanh uốn lượn dọc quỹ đạo chém", Material.LIGHTNING_ROD, true),
+    BANG_TINH_PHA_NGUYET("Băng Tinh Phá Nguyệt", "Kiếm trắng bạc, tinh thể băng xoay quanh rồi vỡ thành ánh sáng", Material.BLUE_ICE, true),
+    HUYET_NHAT_THIEN_TRAM("Huyết Nhật Thiên Trảm", "Vệt đỏ thẫm kết hợp vòng nhật thực", Material.NETHER_WART_BLOCK, true),
+    ASTRA_NGUYEN_SO_TRAM("Astra Nguyên Sơ Trảm", "Xanh, trắng, vàng kim; ngân hà chuyển động bên trong như vũ trụ thu nhỏ", Material.NETHER_STAR, true);
 
     private final String title;
     private final String subtitle;
@@ -46,6 +53,11 @@ public enum SlashStyle {
     /** Kieu nay dung bang mau rieng trong vfx.yml (styles.*) thay vi mau nguyen to. */
     public boolean fixedPalette() {
         return fixedPalette;
+    }
+
+    /** Cap do hiem: "MYTHIC" cho hieu ung Divine/Mythic, rong cho cac kieu thuong. */
+    public String tier() {
+        return this == ASTRA_NGUYEN_SO_TRAM ? "MYTHIC" : "";
     }
 
     public String key() {

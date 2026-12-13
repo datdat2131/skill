@@ -44,7 +44,7 @@ public final class QualityMenu implements InventoryHolder {
     }
 
     public void open() {
-        inventory = Bukkit.createInventory(this, 54, LEGACY.deserialize(Text.color("&b&lAstrax &f» &7Chất lượng hiệu ứng")));
+        inventory = Bukkit.createInventory(this, 54, LEGACY.deserialize(Text.color("&b&lAstrax &f» &7Cài đặt hiệu ứng")));
         render();
         player.openInventory(inventory);
     }
@@ -106,9 +106,9 @@ public final class QualityMenu implements InventoryHolder {
         inventory.setItem(22, item(toggle(st.crit), "&6Chí mạng", st.crit, "&7Trạng thái: " + onOff(st.crit), "&eBấm để đổi"));
         inventory.setItem(23, item(toggle(st.combo), "&aChuỗi đòn", st.combo, "&7Trạng thái: " + onOff(st.combo), "&eBấm để đổi"));
         inventory.setItem(24, item(toggle(st.kill), "&4Kết liễu", st.kill, "&7Trạng thái: " + onOff(st.kill), "&eBấm để đổi"));
-        inventory.setItem(38, item(Material.ENCHANTED_BOOK, "&b&lBộ sưu tập", false, "&7Đường kiếm & kết liễu đã mở khóa", "&eBấm để mở /asw fx"));
-        inventory.setItem(40, item(Material.DIAMOND_SWORD, "&dMenu đường kiếm", false, "&7Va chạm, nguyên tố, màu sắc", "&eBấm để mở /asw vfx"));
-        inventory.setItem(42, item(Material.WITHER_ROSE, "&4Menu kết liễu", false, "&7Chọn kiểu, xem thử", "&eBấm để mở /asw finisher"));
+        inventory.setItem(38, item(Material.ENCHANTED_BOOK, "&b&lBộ sưu tập", false, "&7Chọn đường kiếm & kết liễu", "&eBấm để mở"));
+        inventory.setItem(40, item(Material.BLAZE_POWDER, "&6Nguyên tố & màu chém", false, "&7Nguyên tố, màu sắc, xem thử chém", "&eBấm để mở"));
+        inventory.setItem(47, item(Material.OAK_DOOR, "&7« Menu chính", false));
         inventory.setItem(49, item(Material.BARRIER, "&c&lĐóng", false));
     }
 
@@ -142,8 +142,8 @@ public final class QualityMenu implements InventoryHolder {
                 new VfxMenu(plugin, player).open();
                 return;
             }
-            case 42 -> {
-                new FinisherMenu(plugin, player).open();
+            case 47 -> {
+                new HubMenu(plugin, player).open();
                 return;
             }
             case 49 -> {

@@ -89,7 +89,8 @@ public final class SlashEffect extends ActiveEffect {
         this.half = Math.toRadians(switch (spec.style()) {
             case CROSS -> 62;
             case DIVINE_IMPACT -> 66;
-            case HUYET_NGUYET_TRAM, BACH_HO_NGUYET_TRAM -> 88;
+            case HUYET_NGUYET_TRAM, BACH_HO_NGUYET_TRAM, THIEN_KHUNG_NGUYET_TRAM, HUYET_NHAT_THIEN_TRAM, BANG_TINH_PHA_NGUYET -> 88;
+            case ASTRA_NGUYEN_SO_TRAM -> 84;
             case KHONG_GIAN_LIET_TRAM -> 74;
             default -> 78;
         });
@@ -99,13 +100,18 @@ public final class SlashEffect extends ActiveEffect {
             case BACH_HO_NGUYET_TRAM -> 8;
             case HON_MANG_DIET_TRAM -> 7;
             case THIEN_LOI_PHA_KHONG -> 4;
-            case HUYET_NGUYET_TRAM, THIEN_HA_TRAM -> 6;
+            case ASTRA_NGUYEN_SO_TRAM -> 8;
+            case HUYET_NGUYET_TRAM, THIEN_HA_TRAM, THIEN_KHUNG_NGUYET_TRAM, PHUONG_HOANG_LIET_TRAM, HUYET_NHAT_THIEN_TRAM,
+                 BANG_TINH_PHA_NGUYET -> 6;
+            case HU_KHONG_DOAN_GIOI, LOI_LONG_THIEN_TRAM -> 5;
             case KHONG_GIAN_LIET_TRAM -> 5;
             default -> 4;
         };
         this.life = spec.delay() + sweep + 3 + 8 + (spec.style() == SlashStyle.LONG_HON_KIEM_ANH
                 || spec.style() == SlashStyle.HUYET_NGUYET_TRAM || spec.style() == SlashStyle.BACH_HO_NGUYET_TRAM ? 8
-                : spec.style() == SlashStyle.HON_MANG_DIET_TRAM ? 14 : 3);
+                : spec.style() == SlashStyle.HON_MANG_DIET_TRAM || spec.style() == SlashStyle.ASTRA_NGUYEN_SO_TRAM ? 14
+                : spec.style() == SlashStyle.HUYET_NHAT_THIEN_TRAM || spec.style() == SlashStyle.HU_KHONG_DOAN_GIOI
+                || spec.style() == SlashStyle.THIEN_KHUNG_NGUYET_TRAM ? 10 : 3);
 
         Vector f = spec.forward().clone().normalize();
         Vector r = f.clone().crossProduct(new Vector(0, 1, 0));
@@ -367,6 +373,143 @@ public final class SlashEffect extends ActiveEffect {
                 for (int i = 0; i < sw; i++) {
                     Mote mt = mote(Kind.SWIRL, i % 2 == 0 ? edgeMat : mainMat, i % 2 == 0 ? acc : glow, r.nextDouble(0.03, 0.9),
                             -r.nextDouble(0, 0.3), r.nextDouble(0.07, 0.14));
+                    if (mt != null) {
+                        mt.speed = r.nextDouble(0.55, 0.95) * (r.nextBoolean() ? 1 : -1);
+                        mt.len = r.nextDouble(0.35, 0.8);
+                    }
+                }
+                buildBurst(glow, acc, coreMat, edgeMat, spec.delay() + sweep + 3);
+            }
+            case THIEN_KHUNG_NGUYET_TRAM -> {
+                layer(segs(), mainMat, glow, 0, 1.15, 0.06, 0).taper = 0.85;
+                if (q.core()) {
+                    layer(segs(), coreMat, acc, -0.03, 0.15, 0.09, 0.5);
+                    layer(Math.max(5, segs() * 2 / 3), edgeMat, glow, -0.45, 0.4, 0.04, 1.5).fade = 8;
+                }
+                buildMoon(mainMat, edgeMat, glow, true);
+                for (int i = 0; i < extras(); i++) {
+                    Mote mt = mote(Kind.STAR, i % 3 == 0 ? coreMat : dustMat, i % 2 == 0 ? acc : glow, r.nextDouble(0.05, 0.9),
+                            -r.nextDouble(0.02, 0.6), r.nextDouble(0.08, 0.16));
+                    if (mt != null) {
+                        mt.speed = r.nextDouble(0.012, 0.03);
+                    }
+                }
+            }
+            case PHUONG_HOANG_LIET_TRAM -> {
+                layer(segs(), mainMat, glow, 0, 1.0, 0.07, 0).taper = 0.9;
+                if (q.core()) {
+                    layer(segs(), coreMat, acc, -0.03, 0.18, 0.1, 0.5);
+                }
+                if (q.ordinal() >= 1) {
+                    layer(Math.max(5, segs() * 3 / 4), edgeMat, glow, 0.55, 0.7, 0.05, 1.5).fade = 8;
+                    layer(Math.max(5, segs() * 3 / 4), edgeMat, acc, -0.55, 0.7, 0.05, 2.5).fade = 8;
+                }
+                for (int i = 0; i < extras() + 2; i++) {
+                    Mote mt = mote(Kind.EMBER, i % 2 == 0 ? coreMat : dustMat, i % 2 == 0 ? acc : glow, r.nextDouble(0.05, 0.95),
+                            -r.nextDouble(0, 0.8), r.nextDouble(0.06, 0.13));
+                    if (mt != null) {
+                        mt.drift.set(0f, 0.05f, 0f);
+                    }
+                }
+                buildBurst(glow, acc, coreMat, edgeMat, spec.delay() + sweep);
+            }
+            case HU_KHONG_DOAN_GIOI -> {
+                layer(segs(), edgeMat, glow, 0, 0.55, 0.05, 0);
+                layer(segs(), coreMat, acc, -0.02, 0.14, 0.07, 0.3);
+                Layer rift = layer(segs(), mainMat, acc, 0.0, 0.2, 0.05, 1.0);
+                rift.hold = 10;
+                rift.fade = 10;
+                rift.lenMul = 1.5;
+                for (int i = 0; i < Math.max(3, extras() / 2); i++) {
+                    Mote mt = mote(Kind.PANE, i % 3 == 0 ? edgeMat : mainMat, i % 2 == 0 ? glow : acc, r.nextDouble(0.05, 0.95),
+                            r.nextDouble(-0.5, 0.3), r.nextDouble(0.35, 0.8));
+                    if (mt != null) {
+                        mt.sign = r.nextBoolean() ? 1 : -1;
+                        mt.ang = r.nextDouble(Math.PI);
+                        mt.speed = r.nextDouble(0.03, 0.09);
+                    }
+                }
+                for (int i = 0; i < Math.max(3, extras() * 2 / 3); i++) {
+                    Mote mt = mote(Kind.CRACK, coreMat, acc, r.nextDouble(0.08, 0.92), -r.nextDouble(0, 0.2), 0.035);
+                    if (mt != null) {
+                        mt.ang = r.nextDouble(Math.PI * 2);
+                        mt.len = r.nextDouble(1.3, 2.8);
+                    }
+                }
+                buildBurst(glow, acc, coreMat, edgeMat, spec.delay() + sweep + 4);
+            }
+            case LOI_LONG_THIEN_TRAM -> {
+                layer(segs() + 4, mainMat, glow, 0, 0.3, 0.05, 0).jag = 0.25;
+                if (q.core()) {
+                    layer(segs() + 4, coreMat, acc, -0.02, 0.1, 0.07, 0.3).jag = 0.25;
+                }
+                for (int i = 0; i < Math.max(2, extras() / 2); i++) {
+                    Mote mt = mote(Kind.BOLT, coreMat, acc, r.nextDouble(0.05, 0.95), -r.nextDouble(0, 0.4), 0.04);
+                    if (mt != null) {
+                        mt.ang = r.nextDouble(Math.PI * 2);
+                        mt.len = r.nextDouble(0.4, 1.0);
+                    }
+                }
+                buildDragon(coreMat, mainMat, edgeMat, glow, acc);
+            }
+            case BANG_TINH_PHA_NGUYET -> {
+                layer(segs(), mainMat, glow, 0, 0.9, 0.06, 0).taper = 0.85;
+                if (q.core()) {
+                    layer(segs(), coreMat, acc, -0.03, 0.14, 0.08, 0.5);
+                }
+                buildMoon(mainMat, edgeMat, glow, true);
+                for (int i = 0; i < extras() + 2; i++) {
+                    Mote mt = mote(Kind.SHARD, i % 2 == 0 ? edgeMat : coreMat, i % 2 == 0 ? glow : acc, r.nextDouble(0.1, 0.9),
+                            -r.nextDouble(0.0, 0.5), r.nextDouble(0.1, 0.2));
+                    if (mt != null) {
+                        mt.speed = r.nextDouble(0.01, 0.03);
+                    }
+                }
+                buildBurst(glow, acc, coreMat, edgeMat, spec.delay() + sweep + 3);
+            }
+            case HUYET_NHAT_THIEN_TRAM -> {
+                layer(segs(), mainMat, glow, 0, 1.2, 0.07, 0).taper = 0.9;
+                if (q.core()) {
+                    layer(segs(), coreMat, acc, -0.02, 0.17, 0.1, 0.6);
+                }
+                buildMoon(mainMat, edgeMat, glow, true);
+                if (q.ordinal() >= 1) {
+                    Layer big = layer(Math.max(6, segs()), edgeMat, acc, 0.4, 1.9, 0.1, sweep + 2.0);
+                    big.taper = 0.8;
+                    big.hold = 4;
+                    big.fade = 7;
+                    big.lenMul = 1.4;
+                }
+                for (int i = 0; i < extras() / 2 + 1; i++) {
+                    Mote mt = mote(Kind.EMBER, coreMat, acc, r.nextDouble(0.1, 0.9), -r.nextDouble(0, 0.8), r.nextDouble(0.05, 0.1));
+                    if (mt != null) {
+                        mt.drift.set(0f, 0.045f, 0f);
+                    }
+                }
+                buildBurst(glow, acc, coreMat, edgeMat, spec.delay() + sweep + 2);
+            }
+            case ASTRA_NGUYEN_SO_TRAM -> {
+                layer(segs(), edgeMat, glow, 0, 0.8, 0.06, 0).taper = 0.85;
+                layer(segs(), mainMat, acc, -0.03, 0.45, 0.07, 0.3);
+                layer(segs(), coreMat, Color.WHITE, -0.06, 0.14, 0.09, 0.6);
+                buildMoon(mainMat, edgeMat, glow, true);
+                if (q.ordinal() >= 1) {
+                    Layer big = layer(Math.max(6, segs()), dustMat, acc, 0.5, 2.1, 0.12, sweep + 3.0);
+                    big.taper = 0.8;
+                    big.hold = 4;
+                    big.fade = 8;
+                    big.lenMul = 1.45;
+                }
+                for (int i = 0; i < extras() + 3; i++) {
+                    Mote mt = mote(Kind.STAR, i % 3 == 0 ? coreMat : dustMat, i % 2 == 0 ? acc : glow, r.nextDouble(0.04, 0.9),
+                            -r.nextDouble(0.02, 0.6), r.nextDouble(0.08, 0.17));
+                    if (mt != null) {
+                        mt.speed = r.nextDouble(0.012, 0.03);
+                    }
+                }
+                for (int i = 0; i < Math.max(3, extras() / 2); i++) {
+                    Mote mt = mote(Kind.SWIRL, i % 2 == 0 ? edgeMat : mainMat, i % 2 == 0 ? acc : glow, r.nextDouble(0.03, 0.9),
+                            -r.nextDouble(0, 0.3), r.nextDouble(0.07, 0.13));
                     if (mt != null) {
                         mt.speed = r.nextDouble(0.55, 0.95) * (r.nextBoolean() ? 1 : -1);
                         mt.len = r.nextDouble(0.35, 0.8);

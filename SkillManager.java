@@ -1,5 +1,6 @@
 package com.astrax.skillweapon.skill;
 
+import com.astrax.skillweapon.effect.Combat;
 import com.astrax.skillweapon.AstraxSkillWeapon;
 import com.astrax.skillweapon.api.SkillCastEvent;
 import com.astrax.skillweapon.data.PlayerProfile;
@@ -61,6 +62,52 @@ public final class SkillManager {
      *
      * @return true neu da thuc thi thanh cong
      */
+    private final java.util.Map<java.util.UUID, Long> previewAt = new java.util.HashMap<>();
+
+    /** Xem thu hieu ung ky nang: khong sat thuong, khong hoi chieu, khong tinh vao thong ke. */
+    public boolean preview(Player p, String skillId, int level) {
+        SkillDefinition def = plugin.registry().definition(skillId);
+        Skill skill = plugin.registry().skill(skillId);
+        if (def == null || skill == null || !def.enabled() || def.bossOnly() && !p.hasPermission("asw.admin")) {
+            return false;
+        }
+        long now = System.currentTimeMillis();
+        long wait = (long) (plugin.getConfig().getDouble("preview.cooldown-seconds", 3.0) * 1000);
+        Long last = previewAt.get(p.getUniqueId());
+        if (last != null && now - last < wait) {
+            p.sendMessage(com.astrax.skillweapon.util.Text.color("&b[Astrax] &cHãy chờ &f"
+                    + String.format(java.util.Locale.ROOT, "%.1f", (wait - (now - last)) / 1000.0) + "s &cđể xem thử tiếp."));
+            return false;
+        }
+        if (!plugin.effects().canStart(p.getUniqueId())) {
+            plugin.messages().send(p, "cast.effect-limit");
+            return false;
+        }
+        if (plugin.effects().serverBusy()) {
+            plugin.messages().send(p, "cast.server-busy");
+            return false;
+        }
+        previewAt.put(p.getUniqueId(), now);
+        int lvl = Math.max(1, Math.min(level, def.maxLevel()));
+        Combat.markPreview(p.getUniqueId(), (long) (plugin.getConfig().getDouble("preview.safe-seconds", 8.0) * 1000));
+        try {
+            float per = (float) plugin.getConfig().getDouble("effects.level-scale", 0.07);
+            plugin.effects().setBoost((float) plugin.getConfig().getDouble("effects.size-multiplier", 1.0) * (1f + per * (lvl - 1))
+                    * (lvl >= def.maxLevel() ? (float) plugin.getConfig().getDouble("effects.awakened-scale", 1.25) : 1f));
+            skill.cast(new CastContext(plugin, p, def, lvl, def.defaultTrigger()));
+        } catch (Throwable t) {
+            plugin.getLogger().warning("Xem thu ky nang " + def.id() + " gap loi: " + t);
+            return false;
+        } finally {
+            plugin.effects().setBoost(1f);
+        }
+        if (plugin.getConfig().getBoolean("effects.cast-circle", true)) {
+            plugin.effects().run(new com.astrax.skillweapon.effect.CastCircleEffect(plugin, p, def));
+            com.astrax.skillweapon.effect.Flair.castFlair(plugin, p, def);
+        }
+        return true;
+    }
+
     public boolean cast(Player p, String skillId, int level, TriggerType trigger, boolean useCooldown) {
         SkillDefinition def = plugin.registry().definition(skillId);
         Skill skill = plugin.registry().skill(skillId);
