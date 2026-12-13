@@ -75,6 +75,12 @@ effects:
   sounds: true
 
 # Hieu ung cao cap: phai dung sach ep vao vu khi moi duoc su dung
+# Xem thu hieu ung ky nang (Shift + chuot phai trong /asw menu, hoac /asw preview)
+preview:
+  cooldown-seconds: 3.0
+  # Thoi gian (giay) sau khi xem thu ky nang van khong gay sat thuong cho ai (ky nang co tac dung tre)
+  safe-seconds: 8.0
+
 premium:
   # true: duong kiem chi hien khi vu khi da ep Sach Duong Kiem (/asw fxbook <nguoi> SLASH <kieu>)
   slash-requires-book: true
@@ -113,8 +119,17 @@ finisher:
     PHUONG_HOANG: true
     TINH_VAN: true
     AM_DAO: true
+    THAN_PHAN: true
+    VINH_HANG_BANG_TANG: true
+    HU_VO_THON_PHE: true
+    PHUONG_HOANG_TAI_SINH: true
+    LOI_DE_CHUNG_CUC: true
+    NHAT_THUC_HUY_DIET: true
+    ASTRA_PHAN_QUYET: true
   # Màu riêng từng kiểu mới (tùy chọn): colors.<KIỂU>.glow / accent dạng "#RRGGBB"
   colors: {}
+  # Am thanh rieng (tuy chon): sounds.<KIEU>.open / .climax = ten Sound cua Bukkit
+  sounds: {}
   glow-color: "#6FB7FF"
   blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, BLUE_CONCRETE, DIAMOND_BLOCK]
 

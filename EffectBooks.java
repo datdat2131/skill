@@ -93,9 +93,15 @@ public final class EffectBooks implements Listener {
         boolean fin = kind == Kind.FINISHER;
         ItemStack it = new ItemStack(Material.ENCHANTED_BOOK, Math.max(1, Math.min(64, amount)));
         ItemMeta meta = it.getItemMeta();
-        meta.displayName(c((fin ? "&4&l❖ &fSách Kết Liễu &8» &f" : "&b&l❖ &fSách Đường Chém &8» &f") + styleName(kind, style)));
+        boolean mythic = fin ? FinisherManager.isMythic(style)
+                : SlashStyle.parse(style) != null && !SlashStyle.parse(style).tier().isEmpty();
+        meta.displayName(c((fin ? "&4&l❖ &fSách Kết Liễu &8» &f" : "&b&l❖ &fSách Đường Chém &8» &f")
+                + (mythic ? "&6&l" : "") + styleName(kind, style) + (mythic ? " &6&l[MYTHIC]" : "")));
         List<Component> lore = new ArrayList<>();
         lore.add(c("&8&m                              "));
+        if (mythic) {
+            lore.add(c("&6&l✦ MYTHIC / DIVINE &7- hiệu ứng cực hiếm"));
+        }
         lore.add(c(fin ? "&7Hiệu ứng khi hạ gục mục tiêu bằng vũ khí này." : "&7Đường chém 3D mỗi lần vung vũ khí này."));
         lore.add(c(""));
         lore.add(c("&#6FB7FF&l▶ &b&lChuột phải &fđể mở khóa vĩnh viễn"));

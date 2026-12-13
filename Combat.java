@@ -24,11 +24,30 @@ public final class Combat {
     private Combat() {
     }
 
+    /** Nguoi dang xem thu ky nang (UUID -> thoi diem het an toan, ms): khong gay sat thuong cho ai. */
+    private static final java.util.Map<java.util.UUID, Long> PREVIEW = new java.util.concurrent.ConcurrentHashMap<>();
+
+    public static void markPreview(java.util.UUID owner, long millis) {
+        PREVIEW.put(owner, System.currentTimeMillis() + millis);
+    }
+
+    public static boolean previewing(java.util.UUID owner) {
+        Long until = PREVIEW.get(owner);
+        if (until == null) {
+            return false;
+        }
+        if (System.currentTimeMillis() > until) {
+            PREVIEW.remove(owner);
+            return false;
+        }
+        return true;
+    }
+
     public static boolean canHit(AstraxSkillWeapon plugin, LivingEntity owner, Entity e) {
         if (!(e instanceof LivingEntity le) || e instanceof ArmorStand || le.isDead() || !le.isValid()) {
             return false;
         }
-        if (e.getUniqueId().equals(owner.getUniqueId()) || le.isInvulnerable()) {
+        if (e.getUniqueId().equals(owner.getUniqueId()) || le.isInvulnerable() || previewing(owner.getUniqueId())) {
             return false;
         }
         if (!(owner instanceof Player) && !(e instanceof Player)) {

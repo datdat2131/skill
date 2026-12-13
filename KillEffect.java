@@ -29,7 +29,15 @@ public final class KillEffect extends ActiveEffect {
         KIEM_VU(0x6FB7FF, 0xFFFFFF, 44),
         PHUONG_HOANG(0xFF7A1A, 0xFFD36B, 44),
         TINH_VAN(0x8A5CFF, 0xBFE9FF, 48),
-        AM_DAO(0x240A3A, 0xB06CFF, 36);
+        AM_DAO(0x240A3A, 0xB06CFF, 36),
+        THAN_PHAN(0xFFD54D, 0xFFFFFF, 52),
+        VINH_HANG_BANG_TANG(0x9FE8FF, 0xFFFFFF, 52),
+        HU_VO_THON_PHE(0x7A1FA2, 0xE040FF, 50),
+        PHUONG_HOANG_TAI_SINH(0xFF7A1A, 0xFFD36B, 52),
+        LOI_DE_CHUNG_CUC(0x3DB8FF, 0xE8FBFF, 52),
+        NHAT_THUC_HUY_DIET(0x8B0A1E, 0xFF4D5E, 52),
+        /** MYTHIC / DIVINE */
+        ASTRA_PHAN_QUYET(0x6FB7FF, 0xFFD54D, 64);
 
         final int glow;
         final int accent;
@@ -59,11 +67,18 @@ public final class KillEffect extends ActiveEffect {
     private final List<Double> ph = new ArrayList<>();
     private Part flash;
     private Part core;
+    private final Location at;
+    private final LivingEntity victimRef;
+    private boolean climaxDone;
+    private boolean logoDone;
 
     public KillEffect(AstraxSkillWeapon plugin, LivingEntity owner, LivingEntity victim, Location at, Theme theme) {
         super(plugin, owner);
         this.theme = theme;
-        this.scale = Math.max(0.3, plugin.getConfig().getDouble("finisher.scale", 1.0));
+        this.at = at.clone();
+        this.victimRef = victim;
+        this.scale = Math.max(0.3, plugin.getConfig().getDouble("finisher.scale", 1.0))
+                * (theme == Theme.ASTRA_PHAN_QUYET ? 1.25 : 1.0);
         this.life = theme.life;
         this.h = Math.max(1.2, victim.getHeight());
         this.glow = color(plugin, theme, "glow", theme.glow);
@@ -78,6 +93,36 @@ public final class KillEffect extends ActiveEffect {
         build();
         place();
         model.flush(plugin.effects().interval());
+        playSound(0);
+    }
+
+    /** Am thanh rieng tung hieu ung: 0 = mo dau, 1 = cao trao (doi duoc bang finisher.sounds.KIEU.open / .climax). */
+    private void playSound(int phase) {
+        String[] def = switch (theme) {
+            case THIEN_LOI -> new String[]{"ITEM_TRIDENT_THUNDER", "ENTITY_LIGHTNING_BOLT_THUNDER"};
+            case HUYET_NGUYET -> new String[]{"ENTITY_WITHER_AMBIENT", "ENTITY_WITHER_SHOOT"};
+            case BACH_HO -> new String[]{"ENTITY_PLAYER_ATTACK_SWEEP", "ENTITY_RAVAGER_ROAR"};
+            case HU_KHONG -> new String[]{"BLOCK_PORTAL_AMBIENT", "ENTITY_ENDERMAN_DEATH"};
+            case LONG_HON -> new String[]{"ENTITY_ENDER_DRAGON_FLAP", "ENTITY_ENDER_DRAGON_GROWL"};
+            case BANG_PHONG -> new String[]{"BLOCK_GLASS_BREAK", "BLOCK_AMETHYST_CLUSTER_BREAK"};
+            case KIEM_VU -> new String[]{"ITEM_TRIDENT_RIPTIDE_3", "ENTITY_IRON_GOLEM_DAMAGE"};
+            case PHUONG_HOANG -> new String[]{"ENTITY_BLAZE_SHOOT", "ENTITY_GENERIC_EXPLODE"};
+            case TINH_VAN -> new String[]{"BLOCK_BEACON_ACTIVATE", "BLOCK_BEACON_POWER_SELECT"};
+            case AM_DAO -> new String[]{"ENTITY_PHANTOM_BITE", "ENTITY_WITHER_BREAK_BLOCK"};
+            case THAN_PHAN -> new String[]{"BLOCK_BEACON_ACTIVATE", "ENTITY_PLAYER_LEVELUP"};
+            case VINH_HANG_BANG_TANG -> new String[]{"BLOCK_POWDER_SNOW_PLACE", "BLOCK_GLASS_BREAK"};
+            case HU_VO_THON_PHE -> new String[]{"BLOCK_END_PORTAL_SPAWN", "ENTITY_WARDEN_SONIC_BOOM"};
+            case PHUONG_HOANG_TAI_SINH -> new String[]{"ENTITY_BLAZE_AMBIENT", "ENTITY_FIREWORK_ROCKET_LARGE_BLAST"};
+            case LOI_DE_CHUNG_CUC -> new String[]{"ENTITY_ENDER_DRAGON_GROWL", "ENTITY_LIGHTNING_BOLT_THUNDER"};
+            case NHAT_THUC_HUY_DIET -> new String[]{"ENTITY_WITHER_SPAWN", "ENTITY_GENERIC_EXPLODE"};
+            case ASTRA_PHAN_QUYET -> new String[]{"BLOCK_BEACON_ACTIVATE", "UI_TOAST_CHALLENGE_COMPLETE"};
+        };
+        String name = plugin.getConfig().getString("finisher.sounds." + theme.name() + (phase == 0 ? ".open" : ".climax"), def[phase]);
+        org.bukkit.Sound snd = com.astrax.skillweapon.skill.SkillDefinition.parseSound(name);
+        if (snd != null) {
+            boolean mythic = theme == Theme.ASTRA_PHAN_QUYET;
+            Combat.sound(plugin, at, snd, mythic ? 1.6f : 1.1f, phase == 0 ? 1.1f : 0.9f);
+        }
     }
 
     private static Color color(AstraxSkillWeapon plugin, Theme t, String key, int def) {
@@ -294,6 +339,125 @@ public final class KillEffect extends ActiveEffect {
                 }
                 flash = blk(Material.BLACK_CONCRETE, true);
             }
+            case THAN_PHAN -> {
+                a.add(blk(Material.WHITE_CONCRETE, true));
+                a.add(blk(Material.GOLD_BLOCK, true));
+                a.add(blk(Material.GOLD_BLOCK, false));
+                a.add(blk(Material.YELLOW_CONCRETE, true));
+                a.add(blk(Material.YELLOW_STAINED_GLASS, false));
+                a.add(blk(Material.WHITE_STAINED_GLASS, false));
+                for (int i = 0; i < 12; i++) {
+                    b.add(blk(i % 2 == 0 ? Material.YELLOW_STAINED_GLASS : Material.WHITE_STAINED_GLASS, i % 2 == 0));
+                }
+                for (int i = 0; i < 8; i++) {
+                    c.add(blk(Material.YELLOW_CONCRETE, true));
+                }
+                for (int i = 0; i < 10; i++) {
+                    d.add(blk(i % 2 == 0 ? Material.GOLD_BLOCK : Material.WHITE_CONCRETE, true));
+                    v.add(new Vector3f((float) rnd.nextDouble(-1, 1), (float) rnd.nextDouble(0, 1), (float) rnd.nextDouble(-1, 1)).normalize());
+                }
+                flash = blk(Material.YELLOW_CONCRETE, true);
+            }
+            case VINH_HANG_BANG_TANG -> {
+                for (int i = 0; i < 10; i++) {
+                    a.add(blk(i % 2 == 0 ? Material.BLUE_ICE : Material.PACKED_ICE, i % 2 == 0));
+                    ph.add(Math.PI * 2 * i / 10 + rnd.nextDouble(-0.1, 0.1));
+                }
+                for (int i = 0; i < 2; i++) {
+                    b.add(blk(i == 0 ? Material.LIGHT_BLUE_STAINED_GLASS : Material.WHITE_STAINED_GLASS, false));
+                }
+                for (int i = 0; i < 8; i++) {
+                    c.add(blk(Material.LIGHT_BLUE_STAINED_GLASS, false));
+                }
+                for (int i = 0; i < 12; i++) {
+                    d.add(blk(i % 2 == 0 ? Material.WHITE_CONCRETE : Material.ICE, i % 2 == 0));
+                    v.add(new Vector3f((float) rnd.nextDouble(-1, 1), 0f, (float) rnd.nextDouble(-1, 1)));
+                }
+                flash = blk(Material.WHITE_CONCRETE, true);
+            }
+            case HU_VO_THON_PHE -> {
+                core = blk(Material.BLACK_CONCRETE, false);
+                for (int i = 0; i < 14; i++) {
+                    a.add(blk(i % 2 == 0 ? Material.PURPLE_STAINED_GLASS : Material.MAGENTA_STAINED_GLASS, true));
+                }
+                for (int i = 0; i < 10; i++) {
+                    b.add(blk(i % 2 == 0 ? Material.OBSIDIAN : Material.PURPLE_CONCRETE, i % 2 == 1));
+                    ph.add(Math.PI * 2 * i / 10);
+                }
+                for (int i = 0; i < 6; i++) {
+                    c.add(blk(Material.PURPLE_STAINED_GLASS, false));
+                }
+                for (int i = 0; i < 4; i++) {
+                    d.add(blk(Material.WHITE_CONCRETE, true));
+                    v.add(new Vector3f((float) rnd.nextDouble(-1, 1), (float) rnd.nextDouble(-0.4, 1), (float) rnd.nextDouble(-1, 1)).normalize());
+                }
+                flash = blk(Material.WHITE_CONCRETE, true);
+            }
+            case PHUONG_HOANG_TAI_SINH -> {
+                for (int i = 0; i < 10; i++) {
+                    c.add(blk(i % 2 == 0 ? Material.ORANGE_CONCRETE : Material.YELLOW_STAINED_GLASS, true));
+                }
+                for (int i = 0; i < 7; i++) {
+                    a.add(blk(i == 0 ? Material.MAGMA_BLOCK : i < 3 ? Material.ORANGE_CONCRETE : Material.YELLOW_STAINED_GLASS, true));
+                }
+                for (int i = 0; i < 12; i++) {
+                    b.add(blk(i % 3 == 0 ? Material.YELLOW_CONCRETE : i % 3 == 1 ? Material.ORANGE_STAINED_GLASS : Material.RED_STAINED_GLASS, true));
+                }
+                for (int i = 0; i < 8; i++) {
+                    d.add(blk(i % 2 == 0 ? Material.GLOWSTONE : Material.WHITE_CONCRETE, true));
+                    v.add(new Vector3f((float) rnd.nextDouble(-1, 1), (float) rnd.nextDouble(0.2, 1), (float) rnd.nextDouble(-1, 1)).normalize());
+                }
+                flash = blk(Material.YELLOW_CONCRETE, true);
+            }
+            case LOI_DE_CHUNG_CUC -> {
+                for (int i = 0; i < 18; i++) {
+                    a.add(blk(i < 2 ? Material.WHITE_CONCRETE : i % 2 == 0 ? Material.LIGHT_BLUE_CONCRETE : Material.LIGHT_BLUE_STAINED_GLASS, true));
+                }
+                for (int i = 0; i < 3; i++) {
+                    b.add(blk(i == 0 ? Material.WHITE_CONCRETE : Material.LIGHT_BLUE_STAINED_GLASS, i == 0));
+                }
+                for (int i = 0; i < 8; i++) {
+                    c.add(blk(Material.WHITE_CONCRETE, true));
+                    v.add(new Vector3f((float) rnd.nextDouble(-1, 1), 0f, (float) rnd.nextDouble(-1, 1)).normalize());
+                }
+                for (int i = 0; i < 8; i++) {
+                    d.add(blk(i % 2 == 0 ? Material.LIGHT_BLUE_CONCRETE : Material.WHITE_CONCRETE, true));
+                }
+                flash = blk(Material.WHITE_CONCRETE, true);
+            }
+            case NHAT_THUC_HUY_DIET -> {
+                core = blk(Material.BLACK_CONCRETE, false);
+                for (int i = 0; i < 16; i++) {
+                    a.add(blk(i % 2 == 0 ? Material.RED_STAINED_GLASS : Material.ORANGE_STAINED_GLASS, true));
+                }
+                for (int i = 0; i < 6; i++) {
+                    b.add(blk(Material.RED_CONCRETE, true));
+                }
+                for (int i = 0; i < 6; i++) {
+                    c.add(blk(Material.RED_STAINED_GLASS, false));
+                }
+                for (int i = 0; i < 8; i++) {
+                    d.add(blk(i % 2 == 0 ? Material.REDSTONE_BLOCK : Material.BLACK_CONCRETE, i % 2 == 0));
+                    v.add(new Vector3f((float) rnd.nextDouble(-1, 1), (float) rnd.nextDouble(0, 1), (float) rnd.nextDouble(-1, 1)).normalize());
+                }
+                flash = blk(Material.RED_CONCRETE, true);
+            }
+            case ASTRA_PHAN_QUYET -> {
+                for (int i = 0; i < 21; i++) {
+                    a.add(blk(i % 3 == 0 ? Material.WHITE_CONCRETE : i % 3 == 1 ? Material.LIGHT_BLUE_STAINED_GLASS : Material.YELLOW_STAINED_GLASS, true));
+                }
+                for (int i = 0; i < 3; i++) {
+                    b.add(blk(i == 0 ? Material.WHITE_CONCRETE : i == 1 ? Material.YELLOW_STAINED_GLASS : Material.LIGHT_BLUE_STAINED_GLASS, i < 2));
+                }
+                for (int i = 0; i < 6; i++) {
+                    c.add(blk(i % 2 == 0 ? Material.GOLD_BLOCK : Material.LIGHT_BLUE_CONCRETE, true));
+                }
+                for (int i = 0; i < 8; i++) {
+                    d.add(blk(i % 2 == 0 ? Material.GOLD_BLOCK : Material.WHITE_CONCRETE, true));
+                    v.add(new Vector3f((float) rnd.nextDouble(-1, 1), (float) rnd.nextDouble(-0.3, 1), (float) rnd.nextDouble(-1, 1)).normalize());
+                }
+                flash = blk(Material.WHITE_CONCRETE, true);
+            }
         }
     }
 
@@ -312,6 +476,17 @@ public final class KillEffect extends ActiveEffect {
             case PHUONG_HOANG -> placePhoenix(p);
             case TINH_VAN -> placeGalaxy(p);
             case AM_DAO -> placeShadow(p);
+            case THAN_PHAN -> placeJudgement(p);
+            case VINH_HANG_BANG_TANG -> placeFrost(p);
+            case HU_VO_THON_PHE -> placePortal(p);
+            case PHUONG_HOANG_TAI_SINH -> placeRebirth(p);
+            case LOI_DE_CHUNG_CUC -> placeThunderEmperor(p);
+            case NHAT_THUC_HUY_DIET -> placeEclipse(p);
+            case ASTRA_PHAN_QUYET -> placeAstra(p);
+        }
+        if (!climaxDone && p >= 0.5) {
+            climaxDone = true;
+            playSound(1);
         }
     }
 
@@ -666,6 +841,252 @@ public final class KillEffect extends ActiveEffect {
         groundRing(c, clamp01((p - 0.5) / 0.5), 4.5 * scale, 0.4f, false);
         burstShards(p, 0.55, 3.4 * scale, 1.0, 0.22);
         flashAt(p, 0.5, 0.2, 2.0);
+    }
+
+    private void placeJudgement(double p) {
+        double fall = ease(p / 0.45);
+        double out = clamp01(1 - (p - 0.7) / 0.3);
+        float sc = (float) (1.7 * scale);
+        float y = (float) (h + 14 * (1 - fall) + 0.2 + 5.2 * sc / 1.7);
+        Vector3f c0 = new Vector3f(0f, y, 0f);
+        float vis = (float) (p < 0.5 ? 1 : out);
+        a.get(0).at(c0).size(0.34f * sc * vis + 0.001f, 5.2f * sc * vis + 0.001f, 0.1f * sc * vis + 0.001f);
+        a.get(4).at(c0).size(0.55f * sc * vis + 0.001f, 5.4f * sc * vis + 0.001f, 0.2f * sc * vis + 0.001f);
+        a.get(1).at(new Vector3f(c0).add(0f, -2.5f * sc, 0f).add(0f, 5.0f * sc * 0.0f, 0f)).at(c0.x, c0.y - 2.45f * sc, c0.z)
+                .size(1.8f * sc * vis + 0.001f, 0.22f * sc * vis + 0.001f, 0.26f * sc * vis + 0.001f);
+        a.get(2).at(c0.x, c0.y - 3.0f * sc, c0.z).size(0.14f * sc * vis + 0.001f, 1.2f * sc * vis + 0.001f, 0.14f * sc * vis + 0.001f);
+        a.get(3).at(c0.x, c0.y - 3.7f * sc, c0.z).size(0.4f * sc * vis + 0.001f);
+        float halo = (float) (3.2 * scale * ease(p / 0.3) * out);
+        a.get(5).at(c0.x, c0.y - 2.45f * sc, c0.z).size(halo + 0.001f, halo + 0.001f, 0.03f)
+                .rot(new Quaternionf().rotationZ((float) (age * 0.15)));
+        double q = clamp01((p - 0.45) / 0.45);
+        for (int i = 0; i < b.size(); i++) {
+            double ang = Math.PI * 2 * i / b.size();
+            float len = (float) ((9 + 3 * (i % 2)) * ease(q) * out * scale);
+            Vector3f from = new Vector3f((float) (Math.cos(ang) * 1.2 * scale), 0.1f, (float) (Math.sin(ang) * 1.2 * scale));
+            Vector3f to = new Vector3f((float) (Math.cos(ang) * 3.4 * scale), len, (float) (Math.sin(ang) * 3.4 * scale));
+            if (q <= 0 || len < 0.05f) {
+                b.get(i).size(0.001f);
+            } else {
+                line(b.get(i), from, to, (float) (0.22 * out * scale) + 0.001f);
+            }
+        }
+        groundRing(c, clamp01((p - 0.1) / 0.8), 5.5 * scale, 0.5f, false);
+        burstShards(p, 0.45, 4.2 * scale, 0.5, 0.24);
+        flashAt(p, 0.45, 0.22, 3.0);
+    }
+
+    private void placeFrost(double p) {
+        double grow = ease(p / 0.35);
+        double rise = clamp01((p - 0.5) / 0.4);
+        for (int i = 0; i < a.size(); i++) {
+            double ang = ph.get(i) + p * 3.0;
+            double rad = (1.8 + 0.3 * (i % 2)) * scale * (1 - rise * 0.6);
+            float hh = (float) ((1.4 + 0.5 * (i % 3)) * grow * (1 - rise)) * (float) scale;
+            Vector3f pos = new Vector3f((float) (Math.cos(ang) * rad), (float) (0.5 * grow + rise * (3 + i * 0.4) + hh * 0.5), (float) (Math.sin(ang) * rad));
+            if (hh < 0.02f) {
+                a.get(i).size(0.001f);
+            } else {
+                a.get(i).at(pos).size(0.3f * (float) scale, hh, 0.3f * (float) scale)
+                        .rot(new Quaternionf().rotationY((float) -ang).rotateZ(0.25f));
+            }
+        }
+        float disc = (float) (4.2 * scale * ease(p / 0.2) * (1 - clamp01((p - 0.8) / 0.2))) + 0.001f;
+        for (int i = 0; i < b.size(); i++) {
+            b.get(i).at(0f, 0.04f + 0.02f * i, 0f).size(disc, 0.04f, disc).rot(new Quaternionf().rotationY((float) (i * 0.7 + p)));
+        }
+        groundRing(c, clamp01((p - 0.1) / 0.6), 4.0 * scale, 0.35f, false);
+        for (int i = 0; i < d.size(); i++) {
+            double q = clamp01((p - 0.5) / 0.5);
+            if (q <= 0) {
+                d.get(i).size(0.001f);
+                continue;
+            }
+            double ang = ph.size() > 0 ? ph.get(i % ph.size()) + p * 3.0 : 0;
+            Vector3f sp = v.get(i);
+            Vector3f pos = new Vector3f((float) (Math.cos(ang) * 1.6 * scale + sp.x * q * 1.2), (float) (0.8 + q * (3 + 6 * ((i % 3) / 2.0))), (float) (Math.sin(ang) * 1.6 * scale + sp.z * q * 1.2));
+            float s = (float) (0.22 * (1 - q * 0.7) * scale) + 0.001f;
+            d.get(i).at(pos).size(s).rot(new Quaternionf().rotationXYZ(i + (float) (q * 6), i * 1.3f, 0f));
+        }
+        flashAt(p, 0.5, 0.2, 2.2);
+    }
+
+    private void placePortal(double p) {
+        double open = ease(p / 0.3);
+        double collapse = clamp01((p - 0.68) / 0.14);
+        double R = 2.2 * scale * open * (1 - collapse);
+        Vector3f cen = new Vector3f(0f, (float) (h * 0.6), 0f).add(new Vector3f(n).mul(0.3f));
+        Vector3f up = new Vector3f(0, 1, 0);
+        int na = a.size();
+        for (int i = 0; i < na; i++) {
+            double ang = Math.PI * 2 * i / na + p * 4;
+            Vector3f pos = new Vector3f(cen).add(new Vector3f(r).mul((float) (Math.cos(ang) * R))).add(new Vector3f(up).mul((float) (Math.sin(ang) * R)));
+            Vector3f tang = new Vector3f(r).mul((float) -Math.sin(ang)).add(new Vector3f(up).mul((float) Math.cos(ang)));
+            float len = (float) (R * 2 * Math.PI / na * 1.25) + 0.001f;
+            a.get(i).at(pos).size(len, 0.2f * (float) scale * (float) (1 - collapse) + 0.001f, 0.12f)
+                    .rot(Rot.basis(tang, new Vector3f(n), new Vector3f(tang).cross(n)));
+        }
+        double pull = clamp01((p - 0.2) / 0.5);
+        for (int i = 0; i < b.size(); i++) {
+            double rad = R * (1 - ease(pull)) * (0.2 + 0.8 * (i + 1) / b.size());
+            double ang = ph.get(i) + p * 18 + rad * 1.6;
+            Vector3f pos = new Vector3f(cen).add(new Vector3f(r).mul((float) (Math.cos(ang) * rad))).add(new Vector3f(up).mul((float) (Math.sin(ang) * rad)));
+            float sz = (float) (0.22 * scale * (1 - collapse)) + 0.001f;
+            b.get(i).at(pos).size(sz).rot(new Quaternionf().rotationXYZ((float) ang, (float) (ang * 0.5), 0f));
+        }
+        float cs = (float) (R * 1.5) + 0.001f;
+        core.at(cen).size(cs, cs, 0.12f).rot(Rot.basis(new Vector3f(r), new Vector3f(up), new Vector3f(n)));
+        for (int i = 0; i < d.size(); i++) {
+            double q = clamp01((p - 0.25) / 0.45);
+            Vector3f dir = v.get(i);
+            Vector3f pos = new Vector3f(cen).add(new Vector3f(dir).mul((float) ((1 - ease(q)) * 5 * scale)));
+            float sz = q <= 0 || p > 0.7 ? 0.001f : (float) (0.25 * scale) + 0.001f;
+            d.get(i).at(pos).size(sz).rot(new Quaternionf().rotationXYZ(i, (float) (age * 0.4), 0f));
+        }
+        groundRing(c, clamp01((p - 0.7) / 0.3), 6.0 * scale, 0.45f, false);
+        flashAt(p, 0.68, 0.2, 3.0);
+    }
+
+    private void placeRebirth(double p) {
+        groundRing(c, clamp01(p / 0.25) * 0.999, 3.2 * scale, 0.4f * (1 - (float) clamp01((p - 0.6) / 0.4)), false);
+        double rise = clamp01((p - 0.1) / 0.5);
+        double fade = clamp01(1 - (p - 0.75) / 0.25);
+        double ang = rise * Math.PI * 3;
+        Vector3f cen = new Vector3f((float) (Math.cos(ang) * 1.3 * scale * (1 - rise * 0.8)), (float) (ease(rise) * (h + 3.5)),
+                (float) (Math.sin(ang) * 1.3 * scale * (1 - rise * 0.8)));
+        Vector3f dir = new Vector3f((float) -Math.sin(ang), 0.8f, (float) Math.cos(ang)).normalize();
+        for (int i = 0; i < a.size(); i++) {
+            Vector3f pos = new Vector3f(cen).sub(new Vector3f(dir).mul(0.45f * i * (float) scale)).add(0f, -0.1f * i, 0f);
+            float s2 = (float) ((i == 0 ? 0.65 : i < 3 ? 0.5 : 0.3) * fade * scale * (rise > 0 ? 1 : 0)) + 0.001f;
+            a.get(i).at(pos).size(s2).rot(new Quaternionf().rotationXYZ((float) (age * 0.4 + i), (float) i, 0f));
+        }
+        double span = 0.4 + 1.6 * clamp01((p - 0.55) / 0.2);
+        double flap = Math.sin(p * Math.PI * 7) * 0.3;
+        Vector3f side = new Vector3f(dir).cross(new Vector3f(0, 1, 0)).normalize();
+        for (int i = 0; i < b.size(); i++) {
+            int wing = i < 6 ? 1 : -1;
+            int k = i % 6;
+            double a2 = 0.3 + k * 0.25 + flap * wing;
+            float len = (float) ((0.9 + k * 0.5) * span * scale * fade * (rise > 0 ? 1 : 0));
+            Vector3f d2 = new Vector3f(side).mul(wing * (float) Math.cos(a2)).add(0f, (float) Math.sin(a2) + 0.15f, 0f).add(new Vector3f(dir).mul(-0.3f));
+            Vector3f tip = new Vector3f(cen).add(new Vector3f(d2).mul(len));
+            if (len < 0.05f) {
+                b.get(i).size(0.001f);
+            } else {
+                line(b.get(i), cen, tip, (float) (0.17 * scale) + 0.001f);
+            }
+        }
+        burstShards(p, 0.72, 4.5 * scale, -0.8, 0.22);
+        flashAt(p, 0.7, 0.2, 2.4);
+    }
+
+    private void placeThunderEmperor(double p) {
+        double head = ease(p / 0.5) * 1.15;
+        double out = clamp01(1 - (p - 0.7) / 0.3);
+        int n1 = a.size();
+        Vector3f up = new Vector3f(0, 1, 0);
+        Vector3f back = new Vector3f(n).negate();
+        Vector3f prev = null;
+        for (int i = 0; i < n1; i++) {
+            double t = head - i * 0.055;
+            if (t < 0 || p > 0.55) {
+                a.get(i).size(0.001f);
+                prev = null;
+                continue;
+            }
+            t = Math.min(t, 1.0);
+            Vector3f pos = new Vector3f(back).mul((float) (6 * (1 - t) * scale))
+                    .add(new Vector3f(r).mul((float) (Math.sin(t * 9) * 1.6 * scale * (1 - t * 0.7))))
+                    .add(0f, (float) (h * 0.6 + Math.sin(t * Math.PI) * 5 * scale), 0f);
+            float sz = (float) ((i < 2 ? 0.8 : 0.55 - 0.18 * i / n1) * scale) + 0.001f;
+            a.get(i).at(pos).size(sz, sz, sz * 1.5f).rot(new Quaternionf().rotationXYZ((float) (t * 6), (float) (age * 0.3), 0f));
+            prev = pos;
+        }
+        double beam = clamp01((p - 0.52) / 0.08) * out;
+        for (int i = 0; i < b.size(); i++) {
+            float w = (float) ((i == 0 ? 0.5 : 1.0 + 0.5 * i) * beam * scale) + 0.001f;
+            b.get(i).at(0f, 11f, 0f).size(w, 24f, w).rot(new Quaternionf().rotationY((float) (age * (0.4 + i * 0.1))));
+        }
+        boolean flick = ((age / Math.max(1, fx().interval())) % 2) == 0;
+        for (int i = 0; i < c.size(); i++) {
+            Part bolt = c.get(i);
+            if (beam <= 0 || !flick) {
+                bolt.size(0.001f);
+                continue;
+            }
+            Vector3f dir = v.get(i);
+            Vector3f from = new Vector3f(0f, 10f, 0f);
+            Vector3f to = new Vector3f(dir).mul((float) (4.5 * scale)).add(0f, 0.1f, 0f);
+            line(bolt, from, to, 0.12f);
+        }
+        burstShards(p, 0.55, 4.0 * scale, 0.6, 0.22);
+        flashAt(p, 0.52, 0.2, 3.0);
+    }
+
+    private void placeEclipse(double p) {
+        double open = ease(p / 0.3);
+        double flare = clamp01((p - 0.55) / 0.15);
+        double out = clamp01(1 - (p - 0.75) / 0.25);
+        double R = 3.4 * scale * open * out;
+        Vector3f up = new Vector3f(0, 1, 0);
+        Vector3f cen = new Vector3f(n).negate().mul((float) (2.5 * scale)).add(0f, (float) (h + 3.5), 0f);
+        float ds = (float) (2 * R) + 0.001f;
+        core.at(cen).size(ds, ds, 0.12f).rot(Rot.basis(new Vector3f(r), new Vector3f(up), new Vector3f(n)));
+        int na = a.size();
+        double ringR = R * (1.0 + 0.5 * flare);
+        for (int i = 0; i < na; i++) {
+            double ang = Math.PI * 2 * i / na + p * 0.8;
+            Vector3f pos = new Vector3f(cen).add(new Vector3f(r).mul((float) (Math.cos(ang) * ringR))).add(new Vector3f(up).mul((float) (Math.sin(ang) * ringR)));
+            Vector3f tang = new Vector3f(r).mul((float) -Math.sin(ang)).add(new Vector3f(up).mul((float) Math.cos(ang)));
+            float len = (float) (ringR * 2 * Math.PI / na * 1.25) + 0.001f;
+            float th = (float) ((0.3 + 0.35 * flare + 0.08 * Math.sin(age * 0.6 + i)) * scale);
+            a.get(i).at(pos).size(len, th, 0.18f).rot(Rot.basis(tang, new Vector3f(n), new Vector3f(tang).cross(n)));
+        }
+        for (int i = 0; i < b.size(); i++) {
+            double ang = Math.PI * 2 * i / b.size() + 0.3;
+            float len = (float) ((2 + 4 * flare) * scale * out);
+            Vector3f from = new Vector3f(cen).add(new Vector3f(r).mul((float) (Math.cos(ang) * ringR))).add(new Vector3f(up).mul((float) (Math.sin(ang) * ringR)));
+            Vector3f to = new Vector3f(from).add(new Vector3f(r).mul((float) Math.cos(ang) * len)).add(new Vector3f(up).mul((float) Math.sin(ang) * len));
+            if (flare <= 0) {
+                b.get(i).size(0.001f);
+            } else {
+                line(b.get(i), from, to, (float) (0.2 * out * scale) + 0.001f);
+            }
+        }
+        groundRing(c, clamp01((p - 0.55) / 0.4), 5.5 * scale, 0.45f, false);
+        burstShards(p, 0.58, 4.0 * scale, 0.9, 0.22);
+        flashAt(p, 0.56, 0.2, 3.2);
+    }
+
+    private void placeAstra(double p) {
+        double conv = ease(p / 0.55);
+        double out = clamp01(1 - (p - 0.78) / 0.22);
+        Vector3f cen = new Vector3f(0f, (float) (h * 0.55), 0f);
+        for (int ring = 0; ring < 3; ring++) {
+            for (int i = 0; i < 7; i++) {
+                int idx = ring * 7 + i;
+                double ang = Math.PI * 2 * i / 7 + p * (6 + ring * 3) * (ring % 2 == 0 ? 1 : -1);
+                double rad = ((5.0 - ring * 0.6) * (1 - conv) + 0.25) * scale;
+                double tilt = ring * 1.0472 + p * 1.5;
+                float x0 = (float) (Math.cos(ang) * rad);
+                float z0 = (float) (Math.sin(ang) * rad);
+                Vector3f pos = new Vector3f(x0, (float) (z0 * Math.sin(tilt) * 0.7), (float) (z0 * Math.cos(tilt))).add(cen);
+                float sz = (float) ((0.32 - 0.04 * ring) * scale * (p < 0.56 ? 1 : clamp01(1 - (p - 0.56) / 0.06))) + 0.001f;
+                a.get(idx).at(pos).size(sz).rot(new Quaternionf().rotationXYZ((float) ang, (float) (ang * 0.7), (float) (ring)));
+            }
+        }
+        double beam = clamp01((p - 0.56) / 0.06) * out;
+        for (int i = 0; i < b.size(); i++) {
+            float w = (float) ((i == 0 ? 0.6 : 1.3 + 0.5 * i) * beam * scale) + 0.001f;
+            b.get(i).at(0f, 14f, 0f).size(w, 30f, w).rot(new Quaternionf().rotationY((float) (age * (0.3 + i * 0.15))));
+        }
+        groundRing(c, clamp01((p - 0.5) / 0.5), 8.0 * scale, 0.55f, false);
+        burstShards(p, 0.56, 6.0 * scale, 0.3, 0.26);
+        flashAt(p, 0.55, 0.25, 4.5);
+        if (!logoDone && p >= 0.4) {
+            logoDone = true;
+            plugin.effects().run(new LogoEffect(plugin, owner, at.clone().add(0, h + 4.5, 0), "AST", "RA", 2.6f, 40));
+        }
     }
 
     @Override

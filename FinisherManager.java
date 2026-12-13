@@ -26,7 +26,14 @@ public final class FinisherManager implements Listener {
 
     public static final String[] STYLES = {"BLADE_RING", "DRAGON", "ASCENSION", "SPIRES", "METEOR", "VORTEX",
             "THIEN_LOI", "HUYET_NGUYET", "BACH_HO", "HU_KHONG", "LONG_HON", "BANG_PHONG",
-            "KIEM_VU", "PHUONG_HOANG", "TINH_VAN", "AM_DAO"};
+            "KIEM_VU", "PHUONG_HOANG", "TINH_VAN", "AM_DAO",
+            "THAN_PHAN", "VINH_HANG_BANG_TANG", "HU_VO_THON_PHE", "PHUONG_HOANG_TAI_SINH", "LOI_DE_CHUNG_CUC",
+            "NHAT_THUC_HUY_DIET", "ASTRA_PHAN_QUYET"};
+
+    /** Hieu ung cap Mythic / Divine. */
+    public static boolean isMythic(String style) {
+        return "ASTRA_PHAN_QUYET".equals(style);
+    }
 
     /** Kieu dang duoc bat trong cau hinh (finisher.styles-enabled.KIEU, mac dinh bat). */
     public java.util.List<String> enabledStyles() {
@@ -158,6 +165,13 @@ public final class FinisherManager implements Listener {
             case "PHUONG_HOANG" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.PHUONG_HOANG));
             case "TINH_VAN" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.TINH_VAN));
             case "AM_DAO" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.AM_DAO));
+            case "THAN_PHAN" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.THAN_PHAN));
+            case "VINH_HANG_BANG_TANG" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.VINH_HANG_BANG_TANG));
+            case "HU_VO_THON_PHE" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.HU_VO_THON_PHE));
+            case "PHUONG_HOANG_TAI_SINH" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.PHUONG_HOANG_TAI_SINH));
+            case "LOI_DE_CHUNG_CUC" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.LOI_DE_CHUNG_CUC));
+            case "NHAT_THUC_HUY_DIET" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.NHAT_THUC_HUY_DIET));
+            case "ASTRA_PHAN_QUYET" -> plugin.effects().run(new KillEffect(plugin, killer, victim, at, KillEffect.Theme.ASTRA_PHAN_QUYET));
             default -> plugin.effects().run(new FinisherEffect(plugin, killer, victim, at));
         }
     }
@@ -170,7 +184,7 @@ public final class FinisherManager implements Listener {
                 legacy.deserialize(plugin.messages().get("finisher.subtitle", "victim", victim.getName())),
                 net.kyori.adventure.title.Title.Times.times(java.time.Duration.ofMillis(100),
                         java.time.Duration.ofMillis(1200), java.time.Duration.ofMillis(400))));
-        double radius = plugin.getConfig().getDouble("finisher.announce-radius", 48);
+        double radius = plugin.getConfig().getDouble("finisher.announce-radius", 48) * (isMythic(style) ? 2 : 1);
         if (radius <= 0) {
             return;
         }

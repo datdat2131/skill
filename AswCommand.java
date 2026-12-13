@@ -24,7 +24,10 @@ import java.util.Locale;
 public final class AswCommand implements CommandExecutor, TabCompleter {
 
     private static final List<String> SUBS = List.of("help", "list", "info", "menu", "give", "remove", "upgrade",
-            "replace", "reload", "givebook", "quality", "fx", "fxunlock", "fxbook", "unbindbook", "books", "finisher", "boss", "bestiary", "admin", "vfx");
+            "replace", "reload", "givebook", "quality", "fx", "fxunlock", "fxbook", "unbindbook", "books", "finisher", "boss", "bestiary", "admin", "vfx", "preview", "hub");
+
+    private static final List<String> ADMIN_SUBS = List.of("give", "remove", "upgrade", "replace", "reload", "givebook",
+            "fxunlock", "fxbook", "unbindbook", "books", "boss", "admin");
 
     private final AstraxSkillWeapon plugin;
 
@@ -38,9 +41,17 @@ public final class AswCommand implements CommandExecutor, TabCompleter {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        String sub = args.length == 0 ? "help" : args[0].toLowerCase(Locale.ROOT);
+        String sub = args.length == 0 ? (sender instanceof Player ? "hub" : "help") : args[0].toLowerCase(Locale.ROOT);
         switch (sub) {
-            case "help" -> help(sender);
+            case "hub", "main" -> {
+                if (sender instanceof Player hp) {
+                    new com.astrax.skillweapon.gui.HubMenu(plugin, hp).open();
+                } else {
+                    help(sender, args);
+                }
+            }
+            case "help" -> help(sender, args);
+            case "preview", "thu" -> preview(sender, args);
             case "list" -> list(sender);
             case "info" -> info(sender, args);
             case "menu" -> menu(sender);
@@ -106,15 +117,50 @@ public final class AswCommand implements CommandExecutor, TabCompleter {
 
     // ------------------------------------------------------------------ thong tin
 
-    private void help(CommandSender s) {
+    private void help(CommandSender s, String[] args) {
         if (!perm(s, "asw.help")) {
             return;
         }
+        boolean admin = args.length >= 2 && args[1].equalsIgnoreCase("admin");
+        if (admin && !perm(s, "asw.admin")) {
+            return;
+        }
         s.sendMessage(msg().get("help.header"));
-        for (String line : msg().list("help.lines")) {
+        for (String line : msg().list(admin ? "help.admin" : "help.member")) {
             s.sendMessage(line);
         }
+        if (!admin && s.hasPermission("asw.admin")) {
+            s.sendMessage(msg().get("help.admin-hint"));
+        }
         s.sendMessage(msg().get("help.footer"));
+    }
+
+    /** /asw preview <ky nang> [cap]: xem thu hieu ung ky nang, khong gay sat thuong, khong ton hoi chieu. */
+    private void preview(CommandSender s, String[] args) {
+        if (!(s instanceof Player p)) {
+            msg().send(s, "general.player-only");
+            return;
+        }
+        if (!perm(s, "asw.preview")) {
+            return;
+        }
+        if (args.length < 2) {
+            s.sendMessage(Text.color("&b[Astrax] &fDùng: &b/asw preview <kỹ năng> [cấp]"));
+            return;
+        }
+        SkillDefinition d = skill(s, args[1]);
+        if (d == null) {
+            return;
+        }
+        int lvl = d.maxLevel();
+        try {
+            if (args.length >= 3) {
+                lvl = Integer.parseInt(args[2]);
+            }
+        } catch (NumberFormatException ex) {
+            lvl = d.maxLevel();
+        }
+        plugin.skills().preview(p, d.id(), lvl);
     }
 
     private void list(CommandSender s) {
@@ -331,8 +377,13 @@ public final class AswCommand implements CommandExecutor, TabCompleter {
             return;
         }
         if (args.length < 2) {
-            if (perm(s, "asw.finisher")) {
-                new com.astrax.skillweapon.gui.FinisherMenu(plugin, p).open();
+            if (!perm(s, "asw.finisher")) {
+                return;
+            }
+            if (p.hasPermission("asw.admin")) {
+                new com.astrax.skillweapon.gui.FinisherMenu(plugin, p).openAdmin();
+            } else {
+                new com.astrax.skillweapon.gui.FxMenu(plugin, p, com.astrax.skillweapon.weapon.EffectBooks.Kind.FINISHER).open();
             }
             return;
         }
@@ -589,8 +640,14 @@ public final class AswCommand implements CommandExecutor, TabCompleter {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             for (String sub : SUBS) {
-                out.add(sub);
+                if (ADMIN_SUBS.contains(sub) ? sender.hasPermission("asw.admin") : true) {
+                    out.add(sub);
+                }
             }
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("help") && sender.hasPermission("asw.admin")) {
+            out.add("admin");
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("preview")) {
+            out.addAll(plugin.registry().ids());
         } else if (args.length == 2 && List.of("give", "remove", "upgrade", "replace", "info").contains(args[0].toLowerCase(Locale.ROOT))) {
             for (Player p : Bukkit.getOnlinePlayers()) {
                 out.add(p.getName());

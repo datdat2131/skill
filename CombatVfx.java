@@ -338,6 +338,13 @@ public final class CombatVfx implements Listener {
         int cap = config.cap(q);
         String motif = palette.motif();
         long life = 26;
+        String styleSound = config.str("styles." + style.key() + ".sound", "");
+        if (!styleSound.isBlank() && config.flag("slash-trail.style-sounds", true)) {
+            Sound ss = com.astrax.skillweapon.skill.SkillDefinition.parseSound(styleSound);
+            if (ss != null) {
+                Combat.sound(plugin, p.getEyeLocation(), ss, style.tier().isEmpty() ? 0.5f : 1.0f, style.tier().isEmpty() ? 1.3f : 1.0f);
+            }
+        }
 
         if (style == SlashStyle.CROSS) {
             plugin.effects().run(new SlashEffect(plugin, p, new SlashEffect.Spec(fwd, Math.toRadians(42), false, style, palette, motif,
