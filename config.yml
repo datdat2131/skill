@@ -81,6 +81,12 @@ preview:
   # Thoi gian (giay) sau khi xem thu ky nang van khong gay sat thuong cho ai (ky nang co tac dung tre)
   safe-seconds: 8.0
 
+books:
+  # true: sach cung cap voi ky nang tren vu khi moi len cap (N + N -> N+1); sach cao hon dua len cap sach; sach thap hon bi tu choi
+  equal-level-upgrade: true
+  # Keo sach len sach: hai sach cung ky nang, cung cap gop thanh 1 sach cap +1
+  merge-enabled: true
+
 premium:
   # true: duong kiem chi hien khi vu khi da ep Sach Duong Kiem (/asw fxbook <nguoi> SLASH <kieu>)
   slash-requires-book: true
@@ -204,6 +210,16 @@ ui:
   bar-length: 12
 
 boss:
+  # Bang xep hang sat thuong hien sau khi ha boss (nguoi choi gan do deu thay)
+  leaderboard:
+    size: 5
+  # Phan thuong theo sat thuong: gay cang nhieu dame len boss, ti le roi va so luong vat pham cang cao.
+  # Duoi rewards.min-damage-percent cua tung boss se khong nhan gi.
+  reward-scaling:
+    enabled: true
+    full-damage-percent: 25.0   # dat dung % sat thuong nay tro len = nhan day du ti le/so luong goc
+    min-factor: 0.15            # he so thap nhat (nguoi vua du nguong toi thieu)
+    top-bonus: 1.25             # nguoi gay nhieu dame nhat duoc nhan them ti le
   # Chat luong do hoa boss: HIGH, MEDIUM (bo vong ma phap khi ra chieu), LOW (chi giu mo hinh 3D, bo hieu ung phu)
   quality: HIGH
   # Mau that toi da cua thuc the boss; boss nhieu mau hon se nhan sat thuong giam theo ti le (tong mau van dung cau hinh)

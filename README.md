@@ -269,3 +269,27 @@ Mỗi lần vung kiếm / rìu / đinh ba / chùy (hoặc vũ khí đã ép kỹ
 - **`/asw`** mở **Menu chính** (Kỹ năng · Bộ sưu tập hiệu ứng · Cài đặt hiệu ứng · Sổ tay boss · Hướng dẫn · Quản trị). Mọi menu con đều có nút **« Menu chính** để quay lại.
 - Thành viên chỉ cần nhớ: `/asw`, `/asw menu`, `/asw fx`, `/asw quality`, `/asw preview`. `/asw vfx` (nguyên tố & màu chém) nằm trong Cài đặt hiệu ứng; `/asw finisher` mở thẳng tab Kết liễu của bộ sưu tập (admin: mở trang cấu hình kết liễu).
 - `/asw help` nhóm lệnh admin theo mục: Chung · Kỹ năng · Sách & hiệu ứng · Boss.
+
+- **Xem thử không cần Shift / chuột phải nữa:** trong `/asw menu` và `/asw fx` có nút **Xem thử** (bật/tắt); bật rồi bấm vào kỹ năng hoặc kiểu hiệu ứng bất kỳ để xem, ai cũng dùng được.
+
+## Kỹ năng chỉ ép bằng sách; `/asw menu` chỉ để xem
+
+- Thành viên: `/asw menu` **chỉ để xem** kỹ năng trên vũ khí, xem thử hiệu ứng (nút Xem thử). Ép / nâng cấp / tháo bằng menu chỉ dành cho admin.
+- Muốn có kỹ năng: **kéo Sách Kỹ Năng thả lên vũ khí** trong túi đồ.
+- **Chỉ cùng cấp mới lên cấp:** sách cấp N thả lên vũ khí đang có kỹ năng đó cấp N thì lên N+1. Sách cao hơn đưa kỹ năng lên đúng cấp sách; sách thấp hơn bị từ chối (`books.equal-level-upgrade`).
+- **Gộp sách:** kéo một sách thả lên sách khác cùng kỹ năng và **cùng cấp** để ra 1 sách cấp +1 (`books.merge-enabled`).
+- **Gộp vũ khí:** kéo vũ khí thả lên vũ khí khác; các kỹ năng chung **cùng cấp** trên vũ khí đích lên +1 cấp, vũ khí thả vào bị dùng hết (`weapons.merge-enabled`). Không có kỹ năng chung cùng cấp thì chỉ hoán đổi ô như thường.
+
+## ECLIPSE GOD – Boss cuối (boss thứ 16)
+`bosses.yml: eclipse_god` (FINAL, rồng, 5 pha 100/80/60/40/10%, tuyệt kỹ ETERNAL ECLIPSE, phần thưởng + danh hiệu GOD SLAYER). Cần hạ `ast_rax` trước.
+10 skill riêng của boss (boss-only) nằm cuối `skills.yml`, dùng khóa `based-on: <skill gốc>` để mượn mã thực thi và có chỉ số/màu/khối riêng (có thể chỉnh).
+HP đặt 60000 vì Minecraft không hỗ trợ 500.000.000; muốn cao hơn cứ tăng `health` (máu thật của thực thể bị giới hạn bởi `boss.hp-cap`, phần dư quy đổi thành giảm sát thương).
+
+## Phần thưởng theo sát thương
+Tỉ lệ rơi và số lượng vật phẩm/sách tăng theo % sát thương lên boss (`boss.reward-scaling` trong config.yml). Người đứng đầu có thêm hệ số `top-bonus`; dưới `rewards.min-damage-percent` của boss thì không nhận gì.
+
+## Bảng xếp hạng sát thương
+Sau khi hạ boss hiện top `boss.leaderboard.size` (mặc định 5) người gây sát thương nhiều nhất cho người chơi gần đó; ai ngoài top nhận thêm dòng hạng của riêng mình. Mẫu chữ ở `boss.rank-*` trong messages.yml.
+
+## Triệu Hồi Đệ Tử (`trieu_hoi_de_tu`)
+Gọi các đệ tử mô hình 3D (Display Entity, không phải mob) lao tới đánh mục tiêu bạn vừa đánh trong `target-memory` giây; nếu không có thì chọn kẻ gần nhất. Số đệ tử, sát thương, tốc độ, thời gian tồn tại chỉnh trong `skills.yml` (`count`, `damage`, `speed`, `attack-interval`, `duration`). Là skill thường: lấy qua sách như các skill khác.

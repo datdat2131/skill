@@ -1,5 +1,6 @@
 package com.astrax.skillweapon.gui;
 
+import com.astrax.skillweapon.util.Text;
 import com.astrax.skillweapon.AstraxSkillWeapon;
 import com.astrax.skillweapon.skill.SkillDefinition;
 import com.astrax.skillweapon.weapon.SkillBinding;
@@ -31,6 +32,8 @@ public final class SkillMenu implements InventoryHolder {
     private static final int[] FREE_SLOTS = {28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43};
     private static final int PREV = 45;
     private static final int CLOSE = 49;
+    private static final int PREVIEW = 47;
+    private boolean previewMode;
     private static final int NEXT = 53;
 
     private final AstraxSkillWeapon plugin;
@@ -114,6 +117,12 @@ public final class SkillMenu implements InventoryHolder {
             inventory.setItem(NEXT, button(Material.ARROW, plugin.messages().get("gui.next")));
         }
         inventory.setItem(CLOSE, button(Material.BARRIER, plugin.messages().get("gui.close")));
+        ItemStack pv = button(previewMode ? Material.LIME_DYE : Material.ENDER_EYE,
+                previewMode ? "&a&lXem thử: BẬT &7- bấm vào kỹ năng để xem" : "&b&lXem thử hiệu ứng: TẮT &7- bấm để bật");
+        ItemMeta pm = pv.getItemMeta();
+        pm.lore(List.of(line("&7Bật rồi bấm vào kỹ năng bất kỳ để xem hiệu ứng."), line("&7Không gây sát thương, không tốn hồi chiêu.")));
+        pv.setItemMeta(pm);
+        inventory.setItem(PREVIEW, pv);
     }
 
     private ItemStack ownedItem(SkillDefinition def, SkillBinding b) {
@@ -131,11 +140,16 @@ public final class SkillMenu implements InventoryHolder {
                 "stars", plugin.weapons().stars(b.level(), def.maxLevel())));
         lore.add(plugin.weapons().statsLine(def, b.level()));
         lore.add("");
-        if (b.level() < def.maxLevel()) {
-            lore.add(plugin.messages().get("gui.hint-upgrade", "cost", upgradeCost(def, b.level())));
+        if (canEdit()) {
+            if (b.level() < def.maxLevel()) {
+                lore.add(plugin.messages().get("gui.hint-upgrade", "cost", upgradeCost(def, b.level())));
+            }
+            lore.add(plugin.messages().get("gui.hint-remove"));
+        } else if (b.level() < def.maxLevel()) {
+            lore.add(Text.color("&b▸ Ép thêm &fSách Kỹ Năng &bcùng loại để tăng cấp"));
+        } else {
+            lore.add(Text.color("&6▸ Đã đạt cấp tối đa"));
         }
-        lore.add(plugin.messages().get("gui.hint-remove"));
-        lore.add(plugin.messages().get("gui.hint-preview"));
         return icon(def, plugin.messages().get("gui.skill-slot-name", "name", def.displayName()), lore, true);
     }
 
@@ -153,8 +167,8 @@ public final class SkillMenu implements InventoryHolder {
         lore.add(plugin.messages().get("gui.max-line", "max", def.maxLevel()));
         lore.add(plugin.weapons().statsLine(def, 1));
         lore.add("");
-        lore.add(plugin.messages().get("gui.hint-imbue", "cost", imbueCost(def)));
-        lore.add(plugin.messages().get("gui.hint-preview"));
+        lore.add(canEdit() ? plugin.messages().get("gui.hint-imbue", "cost", imbueCost(def))
+                : Text.color("&7Cần &fSách Kỹ Năng &7để ép vào vũ khí"));
         return icon(def, plugin.messages().get("gui.skill-slot-name", "name", def.displayName()), lore, false);
     }
 
@@ -229,6 +243,17 @@ public final class SkillMenu implements InventoryHolder {
 
     // ------------------------------------------------------------------ xu ly bam
 
+    /** Thanh vien chi xem; chi admin chinh qua menu. Ep / nang cap bang sach. */
+    private boolean canEdit() {
+        return player.hasPermission("asw.admin");
+    }
+
+    private void viewOnly() {
+        player.sendMessage(com.astrax.skillweapon.util.Text.color("&b[Astrax] &7Menu này chỉ để &fxem&7. Dùng &fSách Kỹ Năng&7: kéo thả sách "
+                + "lên vũ khí trong túi đồ để ép; ép thêm sách cùng kỹ năng để tăng cấp."));
+        player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 0.8f);
+    }
+
     private void previewSkill(String id, int level) {
         if (!player.hasPermission("asw.preview") && !player.hasPermission("asw.admin")) {
             plugin.messages().send(player, "general.no-permission");
@@ -249,6 +274,11 @@ public final class SkillMenu implements InventoryHolder {
             player.closeInventory();
             return;
         }
+        if (slot == PREVIEW) {
+            previewMode = !previewMode;
+            render();
+            return;
+        }
         if (slot == PREV && page > 0) {
             page--;
             render();
@@ -265,8 +295,12 @@ public final class SkillMenu implements InventoryHolder {
             if (def == null) {
                 return;
             }
-            if (click == ClickType.SHIFT_RIGHT) {
+            if (previewMode) {
                 previewSkill(ownedId, plugin.weapons().find(weapon, ownedId) == null ? 1 : plugin.weapons().find(weapon, ownedId).level());
+                return;
+            }
+            if (!canEdit()) {
+                viewOnly();
                 return;
             }
             if (click.isRightClick()) {
@@ -310,8 +344,12 @@ public final class SkillMenu implements InventoryHolder {
             if (def == null) {
                 return;
             }
-            if (click == ClickType.SHIFT_RIGHT) {
+            if (previewMode) {
                 previewSkill(freeId, def.maxLevel());
+                return;
+            }
+            if (!canEdit()) {
+                viewOnly();
                 return;
             }
             int cost = imbueCost(def);

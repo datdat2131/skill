@@ -67,6 +67,19 @@ public final class SkillRegistry {
         File file = new File(plugin.getDataFolder(), "skills.yml");
         YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file);
         int cap = plugin.getConfig().getInt("weapons.max-level-cap", 10);
+        java.util.Set<String> yamlAliases = new java.util.HashSet<>();
+        for (String key : yaml.getKeys(false)) {
+            ConfigurationSection a = yaml.getConfigurationSection(key);
+            String aid = key.toLowerCase(Locale.ROOT);
+            if (a == null || a.getString("based-on") == null) {
+                continue;
+            }
+            Skill target = skills.get(a.getString("based-on", "").toLowerCase(Locale.ROOT));
+            if (target != null && !(target instanceof AliasSkill) && (!skills.containsKey(aid) || skills.get(aid) instanceof AliasSkill)) {
+                skills.put(aid, new AliasSkill(aid, target));
+                yamlAliases.add(aid);
+            }
+        }
         for (String key : yaml.getKeys(false)) {
             ConfigurationSection s = yaml.getConfigurationSection(key);
             String id = key.toLowerCase(Locale.ROOT);
@@ -80,7 +93,7 @@ public final class SkillRegistry {
             plugin.overrides().apply("skills", id, s);
             definitions.put(id, new SkillDefinition(id, s, rarity(s.getString("rarity", "COMMON")), cap));
         }
-        skills.entrySet().removeIf(en -> en.getValue() instanceof AliasSkill && !plugin.overrides().customIds().contains(en.getKey()));
+        skills.entrySet().removeIf(en -> en.getValue() instanceof AliasSkill && !plugin.overrides().customIds().contains(en.getKey()) && !yamlAliases.contains(en.getKey()));
         for (String id : plugin.overrides().customIds()) {
             ConfigurationSection c = plugin.overrides().custom(id);
             Skill base = c == null ? null : skills.get(c.getString("based-on", "").toLowerCase(Locale.ROOT));

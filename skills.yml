@@ -1211,3 +1211,316 @@ thien_su_sa_nga_vu:
   sound:
     cast: ENTITY_ELDER_GUARDIAN_CURSE
     impact: ENTITY_GENERIC_EXPLODE
+
+# ===== ECLIPSE GOD (boss cuoi) - skill rieng cua boss, dung ma thuc thi cua skill goc =====
+
+eclipse_slash:
+  based-on: van_kiem_thien_khai
+  boss-only: true
+  enabled: true
+  display-name: "&#B388FFECLIPSE SLASH – Nhật Thực Trảm"
+  description:
+    - "&d✦ &lECLIPSE SLASH – Nhật Thực Trảm"
+    - "&7Nhát chém hư không khổng lồ xé toạc chiến trường."
+    - "&c&oChỉ ECLIPSE GOD sử dụng."
+  rarity: SECRET_DIVINE
+  max-level: 5
+  icon: NETHER_STAR
+  cooldown: 20.0
+  damage: 120.0
+  range: 22.0
+  radius: 4.0
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#7B2CFF"
+    accent-color: "#FFFFFF"
+    blocks: [BLACK_CONCRETE, PURPLE_STAINED_GLASS, WHITE_CONCRETE, CRYING_OBSIDIAN]
+    scale: 1.2
+  sound:
+    cast: ENTITY_WITHER_SHOOT
+    impact: ENTITY_GENERIC_EXPLODE
+
+dragon_cataclysm:
+  based-on: cuu_long_than_phat
+  boss-only: true
+  enabled: true
+  display-name: "&#B388FFDRAGON CATACLYSM – Long Ảnh Tận Thế"
+  description:
+    - "&d✦ &lDRAGON CATACLYSM – Long Ảnh Tận Thế"
+    - "&7Bóng rồng đen khổng lồ lao xuống, nổ tung năng lượng rồng."
+    - "&c&oChỉ ECLIPSE GOD sử dụng."
+  rarity: SECRET_DIVINE
+  max-level: 5
+  icon: NETHER_STAR
+  cooldown: 20.0
+  damage: 140.0
+  range: 24.0
+  radius: 5.0
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#9D4DFF"
+    accent-color: "#FFD54D"
+    blocks: [BLACK_CONCRETE, MAGMA_BLOCK, PURPLE_CONCRETE, GOLD_BLOCK]
+    scale: 1.2
+  sound:
+    cast: ENTITY_ENDER_DRAGON_GROWL
+    impact: ENTITY_GENERIC_EXPLODE
+
+divine_judgment:
+  based-on: thien_su_sa_nga_vu
+  boss-only: true
+  enabled: true
+  display-name: "&#B388FFDIVINE JUDGMENT – Thánh Phán"
+  description:
+    - "&d✦ &lDIVINE JUDGMENT – Thánh Phán"
+    - "&7Hàng loạt thánh kiếm ánh sáng giáng xuống."
+    - "&c&oChỉ ECLIPSE GOD sử dụng."
+  rarity: SECRET_DIVINE
+  max-level: 5
+  icon: NETHER_STAR
+  cooldown: 20.0
+  damage: 110.0
+  range: 18.0
+  radius: 4.0
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#FFF3A0"
+    accent-color: "#FFFFFF"
+    blocks: [GOLD_BLOCK, WHITE_CONCRETE, GLOWSTONE, SEA_LANTERN]
+    scale: 1.2
+  sound:
+    cast: BLOCK_BEACON_POWER_SELECT
+    impact: ENTITY_GENERIC_EXPLODE
+
+void_collapse:
+  based-on: hu_khong_cong_trieu
+  boss-only: true
+  enabled: true
+  display-name: "&#B388FFVOID COLLAPSE – Hư Không Sụp Đổ"
+  description:
+    - "&d✦ &lVOID COLLAPSE – Hư Không Sụp Đổ"
+    - "&7Vùng hư không hút mọi sinh vật về tâm."
+    - "&c&oChỉ ECLIPSE GOD sử dụng."
+  rarity: SECRET_DIVINE
+  max-level: 5
+  icon: NETHER_STAR
+  cooldown: 20.0
+  damage: 100.0
+  range: 20.0
+  radius: 4.0
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#3A0A6B"
+    accent-color: "#B388FF"
+    blocks: [BLACK_CONCRETE, OBSIDIAN, PURPLE_CONCRETE, END_STONE]
+    scale: 1.2
+  sound:
+    cast: ENTITY_ENDERMAN_STARE
+    impact: ENTITY_GENERIC_EXPLODE
+
+eternal_storm:
+  based-on: thunder_judgment
+  boss-only: true
+  enabled: true
+  display-name: "&#B388FFETERNAL STORM – Bão Vĩnh Hằng"
+  description:
+    - "&d✦ &lETERNAL STORM – Bão Vĩnh Hằng"
+    - "&7Bão sét tím quét khắp chiến trường."
+    - "&c&oChỉ ECLIPSE GOD sử dụng."
+  rarity: SECRET_DIVINE
+  max-level: 5
+  icon: NETHER_STAR
+  cooldown: 20.0
+  damage: 95.0
+  range: 22.0
+  radius: 4.0
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#B04DFF"
+    accent-color: "#E0C3FF"
+    blocks: [PURPLE_STAINED_GLASS, AMETHYST_BLOCK, WHITE_CONCRETE, PURPLE_CONCRETE]
+    scale: 1.2
+  sound:
+    cast: ENTITY_LIGHTNING_BOLT_THUNDER
+    impact: ENTITY_GENERIC_EXPLODE
+
+soul_reaper:
+  based-on: ma_cot_van_kiem
+  boss-only: true
+  enabled: true
+  display-name: "&#B388FFSOUL REAPER – Lưỡi Hái Linh Hồn"
+  description:
+    - "&d✦ &lSOUL REAPER – Lưỡi Hái Linh Hồn"
+    - "&7Lưỡi hái linh hồn gặt hái mọi sinh linh."
+    - "&c&oChỉ ECLIPSE GOD sử dụng."
+  rarity: SECRET_DIVINE
+  max-level: 5
+  icon: NETHER_STAR
+  cooldown: 20.0
+  damage: 105.0
+  range: 16.0
+  radius: 4.0
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#5A4DFF"
+    accent-color: "#C8C8FF"
+    blocks: [SOUL_SAND, BLACK_CONCRETE, LIGHT_BLUE_STAINED_GLASS, SOUL_LANTERN]
+    scale: 1.2
+  sound:
+    cast: ENTITY_WITHER_AMBIENT
+    impact: ENTITY_GENERIC_EXPLODE
+
+celestial_ruin:
+  based-on: tinh_ha_sup_do
+  boss-only: true
+  enabled: true
+  display-name: "&#B388FFCELESTIAL RUIN – Thiên Hà Sụp Đổ"
+  description:
+    - "&d✦ &lCELESTIAL RUIN – Thiên Hà Sụp Đổ"
+    - "&7Mưa thiên thạch ánh sáng trút xuống."
+    - "&c&oChỉ ECLIPSE GOD sử dụng."
+  rarity: SECRET_DIVINE
+  max-level: 5
+  icon: NETHER_STAR
+  cooldown: 20.0
+  damage: 115.0
+  range: 26.0
+  radius: 4.0
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#FFE680"
+    accent-color: "#FFFFFF"
+    blocks: [GLOWSTONE, GOLD_BLOCK, WHITE_CONCRETE, YELLOW_STAINED_GLASS]
+    scale: 1.2
+  sound:
+    cast: ENTITY_GENERIC_EXPLODE
+    impact: ENTITY_GENERIC_EXPLODE
+
+dark_dimension:
+  based-on: van_co_thoi_khong
+  boss-only: true
+  enabled: true
+  display-name: "&#B388FFDARK DIMENSION – Chiều Không Gian Tối"
+  description:
+    - "&d✦ &lDARK DIMENSION – Chiều Không Gian Tối"
+    - "&7Kéo kẻ địch vào không gian chiến đấu riêng."
+    - "&c&oChỉ ECLIPSE GOD sử dụng."
+  rarity: SECRET_DIVINE
+  max-level: 5
+  icon: NETHER_STAR
+  cooldown: 20.0
+  damage: 130.0
+  range: 28.0
+  radius: 5.0
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#1A0033"
+    accent-color: "#7B2CFF"
+    blocks: [BLACK_CONCRETE, BLACK_STAINED_GLASS, OBSIDIAN, PURPLE_CONCRETE]
+    scale: 1.2
+  sound:
+    cast: BLOCK_PORTAL_TRAVEL
+    impact: ENTITY_GENERIC_EXPLODE
+
+godbreaker:
+  based-on: hai_than_thon_thien
+  boss-only: true
+  enabled: true
+  display-name: "&#B388FFGODBREAKER – Đoạn Thần Kiếm"
+  description:
+    - "&d✦ &lGODBREAKER – Đoạn Thần Kiếm"
+    - "&7Nhát chém tam nguyên tố Hắc – Long – Quang."
+    - "&c&oChỉ ECLIPSE GOD sử dụng."
+  rarity: SECRET_DIVINE
+  max-level: 5
+  icon: NETHER_STAR
+  cooldown: 20.0
+  damage: 150.0
+  range: 24.0
+  radius: 5.0
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#C77DFF"
+    accent-color: "#FFD54D"
+    blocks: [PURPLE_CONCRETE, GOLD_BLOCK, WHITE_CONCRETE, BLACK_CONCRETE]
+    scale: 1.2
+  sound:
+    cast: ENTITY_ENDER_DRAGON_DEATH
+    impact: ENTITY_GENERIC_EXPLODE
+
+eternal_eclipse:
+  based-on: nhat_thuc_vinh_hang
+  boss-only: true
+  enabled: true
+  display-name: "&#B388FFETERNAL ECLIPSE – Nhật Thực Vĩnh Cửu"
+  description:
+    - "&d✦ &lETERNAL ECLIPSE – Nhật Thực Vĩnh Cửu"
+    - "&7Tuyệt kỹ tối thượng: nhật thực nuốt chửng chiến trường, tia sáng thần giáng thế."
+    - "&c&oChỉ ECLIPSE GOD sử dụng."
+  rarity: SECRET_DIVINE
+  max-level: 5
+  icon: NETHER_STAR
+  cooldown: 20.0
+  damage: 220.0
+  range: 40.0
+  radius: 6.0
+  duration: 4.0
+  knockback: 1.4
+  visual:
+    glow-color: "#FFFFFF"
+    accent-color: "#7B2CFF"
+    blocks: [BLACK_CONCRETE, WHITE_CONCRETE, GOLD_BLOCK, PURPLE_STAINED_GLASS, SEA_LANTERN]
+    scale: 1.2
+  sound:
+    cast: ENTITY_ENDER_DRAGON_DEATH
+    impact: ENTITY_GENERIC_EXPLODE
+
+trieu_hoi_de_tu:
+  finisher: BLADE_RING
+  enabled: true
+  display-name: "&#6FB7FFTriệu Hồi Đệ Tử"
+  description:
+    - "&f⚔ &lTriệu Hồi Đệ Tử"
+    - "&7Gọi các &b&lĐệ Tử &7mô hình 3D lao tới tấn công"
+    - "&7kẻ địch mà bạn vừa đánh (không có thì chọn kẻ gần nhất)."
+    - "&7Cấp càng cao: càng nhiều đệ tử, đánh càng mạnh."
+  tagline: "&7&o“Đệ tử nghe lệnh, thế trận đã định.”"
+  rarity: EPIC
+  max-level: 5
+  icon: IRON_SWORD
+  allowed-weapons: [SWORD, AXE, BOW, CROSSBOW, TRIDENT, MACE, OTHER]
+  default-trigger: SWAP_HAND
+  cooldown: 28.0
+  cooldown-per-level: -2.0
+  damage: 8.0              # sat thuong moi don cua tung de tu
+  damage-per-level: 2.5
+  range: 24.0              # tam tim muc tieu
+  range-per-level: 2.0
+  radius: 3.0
+  duration: 10.0           # thoi gian ton tai (giay)
+  duration-per-level: 1.5
+  knockback: 0.4
+  count: 2                 # so de tu
+  count-per-level: 1
+  speed: 0.55              # block moi tick
+  attack-interval: 0.7     # giay giua hai don danh cua moi de tu
+  reach: 2.0
+  target-memory: 8.0       # giay nho ke dich vua danh
+  visual:
+    glow-color: "#5CAEFF"
+    accent-color: "#FFFFFF"
+    blocks: [WHITE_CONCRETE, LIGHT_BLUE_CONCRETE, BLUE_CONCRETE, BLACK_CONCRETE]
+    item: DIAMOND_SWORD
+    scale: 1.0
+  sound:
+    cast: ENTITY_EVOKER_PREPARE_SUMMON
+    impact: ENTITY_PLAYER_ATTACK_SWEEP

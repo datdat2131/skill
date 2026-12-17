@@ -35,6 +35,7 @@ public final class FxMenu implements InventoryHolder {
     private Inventory inventory;
     private Kind tab = Kind.SLASH;
     private int page;
+    private boolean previewMode;
 
     public FxMenu(AstraxSkillWeapon plugin, Player player) {
         this.plugin = plugin;
@@ -128,10 +129,10 @@ public final class FxMenu implements InventoryHolder {
             String name = (mythic ? "&6&l✦ " : "") + eb.styleName(tab, id) + (mythic ? " &6&l[MYTHIC]" : "");
             if (own) {
                 inventory.setItem(SLOTS[k], item(icon(tab, id, idx), "&a" + name, sel,
-                        sel ? "&a✔ Đang dùng" : "&eTrái: chọn dùng", "&eShift/Phải: xem thử"));
+                        sel ? "&a✔ Đang dùng" : "&eBấm để chọn dùng"));
             } else {
                 inventory.setItem(SLOTS[k], item(Material.GRAY_DYE, "&8" + name + " &c🔒", false,
-                        "&cChưa mở khóa", "&7Dùng sách để mở khóa.", "&eShift/Phải: xem thử"));
+                        "&cChưa mở khóa", "&7Dùng sách để mở khóa.", "&7Bật chế độ xem thử để xem trước."));
             }
         }
         int pages = Math.max(1, (all.size() + SLOTS.length - 1) / SLOTS.length);
@@ -142,6 +143,10 @@ public final class FxMenu implements InventoryHolder {
             inventory.setItem(53, item(Material.ARROW, "&fTrang sau", false));
         }
         inventory.setItem(47, item(Material.OAK_DOOR, "&7« Menu chính", false));
+        inventory.setItem(51, item(previewMode ? Material.LIME_DYE : Material.ENDER_EYE,
+                previewMode ? "&a&lXem thử: BẬT" : "&b&lXem thử: TẮT", previewMode,
+                previewMode ? "&7Bấm vào kiểu bất kỳ để xem ngay." : "&7Bật rồi bấm vào kiểu để xem trước.",
+                "&7Kể cả kiểu chưa mở khóa."));
         inventory.setItem(49, item(Material.BARRIER, "&c&lĐóng", false));
     }
 
@@ -150,7 +155,7 @@ public final class FxMenu implements InventoryHolder {
             return;
         }
         int slot = e.getSlot();
-        boolean right = e.getClick().isRightClick() || e.getClick().isShiftClick();
+        boolean right = previewMode;
         VfxPrefs.Settings st = plugin.vfx().prefs().get(player.getUniqueId());
         if (slot == 49) {
             player.closeInventory();
@@ -158,6 +163,11 @@ public final class FxMenu implements InventoryHolder {
         }
         if (slot == 47) {
             new HubMenu(plugin, player).open();
+            return;
+        }
+        if (slot == 51) {
+            previewMode = !previewMode;
+            render();
             return;
         }
         if (slot == 2 || slot == 6) {

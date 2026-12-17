@@ -358,7 +358,7 @@ bosses:
         ultimate-interval: 50
     rewards:
       exp: 6000
-      min-damage-percent: 2
+      min-damage-percent: 1.5
       commands: []
       books: ['dragon_wrath:4:40', 'abyss_maw:3:30', 'doom_meteor_storm:2:10']
       items: [DRAGON_BREATH|8|100|&4&lHơi Thở Hắc Long, NETHERITE_INGOT|2|50|&c&lHuyết Hắc Thiết, CRYING_OBSIDIAN|16|100|&4&lHắc Long Tâm]
@@ -430,7 +430,7 @@ bosses:
         ultimate-interval: 50
     rewards:
       exp: 6000
-      min-damage-percent: 2
+      min-damage-percent: 1.5
       commands: []
       books: ['celestial_rain:4:40', 'thunder_chain:4:30', 'holy_aegis:3:25']
       items: [GOLD_BLOCK|4|100|&6&lMảnh Thánh Quang, NETHER_STAR|1|35|&f&lThánh Tâm, GLOWSTONE|16|100|&e&lBụi Thiên Sứ]
@@ -503,7 +503,7 @@ bosses:
         ultimate-interval: 50
     rewards:
       exp: 6000
-      min-damage-percent: 2
+      min-damage-percent: 1.5
       commands: []
       books: ['sky_slash:4:40', 'titan_fist:4:30', 'van_kiem_thien_khai:2:10']
       items: [GOLD_BLOCK|8|100|&6&lGiáp Thần Vụn, NETHERITE_INGOT|2|50|&e&lChiến Thần Thiết, SHIELD|1|15|&6&lKhiên Cổ Đại]
@@ -576,7 +576,7 @@ bosses:
         ultimate-interval: 50
     rewards:
       exp: 6000
-      min-damage-percent: 2
+      min-damage-percent: 1.5
       commands: []
       books: ['abyss_maw:4:40', 'void_orb:4:30', 'nhat_thuc_vinh_hang:2:15']
       items: [ENDER_EYE|8|100|&5&lMắt Hư Không, AMETHYST_SHARD|32|100|&d&lHư Không Thạch, END_CRYSTAL|1|20|&d&lPha Lê Hư Không]
@@ -650,7 +650,7 @@ bosses:
         ultimate-interval: 45
     rewards:
       exp: 12000
-      min-damage-percent: 2
+      min-damage-percent: 1.5
       commands: []
       books: ['cuu_long_than_phat:3:40', 'van_kiem_thien_khai:3:25', 'holy_aegis:3:20']
       items: [GOLD_BLOCK|8|100|&6&lVảy Long Thần, NETHER_STAR|2|60|&b&lLong Thần Huyết, BEACON|1|20|&e&lLong Thần Tâm]
@@ -724,7 +724,7 @@ bosses:
         ultimate-interval: 45
     rewards:
       exp: 12000
-      min-damage-percent: 2
+      min-damage-percent: 1.5
       commands: []
       books: ['dread_roar:3:40', 'abyss_maw:3:25', 'dread_roar:3:25']
       items: [WITHER_SKELETON_SKULL|1|40|&8&lSọ Tử Thần, NETHERITE_INGOT|3|60|&5&lTử Thần Thiết, SOUL_LANTERN|4|100|&5&lĐèn Linh Hồn]
@@ -798,7 +798,7 @@ bosses:
         ultimate-interval: 45
     rewards:
       exp: 12000
-      min-damage-percent: 2
+      min-damage-percent: 1.5
       commands: []
       books: ['van_co_thoi_khong:3:40', 'van_co_thoi_khong:3:25', 'nhat_thuc_vinh_hang:3:25']
       items: [CLOCK|4|100|&e&lBánh Răng Thời Gian, AMETHYST_BLOCK|8|100|&b&lThời Không Thạch, NETHER_STAR|1|40|&b&lĐồng Hồ Cổ]
@@ -872,7 +872,7 @@ bosses:
         ultimate-interval: 45
     rewards:
       exp: 12000
-      min-damage-percent: 2
+      min-damage-percent: 1.5
       commands: []
       books: ['phuong_hoang_than_gioi:3:40', 'phoenix_descent:4:25', 'dragon_wrath:4:25']
       items: [SUNFLOWER|16|100|&e&lHoa Mặt Trời, GLOWSTONE|32|100|&6&lNhật Diệu Thạch, NETHER_STAR|2|60|&6&lNhật Diệu Thần Hạch]
@@ -957,7 +957,7 @@ bosses:
         ultimate-interval: 40
     rewards:
       exp: 25000
-      min-damage-percent: 2
+      min-damage-percent: 1.5
       commands: []
       books: ['cuu_long_than_phat:4:50', 'van_kiem_thien_khai:4:30', 'dread_roar:4:30']
       items: [NETHER_STAR|3|100|&f&lHỗn Mang Long Tâm, DRAGON_EGG|1|10|&8&lTrứng Hỗn Mang, NETHERITE_INGOT|4|80|&f&lHỗn Mang Thiết]
@@ -1033,7 +1033,7 @@ bosses:
         ultimate-interval: 40
     rewards:
       exp: 28000
-      min-damage-percent: 2
+      min-damage-percent: 1.5
       commands: []
       books: ['van_co_thoi_khong:4:50', 'van_co_thoi_khong:4:30', 'nhat_thuc_vinh_hang:4:30']
       items: [AMETHYST_BLOCK|16|100|&d&lPha Lê Sáng Thế, NETHER_STAR|3|100|&b&lSáng Thế Chi Tâm, END_CRYSTAL|2|40|&d&lTinh Thể Nguyên Sơ]
@@ -1121,7 +1121,7 @@ bosses:
         ultimate-interval: 36
     rewards:
       exp: 60000
-      min-damage-percent: 2
+      min-damage-percent: 1.5
       commands: []
       books: ['astra_ultimate:1:100', 'van_kiem_thien_khai:5:60', 'cuu_long_than_phat:5:60', 'van_co_thoi_khong:5:60']
       items: [NETHER_STAR|5|100|&6&lAstrax Core, NETHERITE_BLOCK|2|100|&6&lKhởi Nguyên Thiết, DRAGON_EGG|1|100|&6&lTrứng Khởi Nguyên]
@@ -1135,3 +1135,106 @@ bosses:
     auto-spawn: false
     minion-skills: ['thunder_judgment:3', 'nova_beam:3']
     minion-cast-seconds: 7
+
+  # ===== BOSS CUOI CUNG - ECLIPSE GOD =====
+  eclipse_god:
+    tier: FINAL
+    shape: DRAGON
+    lore: Thần Hủy Diệt Vĩnh Hằng – Kẻ Thống Trị Hư Không. Hắc Ám, Rồng và Ánh Sáng hội tụ trong một thân thể. Ancient Mythical, cấp ∞.
+    display-name: '&5&l✦ &f&lECLIPSE GOD &8&l– &d&lThần Hủy Diệt Vĩnh Hằng &5&l✦'
+    entity: RAVAGER
+    health: 60000        # 500.000.000 qua cao; boss nhieu mau duoc quy doi qua boss.hp-cap trong config.yml
+    scale: 6.0
+    damage: 120
+    speed: 0.42
+    armor: 30
+    knockback-resistance: 1.0
+    follow-range: 96
+    weapon: NETHERITE_SWORD
+    bossbar: {color: PURPLE, style: SEGMENTED_20}
+    skill-damage-multiplier: 0.5
+    skill-size-multiplier: 1.5
+    cast-range: 52
+    enrage-seconds: 900
+    spawn-weight: 1
+    death-style: ASTRA_PHAN_QUYET
+    music: {sound: MUSIC_DISC_PRECIPICE, length-seconds: 299, volume: 0.8}
+    model:
+      enabled: true
+      full-body: false
+      glow-color: '#7B2CFF'
+      accent-color: '#FFFFFF'
+      blocks: [BLACK_CONCRETE, PURPLE_CONCRETE, CRYING_OBSIDIAN, PURPLE_STAINED_GLASS]
+    awaken-model:
+      blocks: [WHITE_CONCRETE, GOLD_BLOCK, SEA_LANTERN, PURPLE_STAINED_GLASS, BLACK_CONCRETE]
+      glow-color: '#FFFFFF'
+      scale-multiplier: 1.4
+    phases:
+      p1:   # THE FALLEN GOD
+        hp: 100
+        interval: 90
+        skills: ['eclipse_slash:3', 'soul_reaper:3', 'void_collapse:3']
+        message: '&5&lP1 – THE FALLEN GOD &7: “Các ngươi đã vượt qua hàng nghìn thử thách để đến được đây... Nhưng trước mặt ta, tất cả chỉ là những sinh linh nhỏ bé. Hãy chứng minh rằng các ngươi xứng đáng được gọi là kẻ chinh phục thần linh!”'
+        combo-chance: 0.3
+      p2:   # DRAGON AWAKENING
+        hp: 80
+        interval: 74
+        skills: ['dragon_cataclysm:4', 'eclipse_slash:4', 'doom_meteor_storm:4', 'soul_reaper:4']
+        speed-boost: 0.06
+        leap: 140
+        minions: PHANTOM:4:200
+        message: '&d&lP2 – DRAGON AWAKENING &7– Đôi cánh rồng đen giương rộng!'
+        combo-chance: 0.45
+        level-bonus: 1
+      p3:   # DIVINE ASCENSION
+        hp: 60
+        interval: 60
+        skills: ['divine_judgment:4', 'celestial_ruin:4', 'godbreaker:4', 'dragon_cataclysm:4', 'eternal_storm:4']
+        speed-boost: 0.1
+        leap: 110
+        minions: VEX:6:120
+        message: '&e&lP3 – DIVINE ASCENSION &7– Ánh sáng và bóng tối hòa làm một!'
+        awaken: true
+        combo-chance: 0.55
+        level-bonus: 1
+        ultimate: godbreaker:5
+        ultimate-interval: 45
+      p4:   # ABSOLUTE VOID
+        hp: 40
+        interval: 46
+        skills: ['void_collapse:5', 'dark_dimension:5', 'eternal_storm:5', 'godbreaker:5', 'divine_judgment:5', 'celestial_ruin:5', 'dragon_cataclysm:5']
+        speed-boost: 0.16
+        leap: 80
+        minions: VEX:8:100
+        message: '&8&lP4 – ABSOLUTE VOID &7– Chiến trường biến dạng, hư không nuốt chửng tất cả!'
+        combo-chance: 0.65
+        level-bonus: 2
+        ultimate: dark_dimension:5
+        ultimate-interval: 40
+      p5:   # ETERNAL ECLIPSE
+        hp: 10
+        interval: 30
+        skills: ['eternal_eclipse:5', 'godbreaker:5', 'dragon_cataclysm:5', 'divine_judgment:5', 'void_collapse:5', 'eternal_storm:5', 'celestial_ruin:5', 'astra_ultimate:3']
+        speed-boost: 0.24
+        leap: 60
+        minions: VEX:10:80
+        message: '&f&lP5 – ETERNAL ECLIPSE &7– Hình thái tối thượng! Nhật thực vĩnh cửu bắt đầu!'
+        combo-chance: 0.75
+        level-bonus: 2
+        ultimate: eternal_eclipse:5
+        ultimate-interval: 30
+    rewards:
+      exp: 150000
+      min-damage-percent: 1.5
+      commands: ['title {player} title {"text":"✦ GOD SLAYER ✦","color":"light_purple"}', 'title {player} subtitle {"text":"Kẻ Chinh Phục Thần Linh","color":"white"}']
+      books: ['eternal_eclipse:1:100', 'godbreaker:5:60', 'divine_judgment:5:60']
+      items: ['NETHERITE_SWORD|1|100|&5&lEclipse God Sword|&7Mythical – Kiếm của Thần Hủy Diệt;;&dECLIPSE GOD|true', 'NETHERITE_CHESTPLATE|1|100|&5&lEternal Dragon Armor|&7Mythical – Giáp Rồng Vĩnh Hằng|true', 'DRAGON_HEAD|1|100|&6&lCrown of Eternity|&7Ancient – Vương Miện Vĩnh Hằng|true', 'NETHER_STAR|1|100|&5&lVoid Heart|&7Ancient – Trái Tim Hư Không|true', 'AMETHYST_SHARD|8|100|&f&lDivine Soul|&7Legendary – Linh Hồn Thần Thánh|true', 'ECHO_SHARD|3|100|&d&lEclipse Fragment|&7Exclusive – Mảnh Nhật Thực|true']
+    first-kill:
+      commands: []
+      items: [BEACON|2|100|&5&lẤn Thần Hủy Diệt, ENCHANTED_GOLDEN_APPLE|8|100|&6&lQuả Thần Linh]
+    respawn-minutes: 0
+    summon-item: {material: DRAGON_EGG, name: '&5&l✦ Trứng Nhật Thực Vĩnh Hằng'}
+    requires: [ast_rax]
+    auto-spawn: false
+    minion-skills: ['thunder_judgment:3', 'nova_beam:3']
+    minion-cast-seconds: 6

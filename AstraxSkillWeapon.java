@@ -99,6 +99,7 @@ public final class AstraxSkillWeapon extends JavaPlugin {
         registry.register(new com.astrax.skillweapon.skill.impl.TidalWaveSkill(this));
         registry.register(new com.astrax.skillweapon.skill.impl.PrismLanceSkill(this));
         registry.register(new com.astrax.skillweapon.skill.impl.PhantomDashSkill(this));
+        registry.register(new com.astrax.skillweapon.skill.impl.DiscipleSummonSkill(this));
         registry.register(new com.astrax.skillweapon.skill.impl.HolyAegisSkill(this));
         registry.register(new com.astrax.skillweapon.skill.impl.AbyssMawSkill(this));
         registry.register(new com.astrax.skillweapon.skill.impl.DoomMeteorStormSkill(this));

@@ -1179,15 +1179,27 @@ public final class BossManager implements Listener {
         }
         List<Map.Entry<UUID, Double>> rank = new ArrayList<>(in.damage.entrySet());
         rank.sort((a, b) -> Double.compare(b.getValue(), a.getValue()));
+        int topN = Math.max(1, plugin.getConfig().getInt("boss.leaderboard.size", 5));
+        String[] medals = {"&6&l🥇", "&7&l🥈", "&c&l🥉"};
         StringBuilder top = new StringBuilder();
-        for (int i = 0; i < Math.min(3, rank.size()); i++) {
+        for (int i = 0; i < Math.min(topN, rank.size()); i++) {
             Player p = Bukkit.getPlayer(rank.get(i).getKey());
-            String n = p == null ? "?" : p.getName();
-            top.append(plugin.messages().get("boss.rank-line", "rank", i + 1, "player", n,
+            String n = p == null ? Bukkit.getOfflinePlayer(rank.get(i).getKey()).getName() : p.getName();
+            top.append(plugin.messages().get("boss.rank-line", "rank", i + 1, "player", n == null ? "?" : n,
+                    "medal", i < medals.length ? medals[i] : "&b#" + (i + 1),
                     "damage", (int) Math.round(rank.get(i).getValue()),
                     "percent", (int) Math.round(rank.get(i).getValue() / total * 100))).append('\n');
         }
-        broadcastNear(in.entity.getLocation(), plugin.messages().get("boss.rank-header") + "\n" + top.toString().trim());
+        String board = plugin.messages().get("boss.rank-header", "boss", in.def.displayName()) + "\n" + top.toString().trim();
+        broadcastNear(in.entity.getLocation(), board);
+        for (int i = topN; i < rank.size(); i++) {
+            Player p = Bukkit.getPlayer(rank.get(i).getKey());
+            if (p != null && p.isOnline()) {
+                p.sendMessage(plugin.messages().get("boss.rank-own", "rank", i + 1,
+                        "damage", (int) Math.round(rank.get(i).getValue()),
+                        "percent", (int) Math.round(rank.get(i).getValue() / total * 100)));
+            }
+        }
         boolean first = !data.hasFirstKill(in.def.id());
         if (first) {
             Player top1 = Bukkit.getPlayer(rank.get(0).getKey());
@@ -1202,9 +1214,21 @@ public final class BossManager implements Listener {
                 continue;
             }
             data.addKill(p.getUniqueId(), in.def.id());
+            boolean scaling = plugin.getConfig().getBoolean("boss.reward-scaling.enabled", true);
+            double fullShare = Math.max(1.0, plugin.getConfig().getDouble("boss.reward-scaling.full-damage-percent", 25.0));
+            double floor = Math.max(0.0, Math.min(1.0, plugin.getConfig().getDouble("boss.reward-scaling.min-factor", 0.15)));
+            double topBonus = Math.max(1.0, plugin.getConfig().getDouble("boss.reward-scaling.top-bonus", 1.25));
+            double factor = 1.0;
+            if (scaling) {
+                factor = floor + (1.0 - floor) * Math.min(1.0, share / fullShare);
+                if (rank.get(0).getKey().equals(en.getKey())) {
+                    factor *= topBonus;
+                }
+            }
             for (BossDefinition.ItemDrop id : in.def.itemDrops()) {
-                if (ThreadLocalRandom.current().nextDouble(100.0) < id.chance()) {
-                    giveItem(p, id, in.def);
+                if (ThreadLocalRandom.current().nextDouble(100.0) < Math.min(100.0, id.chance() * factor)) {
+                    int amt = scaling ? Math.max(1, (int) Math.round(id.amount() * Math.min(1.0, factor))) : id.amount();
+                    giveItem(p, new BossDefinition.ItemDrop(id.material(), amt, id.chance(), id.name(), id.lore(), id.glow()), in.def);
                 }
             }
             if (first) {
@@ -1221,7 +1245,7 @@ public final class BossManager implements Listener {
             }
             for (Drop d : in.def.drops()) {
                 SkillDefinition sd = plugin.registry().definition(d.skillId());
-                if (sd == null || ThreadLocalRandom.current().nextDouble(100.0) >= d.chance()) {
+                if (sd == null || ThreadLocalRandom.current().nextDouble(100.0) >= Math.min(100.0, d.chance() * factor)) {
                     continue;
                 }
                 ItemStack book = plugin.weapons().createBook(sd, d.level(), 1);

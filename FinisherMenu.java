@@ -143,7 +143,7 @@ public final class FinisherMenu implements InventoryHolder {
             boolean sel = cur.equals(styles[i]);
             inventory.setItem(STYLE_SLOTS[i], item(on ? ICONS[i] : Material.GRAY_DYE, "&f" + styleName(styles[i]), sel,
                     on ? (sel ? "&a✔ Đang chọn" : "&eTrái: chọn") : "&cMáy chủ đã tắt kiểu này",
-                    "&eShift / Phải: xem thử"));
+                    "&7Dùng nút Xem thử bên dưới."));
         }
         inventory.setItem(47, item(Material.SPYGLASS, "&bXem thử", false,
                 "&7Phát kiểu đang chọn trước mặt bạn."));
@@ -171,7 +171,7 @@ public final class FinisherMenu implements InventoryHolder {
         for (int i = 0; i < styles.length && i < STYLE_SLOTS.length; i++) {
             boolean on = cfgOn("finisher.styles-enabled." + styles[i]);
             inventory.setItem(STYLE_SLOTS[i], item(on ? ICONS[i] : Material.GRAY_DYE, "&f" + styleName(styles[i]), on,
-                    "&7Cho phép: " + onOff(on), "&eTrái: bật/tắt   Phải: xem thử"));
+                    "&7Cho phép: " + onOff(on), "&eBấm để bật/tắt"));
         }
     }
 
@@ -190,7 +190,7 @@ public final class FinisherMenu implements InventoryHolder {
             return;
         }
         ClickType ct = e.getClick();
-        boolean right = ct.isRightClick() || ct.isShiftClick();
+        boolean right = false;
         if (slot == 49) {
             player.closeInventory();
             return;
@@ -234,10 +234,6 @@ public final class FinisherMenu implements InventoryHolder {
             return;
         } else if (styleIdx >= 0) {
             String id = FinisherManager.STYLES[styleIdx];
-            if (right) {
-                preview(id);
-                return;
-            }
             if (!plugin.finisher().enabledStyles().contains(id)) {
                 return;
             }
@@ -271,11 +267,7 @@ public final class FinisherMenu implements InventoryHolder {
             default -> {
                 if (styleIdx >= 0) {
                     String id = FinisherManager.STYLES[styleIdx];
-                    if (right) {
-                        preview(id);
-                    } else {
-                        setCfg("styles-enabled." + id, !cfgOn("finisher.styles-enabled." + id));
-                    }
+                    setCfg("styles-enabled." + id, !cfgOn("finisher.styles-enabled." + id));
                 }
             }
         }
