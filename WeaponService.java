@@ -350,9 +350,21 @@ public final class WeaponService {
         if (have == null) {
             return imbue(weapon, def, book.level());
         }
+        // Quy tac: cung cap moi len cap (sach cap N + ky nang cap N tren vu khi -> N+1);
+        // sach cao hon dua ky nang len bang cap sach; sach thap hon bi tu choi.
         Outcome last = new Outcome(Result.MAX_LEVEL, have);
+        int cur = have.level();
+        int bl = Math.min(book.level(), def.maxLevel());
+        int target;
+        if (!plugin.getConfig().getBoolean("books.equal-level-upgrade", true)) {
+            target = bl;
+        } else if (bl == cur) {
+            target = Math.min(cur + 1, def.maxLevel());
+        } else {
+            target = bl > cur ? bl : cur;
+        }
         int guard = 0;
-        while (find(weapon, def.id()).level() < Math.min(book.level(), def.maxLevel()) && guard++ < 20) {
+        while (find(weapon, def.id()).level() < target && guard++ < 20) {
             Outcome o = upgrade(weapon, def);
             if (!o.ok()) {
                 return last;
