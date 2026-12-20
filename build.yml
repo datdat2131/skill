@@ -1,0 +1,37 @@
+name: Build AstraxSkillWeapon
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Tim thu muc chua pom.xml
+        id: find
+        run: |
+          POM=$(find . -name pom.xml -not -path '*/target/*' | head -n1)
+          echo "pom: $POM"
+          test -n "$POM"
+          echo "dir=$(dirname "$POM")" >> "$GITHUB_OUTPUT"
+          echo "So file .java:" $(find "$(dirname "$POM")/src/main/java" -name '*.java' | wc -l)
+      - name: Build plugin
+        working-directory: ${{ steps.find.outputs.dir }}
+        run: mvn -B -ntp clean package
+      - name: Verify JAR
+        working-directory: ${{ steps.find.outputs.dir }}
+        run: |
+          ls -la target
+          JAR=$(ls target/*.jar | grep -v original | head -n1)
+          echo "JAR: $JAR"
+          test "$(unzip -l "$JAR" | grep -c '\.class')" -gt 50
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: AstraxSkillWeapon
+          path: ${{ steps.find.outputs.dir }}/target/AstraxSkillWeapon-*.jar

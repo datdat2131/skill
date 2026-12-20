@@ -1,0 +1,7 @@
+target/
+*.class
+*.jar
+*.args
+.idea/
+.vscode/
+.DS_Store

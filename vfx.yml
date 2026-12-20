@@ -1,0 +1,278 @@
+# ============================================================
+#  AstraxSkillWeapon - vfx.yml  (COMBAT VFX: duong chem, va cham, chi mang, combo, nguyen to)
+#  Moi hieu ung dung Display Entity (khoi 3D / item 3D), KHONG dung particle mac dinh.
+#  Co the chinh trong game: /asw vfx -> Quan tri (chi admin). Gia tri chinh trong GUI luu o gui-overrides.yml.
+# ============================================================
+enabled: true
+
+# Chat luong TOI DA cua may chu: LOW / MEDIUM / HIGH / ULTRA. Nguoi choi chi chon duoc <= muc nay.
+quality: HIGH
+# Tu ha chat luong 1 bac khi TPS thap (bao ve may chu)
+# Chat luong ap dung cho MOI hieu ung (ky nang, boss, ket lieu, duong kiem): he so nhan so luong Display toi da moi hieu ung
+effect-quality-factors:
+  LOW: 0.35
+  MEDIUM: 0.65
+  HIGH: 1.0
+  ULTRA: 1.0
+# Chat luong cua hieu ung do boss tao ra: SERVER (theo quality tren) hoac LOW/MEDIUM/HIGH/ULTRA
+boss-effect-quality: SERVER
+auto-quality:
+  enabled: true
+  tps-below: 18.0
+
+# Duong chem (Slash Trail)
+slash-trail:
+  enabled: true
+  # Khi nao hien duong kiem:
+  #   HIT_PLAYER = chi khi chem TRUNG nguoi choi (mac dinh)
+  #   HIT_ENTITY = chem trung bat ky sinh vat nao
+  #   SWING      = moi lan vung vu khi
+  trigger: HIT_PLAYER
+  # Ban kinh vet chem (block) va khoang cach tu mat toi giua vet chem
+  length: 2.7
+  distance: 2.4
+  # Do nghieng mat phang vet chem de nhin tu goc nhin thu nhat thay ro hon (do)
+  plane-tilt-degrees: 40
+  # Vu khi nao duoc ve vet chem: ten vat pham ket thuc bang cac hau to nay
+  weapons: [SWORD, AXE, TRIDENT, MACE]
+  # Vu khi da ep ky nang cung hien vet chem (du khong thuoc danh sach tren)
+  include-bound-weapons: true
+  # Khong ve khi dang dap khoi (vung kiem vao khoi ma khong co sinh vat truoc mat)
+  ignore-block-swing: true
+  # Khoang cach toi thieu giua hai vet chem cua mot nguoi (tick)
+  min-ticks-between: 4
+  # Kich thuoc nhan them (1.0 = mac dinh)
+  size-multiplier: 1.0
+
+# Va cham khi trung muc tieu (Hit Impact)
+hit-impact:
+  enabled: true
+  size-multiplier: 1.0
+  sound: true
+
+# Chi mang (Critical VFX): chi mang cua Minecraft (roi tu tren cao, khong chay, khong o duoi nuoc...)
+critical:
+  enabled: true
+  # Hien chu 3D va sat thuong
+  text: true
+  text-format: "&c&l✦ CRIT &f{damage}"
+  sound: ENTITY_PLAYER_ATTACK_CRIT
+  sound-extra: ENTITY_GENERIC_EXPLODE
+  sound-extra-volume: 0.35
+  # Ti le % them de coi mot don bat ky la chi mang hinh anh (0 = chi theo luat Minecraft)
+  extra-chance-percent: 0
+
+# Chuoi don (Combo VFX): dem so lan vung lien tiep
+combo:
+  enabled: true
+  # Sau bao nhieu tick khong vung thi het combo
+  window-ticks: 28
+  # Moi bao nhieu don thi ra don ket thuc (kieu chem finisher-style)
+  finisher-every: 4
+  finisher-style: DIVINE_IMPACT
+  # Vong lap kieu chem khi nguoi choi de che do AUTO
+  pattern: [CRESCENT, PHANTOM_ARC, CROSS]
+  # Moi don combo to them bao nhieu (toi da max-size-bonus)
+  size-per-combo: 0.06
+  max-size-bonus: 0.5
+  # Hien chu COMBO xN tu don thu may
+  text: true
+  text-from: 3
+  text-format: "&b&l✦ COMBO &f×{combo}"
+
+# Hieu ung theo nguyen to (Elemental VFX)
+elemental:
+  enabled: true
+  # AUTO = theo ky nang ep tren vu khi, neu khong co thi theo chat lieu vu khi
+  default: AUTO
+  auto-by-material:
+    NETHERITE: VOID
+    DIAMOND: ICE
+    GOLDEN: HOLY
+    IRON: WIND
+    STONE: EARTH
+    WOODEN: WIND
+    COPPER: LIGHTNING
+    TRIDENT: ICE
+    MACE: EARTH
+
+# Kieu chem mac dinh cua nguoi choi moi: AUTO hoac ten kieu (CRESCENT, CROSS, PHANTOM_ARC, DIVINE_IMPACT, ELEMENTAL,
+# THIEN_HA_TRAM, HUYET_NGUYET_TRAM, KHONG_GIAN_LIET_TRAM, LONG_HON_KIEM_ANH)
+default-style: AUTO
+
+# Gioi han hieu nang
+limits:
+  # So Display toi da cua MOT vet chem theo chat luong
+  max-displays-per-slash:
+    LOW: 16
+    MEDIUM: 28
+    HIGH: 44
+    ULTRA: 72
+  # So vet chem + va cham dong thoi toi da cua mot nguoi
+  max-active-per-player: 3
+  # Bo qua hieu ung chem khi tong Display (ca ky nang) vuot muc nay: uu tien ky nang
+  skip-above-total-displays: 650
+
+# Bat / tat tung kieu chem (tat = khong hien trong menu)
+styles:
+  crescent: {enabled: true}
+  cross: {enabled: true}
+  phantom_arc: {enabled: true}
+  divine_impact: {enabled: true}
+  elemental: {enabled: true}
+  # 4 kieu co bang mau rieng. blocks: [khoi chinh, loi sang, vien dam, bui/manh]
+  thien_ha_tram:
+    enabled: true
+    glow: "#7A5CFF"
+    accent: "#C9B8FF"
+    blocks: [BLUE_STAINED_GLASS, WHITE_CONCRETE, PURPLE_STAINED_GLASS, SEA_LANTERN]
+  huyet_nguyet_tram:
+    enabled: true
+    glow: "#B3122B"
+    accent: "#FF4D5E"
+    blocks: [RED_STAINED_GLASS, RED_CONCRETE, NETHER_WART_BLOCK, REDSTONE_BLOCK]
+  khong_gian_liet_tram:
+    enabled: true
+    glow: "#1AA6B8"
+    accent: "#BFF7FF"
+    blocks: [CYAN_STAINED_GLASS, BLACK_CONCRETE, LIGHT_BLUE_STAINED_GLASS, OBSIDIAN]
+  long_hon_kiem_anh:
+    enabled: true
+    glow: "#FFC21A"
+    accent: "#FFF2B0"
+    blocks: [YELLOW_STAINED_GLASS, GOLD_BLOCK, ORANGE_STAINED_GLASS, YELLOW_CONCRETE]
+  thien_loi_pha_khong:
+    enabled: true
+    glow: "#3DB8FF"
+    accent: "#E8FBFF"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, CYAN_STAINED_GLASS, BLUE_ICE]
+  bach_ho_nguyet_tram:
+    enabled: true
+    glow: "#D9E2EC"
+    accent: "#FFFFFF"
+    blocks: [WHITE_STAINED_GLASS, WHITE_CONCRETE, LIGHT_GRAY_CONCRETE, BLACK_CONCRETE]
+  hon_mang_diet_tram:
+    enabled: true
+    glow: "#7A1FA2"
+    accent: "#FF2D4A"
+    blocks: [PURPLE_STAINED_GLASS, BLACK_CONCRETE, RED_STAINED_GLASS, CRYING_OBSIDIAN]
+  thien_khung_nguyet_tram:
+    enabled: true
+    glow: "#7FD6FF"
+    accent: "#FFFFFF"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, CYAN_STAINED_GLASS, BLUE_ICE]
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+  phuong_hoang_liet_tram:
+    enabled: true
+    glow: "#FF5A1F"
+    accent: "#FFD54D"
+    blocks: [ORANGE_STAINED_GLASS, RED_CONCRETE, YELLOW_STAINED_GLASS, MAGMA_BLOCK]
+    sound: ENTITY_BLAZE_SHOOT
+  hu_khong_doan_gioi:
+    enabled: true
+    glow: "#7A1FA2"
+    accent: "#E040FF"
+    blocks: [PURPLE_STAINED_GLASS, BLACK_CONCRETE, MAGENTA_STAINED_GLASS, OBSIDIAN]
+    sound: ENTITY_ENDERMAN_TELEPORT
+  loi_long_thien_tram:
+    enabled: true
+    glow: "#3DB8FF"
+    accent: "#E8FBFF"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, CYAN_STAINED_GLASS, DIAMOND_BLOCK]
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+  bang_tinh_pha_nguyet:
+    enabled: true
+    glow: "#CFEFFF"
+    accent: "#FFFFFF"
+    blocks: [WHITE_STAINED_GLASS, WHITE_CONCRETE, LIGHT_BLUE_STAINED_GLASS, BLUE_ICE]
+    sound: BLOCK_GLASS_BREAK
+  huyet_nhat_thien_tram:
+    enabled: true
+    glow: "#8B0A1E"
+    accent: "#FF4D5E"
+    blocks: [RED_STAINED_GLASS, BLACK_CONCRETE, RED_CONCRETE, NETHER_WART_BLOCK]
+    sound: ENTITY_WITHER_SHOOT
+  # MYTHIC / DIVINE: xanh, trang, vang kim
+  astra_nguyen_so_tram:
+    enabled: true
+    glow: "#6FB7FF"
+    accent: "#FFD54D"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, YELLOW_STAINED_GLASS, GOLD_BLOCK]
+    sound: ENTITY_PLAYER_LEVELUP
+
+# Nguyen to: mau, bo khoi 3D, hoat anh (motif) va am thanh rieng.
+# item-model: khoa item_model cua resource pack (vd astrax:slash/fire) de dung texture / mo hinh tuy chinh; rong = chi dung khoi.
+# motif: EMBER (tro lua bay len) | SHARD (manh bang tach ra) | BOLT (tia set) | STREAK (vet gio) | ROCK (da roi) | ORBIT (xoay hut vao) | STAR (sao sang)
+elements:
+  neutral:
+    name: "&bAstrax"
+    icon: NETHER_STAR
+    glow: "#5CAEFF"
+    accent: "#FFFFFF"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, DIAMOND_BLOCK, BLUE_ICE]
+    motif: ""
+    sound: ENTITY_PLAYER_ATTACK_SWEEP
+    item-model: ""
+  fire:
+    name: "&6Hỏa"
+    icon: BLAZE_POWDER
+    glow: "#FF6A1A"
+    accent: "#FFD54D"
+    blocks: [ORANGE_STAINED_GLASS, YELLOW_CONCRETE, RED_CONCRETE, MAGMA_BLOCK]
+    motif: EMBER
+    sound: ITEM_FIRECHARGE_USE
+    item-model: ""
+  ice:
+    name: "&bBăng"
+    icon: BLUE_ICE
+    glow: "#9FE8FF"
+    accent: "#FFFFFF"
+    blocks: [LIGHT_BLUE_STAINED_GLASS, WHITE_CONCRETE, BLUE_ICE, PACKED_ICE]
+    motif: SHARD
+    sound: ENTITY_PLAYER_ATTACK_SWEEP
+    item-model: ""
+  lightning:
+    name: "&eLôi"
+    icon: LIGHTNING_ROD
+    glow: "#FFF04D"
+    accent: "#FFFFFF"
+    blocks: [YELLOW_STAINED_GLASS, WHITE_CONCRETE, GOLD_BLOCK, LIGHT_BLUE_STAINED_GLASS]
+    motif: BOLT
+    sound: ENTITY_LIGHTNING_BOLT_THUNDER
+    item-model: ""
+  wind:
+    name: "&aPhong"
+    icon: FEATHER
+    glow: "#B8FFE8"
+    accent: "#FFFFFF"
+    blocks: [WHITE_STAINED_GLASS, WHITE_CONCRETE, LIGHT_GRAY_STAINED_GLASS, GLASS]
+    motif: STREAK
+    sound: ENTITY_PHANTOM_FLAP
+    item-model: ""
+  earth:
+    name: "&2Thổ"
+    icon: GRASS_BLOCK
+    glow: "#8BD450"
+    accent: "#B07A3A"
+    blocks: [LIME_STAINED_GLASS, MOSS_BLOCK, BROWN_CONCRETE, STONE]
+    motif: ROCK
+    sound: BLOCK_STONE_BREAK
+    item-model: ""
+  void:
+    name: "&5Hư Vô"
+    icon: ENDER_EYE
+    glow: "#8A3DFF"
+    accent: "#FF6BD6"
+    blocks: [PURPLE_STAINED_GLASS, BLACK_CONCRETE, MAGENTA_STAINED_GLASS, OBSIDIAN]
+    motif: ORBIT
+    sound: ENTITY_ENDERMAN_TELEPORT
+    item-model: ""
+  holy:
+    name: "&fThánh"
+    icon: SUNFLOWER
+    glow: "#FFE680"
+    accent: "#FFFFFF"
+    blocks: [YELLOW_STAINED_GLASS, WHITE_CONCRETE, GOLD_BLOCK, QUARTZ_BLOCK]
+    motif: STAR
+    sound: BLOCK_AMETHYST_BLOCK_CHIME
+    item-model: ""
