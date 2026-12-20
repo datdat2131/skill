@@ -1,0 +1,60 @@
+
+name: Build AstraxSkillWeapon
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Restore Flat Java sources
+        shell: bash
+        run: |
+          mkdir -p src/main/java src/main/resources
+
+          find . -maxdepth 1 -type f -name "*.java" | while read file; do
+            package=$(grep -m1 '^package ' "$file" | sed 's/package //;s/;//;s/ //g')
+            if [ -n "$package" ]; then
+              target="src/main/java/$(echo "$package" | tr '.' '/')"
+              mkdir -p "$target"
+              cp "$file" "$target/"
+            else
+              cp "$file" src/main/java/
+            fi
+          done
+
+      - name: Restore YAML resources
+        run: |
+          find . -maxdepth 1 -type f \( -name "*.yml" -o -name "*.yaml" \) \
+            ! -name "build.yml" \
+            -exec cp {} src/main/resources/ \;
+
+      - name: Build with Maven
+        run: mvn -B -ntp clean package
+
+      - name: Verify JAR
+        run: |
+          ls -lah target/*.jar
+          test -f target/plugin.yml || find target -name plugin.yml
+
+      - name: Upload Plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: AstraxSkillWeapon
+          path: target/*.jar
