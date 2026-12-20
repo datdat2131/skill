@@ -94,6 +94,10 @@ public final class BossShapeEffect extends ActiveEffect implements BossVisual {
                 .rot(new Quaternionf().rotationTo(0, 1, 0, dx / len, dy / len, dz / len));
     }
 
+    private static void bar(Part p, Vector3f a, Vector3f b, float w) {
+        bar(p, a.x, a.y, a.z, b.x, b.y, b.z, w);
+    }
+
     private void place() {
         switch (shape) {
             case DRAGON -> dragon();
